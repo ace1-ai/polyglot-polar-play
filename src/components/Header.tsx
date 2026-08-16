@@ -1,0 +1,105 @@
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import bear from "@/assets/bear.png";
+import { useApp } from "@/lib/app-state";
+import { UI_LANGS, type UiLang } from "@/lib/i18n";
+import { LANGUAGES, getLanguage, langName } from "@/lib/languages";
+
+export function Header() {
+  const { data, t, setUi, setActive } = useApp();
+  const [openUi, setOpenUi] = useState(false);
+  const [openLang, setOpenLang] = useState(false);
+  const active = getLanguage(data.active);
+
+  return (
+    <header className="sticky top-0 z-40 border-b-2 border-border bg-card/90 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-2.5">
+        <Link to="/" className="flex items-center gap-2">
+          <img src={bear} alt="Ro the polar bear mascot" width={40} height={40} className="h-9 w-9" />
+          <span className="font-display text-xl font-extrabold text-primary">{t("app")}</span>
+        </Link>
+
+        <nav className="ml-2 flex items-center gap-1 text-sm font-bold">
+          <Link to="/" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            {t("home")}
+          </Link>
+          <Link to="/languages" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            {t("languages")}
+          </Link>
+          <Link to="/ranking" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            {t("ranking")}
+          </Link>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2">
+          <span className="hidden rounded-full bg-gold/25 px-2.5 py-1 text-xs font-extrabold text-gold-foreground sm:inline">
+            🔥 {data.streak} {t("days")}
+          </span>
+          <span className="hidden rounded-full bg-accent/25 px-2.5 py-1 text-xs font-extrabold text-accent-foreground sm:inline">
+            ⭐ {data.xp} {t("xp")}
+          </span>
+
+          {/* switch learning language */}
+          <div className="relative">
+            <button
+              onClick={() => { setOpenLang((v) => !v); setOpenUi(false); }}
+              className="btn-pop border-2 border-border bg-secondary px-2.5 py-1.5 text-sm"
+              aria-label={t("switchLang")}
+            >
+              {active ? `${active.flag} ${active.native}` : t("switchLang")} ▾
+            </button>
+            {openLang && (
+              <div className="absolute right-0 mt-2 max-h-80 w-60 overflow-auto rounded-xl border-2 border-border bg-popover p-1 shadow-xl">
+                {data.myLangs.map((c) => {
+                  const l = getLanguage(c);
+                  if (!l) return null;
+                  return (
+                    <button
+                      key={c}
+                      onClick={() => { setActive(c); setOpenLang(false); }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-secondary"
+                    >
+                      <span>{l.flag}</span>
+                      <span>{langName(l, data.ui)}</span>
+                    </button>
+                  );
+                })}
+                <Link
+                  to="/languages"
+                  onClick={() => setOpenLang(false)}
+                  className="mt-1 block rounded-lg bg-primary px-3 py-2 text-center text-sm font-extrabold text-primary-foreground"
+                >
+                  + {t("addLang")} ({LANGUAGES.length} {t("totalLangs")})
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* UI translation */}
+          <div className="relative">
+            <button
+              onClick={() => { setOpenUi((v) => !v); setOpenLang(false); }}
+              className="btn-pop border-2 border-border bg-card px-2.5 py-1.5 text-sm"
+              aria-label={t("uiLang")}
+            >
+              🌐 {UI_LANGS.find((u) => u.code === data.ui)?.label} ▾
+            </button>
+            {openUi && (
+              <div className="absolute right-0 mt-2 w-44 rounded-xl border-2 border-border bg-popover p-1 shadow-xl">
+                {UI_LANGS.map((u) => (
+                  <button
+                    key={u.code}
+                    onClick={() => { setUi(u.code as UiLang); setOpenUi(false); }}
+                    className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-secondary ${data.ui === u.code ? "bg-secondary text-primary" : ""}`}
+                  >
+                    <span>{u.flag}</span> {u.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
