@@ -10,6 +10,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { AppProvider } from "../lib/app-state";
+import { Header } from "../components/Header";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -77,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Polalingo — 30+ 여행 외국어를 게임처럼" },
+      { name: "description", content: "북극곰 로와 함께 40개 언어의 여행 회화를 게임처럼 배우세요. 하트 없이 무제한, 실시간 랭킹과 연속 학습 저장." },
+      { name: "author", content: "Polalingo" },
+      { property: "og:title", content: "Polalingo — 40개 언어 여행 회화" },
+      { property: "og:description", content: "하트 없는 무제한 학습, 실시간 랭킹, 연속 학습 저장." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -92,6 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -120,7 +128,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AppProvider>
+        <Header />
+        <Outlet />
+      </AppProvider>
     </QueryClientProvider>
   );
 }
