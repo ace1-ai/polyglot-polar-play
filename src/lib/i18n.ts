@@ -133,3 +133,95 @@ export const MEANINGS: Record<UiLang, Record<string, string>> = {
 };
 
 export const RTL_UI: UiLang[] = ["ar"];
+
+// ---- Extra strings for the new chapters and expanded curriculum ----
+const EXTRA_STRINGS: Record<UiLang, Dict> = {
+  ko: {
+    chapters: "챕터", chHome: "홈", chSelect: "언어 선택", chLearn: "언어 학습", chRank: "실시간 랭킹",
+    homeDesc: "폴라링고 소개와 나의 학습 현황", selectDesc: "40개 언어 중 배울 언어를 고르고 교체하세요",
+    learnDesc: "여행 회화 커리큘럼 9단원을 게임처럼", rankDesc: "지금 접속한 실제 참가자들의 순위",
+    go: "이동", heroCta: "지금 시작하기", online: "접속 중", nowLearning: "학습 중",
+    liveEmpty: "아직 접속한 참가자가 없어요. 학습을 시작하면 순위에 올라갑니다!",
+    curriculum: "커리큘럼", units: "단원", phrases: "표현",
+    unit_transport: "공항과 교통", unit_stay: "숙소 체크인", unit_dining: "식당에서", unit_emergency: "병원과 경찰", unit_directions: "방향 말하기",
+  },
+  en: {
+    chapters: "Chapters", chHome: "Home", chSelect: "Choose language", chLearn: "Learn", chRank: "Live ranking",
+    homeDesc: "About Polalingo and your progress", selectDesc: "Pick or swap from 40 languages",
+    learnDesc: "9 travel units, played like a game", rankDesc: "Ranking of real learners online now",
+    go: "Open", heroCta: "Start now", online: "Online", nowLearning: "Learning",
+    liveEmpty: "No learners online yet. Start a lesson to join the board!",
+    curriculum: "Curriculum", units: "units", phrases: "phrases",
+    unit_transport: "Airport & transport", unit_stay: "Hotel check-in", unit_dining: "At the restaurant", unit_emergency: "Doctor & police", unit_directions: "Giving directions",
+  },
+  zh: {
+    chapters: "章节", chHome: "首页", chSelect: "选择语言", chLearn: "语言学习", chRank: "实时排行",
+    homeDesc: "了解北极灵与你的学习进度", selectDesc: "在40种语言中选择或更换",
+    learnDesc: "9个旅行单元，像游戏一样学", rankDesc: "当前在线真实学习者排名",
+    go: "进入", heroCta: "立即开始", online: "在线", nowLearning: "学习中",
+    liveEmpty: "目前还没有在线学习者。开始学习即可上榜！",
+    curriculum: "课程", units: "单元", phrases: "表达",
+    unit_transport: "机场与交通", unit_stay: "酒店入住", unit_dining: "在餐厅", unit_emergency: "医生与警察", unit_directions: "指路",
+  },
+  ja: {
+    chapters: "チャプター", chHome: "ホーム", chSelect: "言語を選ぶ", chLearn: "言語学習", chRank: "リアルタイム順位",
+    homeDesc: "ポラリンゴの紹介と学習状況", selectDesc: "40言語から選択・交換",
+    learnDesc: "旅行会話9ユニットをゲーム感覚で", rankDesc: "今オンラインの実際の学習者ランキング",
+    go: "開く", heroCta: "今すぐ始める", online: "オンライン", nowLearning: "学習中",
+    liveEmpty: "まだオンラインの学習者はいません。学習を始めるとランクインします！",
+    curriculum: "カリキュラム", units: "ユニット", phrases: "表現",
+    unit_transport: "空港と交通", unit_stay: "ホテルのチェックイン", unit_dining: "レストランで", unit_emergency: "病院と警察", unit_directions: "道案内",
+  },
+  ar: {
+    chapters: "الفصول", chHome: "الرئيسية", chSelect: "اختر اللغة", chLearn: "التعلم", chRank: "الترتيب المباشر",
+    homeDesc: "عن بولالينغو وتقدمك", selectDesc: "اختر أو بدّل من بين 40 لغة",
+    learnDesc: "9 وحدات سفر بأسلوب اللعب", rankDesc: "ترتيب المتعلمين المتصلين الآن",
+    go: "افتح", heroCta: "ابدأ الآن", online: "متصل", nowLearning: "يتعلم",
+    liveEmpty: "لا يوجد متعلمون متصلون بعد. ابدأ درسًا لتظهر في القائمة!",
+    curriculum: "المنهج", units: "وحدات", phrases: "عبارات",
+    unit_transport: "المطار والمواصلات", unit_stay: "تسجيل الفندق", unit_dining: "في المطعم", unit_emergency: "الطبيب والشرطة", unit_directions: "الاتجاهات",
+  },
+  es: {
+    chapters: "Capítulos", chHome: "Inicio", chSelect: "Elegir idioma", chLearn: "Aprender", chRank: "Ranking en vivo",
+    homeDesc: "Sobre Polalingo y tu progreso", selectDesc: "Elige o cambia entre 40 idiomas",
+    learnDesc: "9 unidades de viaje como un juego", rankDesc: "Ranking de estudiantes conectados ahora",
+    go: "Abrir", heroCta: "Empezar ya", online: "En línea", nowLearning: "Aprendiendo",
+    liveEmpty: "Aún no hay estudiantes conectados. ¡Empieza una lección para aparecer!",
+    curriculum: "Currículo", units: "unidades", phrases: "frases",
+    unit_transport: "Aeropuerto y transporte", unit_stay: "Check-in del hotel", unit_dining: "En el restaurante", unit_emergency: "Médico y policía", unit_directions: "Dar direcciones",
+  },
+  de: {
+    chapters: "Kapitel", chHome: "Start", chSelect: "Sprache wählen", chLearn: "Lernen", chRank: "Live-Rangliste",
+    homeDesc: "Über Polalingo und deinen Fortschritt", selectDesc: "Aus 40 Sprachen wählen oder wechseln",
+    learnDesc: "9 Reise-Einheiten wie ein Spiel", rankDesc: "Rangliste der gerade aktiven Lernenden",
+    go: "Öffnen", heroCta: "Jetzt starten", online: "Online", nowLearning: "Lernt",
+    liveEmpty: "Noch niemand online. Starte eine Lektion und komm auf die Liste!",
+    curriculum: "Lehrplan", units: "Einheiten", phrases: "Ausdrücke",
+    unit_transport: "Flughafen & Verkehr", unit_stay: "Hotel-Check-in", unit_dining: "Im Restaurant", unit_emergency: "Arzt & Polizei", unit_directions: "Wegbeschreibung",
+  },
+  fr: {
+    chapters: "Chapitres", chHome: "Accueil", chSelect: "Choisir la langue", chLearn: "Apprendre", chRank: "Classement en direct",
+    homeDesc: "À propos de Polalingo et ta progression", selectDesc: "Choisis ou change parmi 40 langues",
+    learnDesc: "9 unités de voyage comme un jeu", rankDesc: "Classement des apprenants connectés",
+    go: "Ouvrir", heroCta: "Commencer", online: "En ligne", nowLearning: "Apprend",
+    liveEmpty: "Aucun apprenant connecté pour l'instant. Commence une leçon !",
+    curriculum: "Programme", units: "unités", phrases: "expressions",
+    unit_transport: "Aéroport & transports", unit_stay: "Arrivée à l'hôtel", unit_dining: "Au restaurant", unit_emergency: "Médecin & police", unit_directions: "Indiquer le chemin",
+  },
+};
+
+const EXTRA_MEANINGS: Record<UiLang, Dict> = {
+  ko: { airport: "공항", station: "역", ticket: "표", taxi: "택시", hotel: "호텔", wifi: "와이파이", menu: "메뉴", bill: "계산서", doctor: "의사", police: "경찰", left: "왼쪽", right: "오른쪽" },
+  en: { airport: "Airport", station: "Station", ticket: "Ticket", taxi: "Taxi", hotel: "Hotel", wifi: "Wi-Fi", menu: "Menu", bill: "The bill", doctor: "Doctor", police: "Police", left: "Left", right: "Right" },
+  zh: { airport: "机场", station: "车站", ticket: "车票", taxi: "出租车", hotel: "酒店", wifi: "无线网", menu: "菜单", bill: "账单", doctor: "医生", police: "警察", left: "左边", right: "右边" },
+  ja: { airport: "空港", station: "駅", ticket: "切符", taxi: "タクシー", hotel: "ホテル", wifi: "ワイファイ", menu: "メニュー", bill: "お会計", doctor: "医者", police: "警察", left: "左", right: "右" },
+  ar: { airport: "مطار", station: "محطة", ticket: "تذكرة", taxi: "تاكسي", hotel: "فندق", wifi: "واي فاي", menu: "قائمة الطعام", bill: "الفاتورة", doctor: "طبيب", police: "شرطة", left: "يسار", right: "يمين" },
+  es: { airport: "Aeropuerto", station: "Estación", ticket: "Billete", taxi: "Taxi", hotel: "Hotel", wifi: "Wifi", menu: "Menú", bill: "La cuenta", doctor: "Médico", police: "Policía", left: "Izquierda", right: "Derecha" },
+  de: { airport: "Flughafen", station: "Bahnhof", ticket: "Ticket", taxi: "Taxi", hotel: "Hotel", wifi: "WLAN", menu: "Speisekarte", bill: "Die Rechnung", doctor: "Arzt", police: "Polizei", left: "Links", right: "Rechts" },
+  fr: { airport: "Aéroport", station: "Gare", ticket: "Billet", taxi: "Taxi", hotel: "Hôtel", wifi: "Wi-Fi", menu: "Menu", bill: "L'addition", doctor: "Médecin", police: "Police", left: "Gauche", right: "Droite" },
+};
+
+for (const lang of UI_LANGS) {
+  Object.assign(STRINGS[lang.code], EXTRA_STRINGS[lang.code]);
+  Object.assign(MEANINGS[lang.code], EXTRA_MEANINGS[lang.code]);
+}
