@@ -3,6 +3,8 @@ export type Phrase = { key: string; text: string; roman?: string };
 export const PHRASE_KEYS = [
   "hello", "thanks", "yes", "no", "please", "sorry",
   "howmuch", "toilet", "help", "bye", "water", "delicious",
+  "airport", "station", "ticket", "taxi", "hotel", "wifi",
+  "menu", "bill", "doctor", "police", "left", "right",
 ] as const;
 
 export type PhraseKey = (typeof PHRASE_KEYS)[number];
