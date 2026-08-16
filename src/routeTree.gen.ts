@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as RankingRouteImport } from './routes/ranking'
+import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnCodeUnitRouteImport } from './routes/learn.$code.$unit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const RankingRoute = RankingRouteImport.update({
   path: '/ranking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnCodeUnitRoute = LearnCodeUnitRouteImport.update({
   id: '/learn/$code/$unit',
   path: '/learn/$code/$unit',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/ranking': typeof RankingRoute
+  '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/ranking': typeof RankingRoute
+  '/learn': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,28 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/ranking': typeof RankingRoute
+  '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/languages' | '/ranking' | '/learn/$code/$unit'
+  fullPaths: '/' | '/languages' | '/ranking' | '/learn/' | '/learn/$code/$unit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/languages' | '/ranking' | '/learn/$code/$unit'
-  id: '__root__' | '/' | '/languages' | '/ranking' | '/learn/$code/$unit'
+  to: '/' | '/languages' | '/ranking' | '/learn' | '/learn/$code/$unit'
+  id:
+    | '__root__'
+    | '/'
+    | '/languages'
+    | '/ranking'
+    | '/learn/'
+    | '/learn/$code/$unit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LanguagesRoute: typeof LanguagesRoute
   RankingRoute: typeof RankingRoute
+  LearnIndexRoute: typeof LearnIndexRoute
   LearnCodeUnitRoute: typeof LearnCodeUnitRoute
 }
 
@@ -92,6 +108,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RankingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/': {
+      id: '/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/$code/$unit': {
       id: '/learn/$code/$unit'
       path: '/learn/$code/$unit'
@@ -106,6 +129,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LanguagesRoute: LanguagesRoute,
   RankingRoute: RankingRoute,
+  LearnIndexRoute: LearnIndexRoute,
   LearnCodeUnitRoute: LearnCodeUnitRoute,
 }
 export const routeTree = rootRouteImport
