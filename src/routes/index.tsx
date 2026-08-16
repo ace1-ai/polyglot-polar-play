@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
       { title: "폴라링고 — 북극곰과 배우는 40개 언어 여행 회화" },
       { name: "description", content: "귀여운 북극곰 로와 함께 40개 언어의 여행 회화를 게임처럼. 하트 없는 무제한 학습, 실제 참가자 실시간 랭킹, 연속 학습 자동 저장." },
       { property: "og:title", content: "폴라링고 — 북극곰과 배우는 40개 언어 여행 회화" },
-      { property: "og:description", content: "하트 없는 무제한 학습, 실시간 랭킹, 연속 학습 저장." },
+      { property: "og:description", content: "귀여운 북극곰 로와 함께 40개 언어의 여행 회화를 게임처럼. 하트 없는 무제한 학습, 실제 참가자 실시간 랭킹, 연속 학습 자동 저장." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
