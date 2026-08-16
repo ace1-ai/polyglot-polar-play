@@ -61,10 +61,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       if (!loaded.name) loaded.name = "Learner" + Math.floor(1000 + Math.random() * 9000);
       if (!loaded.playerId) {
-        loaded.playerId =
-          typeof crypto !== "undefined" && "randomUUID" in crypto
-            ? crypto.randomUUID()
-            : `${Date.now()}-${Math.random()}`.replace(/\D/g, "").slice(0, 32);
+        loaded.playerId = makeUuid();
         try {
           localStorage.setItem(KEY, JSON.stringify(loaded));
         } catch {
