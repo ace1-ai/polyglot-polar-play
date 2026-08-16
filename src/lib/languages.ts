@@ -3,6 +3,8 @@ export type Phrase = { key: string; text: string; roman?: string };
 export const PHRASE_KEYS = [
   "hello", "thanks", "yes", "no", "please", "sorry",
   "howmuch", "toilet", "help", "bye", "water", "delicious",
+  "airport", "station", "ticket", "taxi", "hotel", "wifi",
+  "menu", "bill", "doctor", "police", "left", "right",
 ] as const;
 
 export type PhraseKey = (typeof PHRASE_KEYS)[number];
@@ -62,6 +64,50 @@ const RAW: Record<string, string[]> = {
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
 
+// Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
+const RAW2: Record<string, string[]> = {
+  ar: ["مطار|matar","محطة|mahatta","تذكرة|tathkara","تاكسي|taksi","فندق|funduq","واي فاي|wai fai","قائمة الطعام|qa'imat at-ta'am","الفاتورة|al-fatura","طبيب|tabib","شرطة|shurta","يسار|yasar","يمين|yamin"],
+  en: ["Airport","Station","Ticket","Taxi","Hotel","Wi-Fi","Menu","The bill","Doctor","Police","Left","Right"],
+  es: ["Aeropuerto","Estación","Billete","Taxi","Hotel","Wifi","Menú","La cuenta","Médico","Policía","Izquierda","Derecha"],
+  fr: ["Aéroport","Gare","Billet","Taxi","Hôtel","Wi-Fi","Menu","L'addition","Médecin","Police","Gauche","Droite"],
+  de: ["Flughafen","Bahnhof","Ticket","Taxi","Hotel","WLAN","Speisekarte","Die Rechnung","Arzt","Polizei","Links","Rechts"],
+  zh: ["机场|jīchǎng","车站|chēzhàn","车票|chēpiào","出租车|chūzūchē","酒店|jiǔdiàn","无线网|wúxiànwǎng","菜单|càidān","账单|zhàngdān","医生|yīshēng","警察|jǐngchá","左边|zuǒbian","右边|yòubian"],
+  ru: ["Аэропорт|aeroport","Вокзал|vokzal","Билет|bilet","Такси|taksi","Отель|otel","Вай-фай|vay-fay","Меню|menyu","Счёт|schyot","Врач|vrach","Полиция|politsiya","Налево|nalevo","Направо|napravo"],
+  ja: ["空港|kuukou","駅|eki","切符|kippu","タクシー|takushii","ホテル|hoteru","ワイファイ|waifai","メニュー|menyuu","お会計|okaikei","医者|isha","警察|keisatsu","左|hidari","右|migi"],
+  ko: ["공항|gonghang","역|yeok","표|pyo","택시|taeksi","호텔|hotel","와이파이|waipai","메뉴|menyu","계산서|gyesanseo","의사|uisa","경찰|gyeongchal","왼쪽|oenjjok","오른쪽|oreunjjok"],
+  hi: ["हवाई अड्डा|hawai adda","स्टेशन|steshan","टिकट|tikat","टैक्सी|taiksi","होटल|hotal","वाई-फाई|wai-fai","मेन्यू|menyu","बिल|bil","डॉक्टर|doctor","पुलिस|pulis","बाएँ|baayen","दाएँ|daayen"],
+  pt: ["Aeroporto","Estação","Bilhete","Táxi","Hotel","Wi-Fi","Cardápio","A conta","Médico","Polícia","Esquerda","Direita"],
+  nl: ["Luchthaven","Station","Kaartje","Taxi","Hotel","Wifi","Menukaart","De rekening","Dokter","Politie","Links","Rechts"],
+  it: ["Aeroporto","Stazione","Biglietto","Taxi","Hotel","Wi-Fi","Menù","Il conto","Medico","Polizia","Sinistra","Destra"],
+  no: ["Flyplass","Stasjon","Billett","Taxi","Hotell","Wi-Fi","Meny","Regningen","Lege","Politi","Venstre","Høyre"],
+  tr: ["Havalimanı","İstasyon","Bilet","Taksi","Otel","Wi-Fi","Menü","Hesap","Doktor","Polis","Sol","Sağ"],
+  fa: ["فرودگاه|forudgah","ایستگاه|istgah","بلیت|belit","تاکسی|taksi","هتل|hotel","وای‌فای|wai-fai","منو|meno","صورتحساب|surat-hesab","دکتر|doktor","پلیس|polis","چپ|chap","راست|rast"],
+  sw: ["Uwanja wa ndege","Kituo","Tikiti","Teksi","Hoteli","Wi-Fi","Menyu","Bili","Daktari","Polisi","Kushoto","Kulia"],
+  pl: ["Lotnisko","Dworzec","Bilet","Taksówka","Hotel","Wi-Fi","Menu","Rachunek","Lekarz","Policja","Lewo","Prawo"],
+  hu: ["Repülőtér","Állomás","Jegy","Taxi","Szálloda","Wi-Fi","Étlap","A számla","Orvos","Rendőrség","Balra","Jobbra"],
+  hr: ["Zračna luka","Kolodvor","Karta","Taksi","Hotel","Wi-Fi","Jelovnik","Račun","Liječnik","Policija","Lijevo","Desno"],
+  uz: ["Aeroport","Bekat","Chipta","Taksi","Mehmonxona","Wi-Fi","Menyu","Hisob","Shifokor","Politsiya","Chap","O'ng"],
+  cs: ["Letiště","Nádraží","Jízdenka","Taxi","Hotel","Wi-Fi","Jídelní lístek","Účet","Lékař","Policie","Vlevo","Vpravo"],
+  uk: ["Аеропорт|aeroport","Вокзал|vokzal","Квиток|kvytok","Таксі|taksi","Готель|hotel","Вай-фай|vay-fay","Меню|menyu","Рахунок|rakhunok","Лікар|likar","Поліція|politsiya","Ліворуч|livoruch","Праворуч|pravoruch"],
+  el: ["Αεροδρόμιο|aerodromio","Σταθμός|stathmos","Εισιτήριο|isitirio","Ταξί|taxi","Ξενοδοχείο|xenodohio","Wi-Fi|wai-fai","Μενού|menou","Λογαριασμός|logariasmos","Γιατρός|giatros","Αστυνομία|astynomia","Αριστερά|aristera","Δεξιά|dexia"],
+  mn: ["Нисэх буудал|niseh buudal","Өртөө|ortoo","Тасалбар|tasalbar","Такси|taksi","Зочид буудал|zochid buudal","Вай-фай|wai-fai","Цэс|tses","Тооцоо|tootsoo","Эмч|emch","Цагдаа|tsagdaa","Зүүн|zuun","Баруун|baruun"],
+  bg: ["Летище|letishte","Гара|gara","Билет|bilet","Такси|taksi","Хотел|hotel","Уай-фай|uay-fay","Меню|menyu","Сметката|smetkata","Лекар|lekar","Полиция|politsiya","Ляво|lyavo","Дясно|dyasno"],
+  sk: ["Letisko","Stanica","Lístok","Taxík","Hotel","Wi-Fi","Jedálny lístok","Účet","Lekár","Polícia","Vľavo","Vpravo"],
+  vi: ["Sân bay","Ga","Vé","Taxi","Khách sạn","Wi-Fi","Thực đơn","Hóa đơn","Bác sĩ","Cảnh sát","Bên trái","Bên phải"],
+  th: ["สนามบิน|sanambin","สถานี|sathani","ตั๋ว|tua","แท็กซี่|thaeksi","โรงแรม|rongraem","ไวไฟ|waifai","เมนู|menu","บิล|bin","หมอ|mor","ตำรวจ|tamruat","ซ้าย|sai","ขวา|khwa"],
+  lo: ["ສະໜາມບິນ|sanambin","ສະຖານີ|sathani","ປີ້|pi","ແທັກຊີ|thaeksi","ໂຮງແຮມ|honghaem","ໄວຟາຍ|waifai","ເມນູ|menu","ໃບບິນ|bai bin","ໝໍ|mo","ຕຳຫຼວດ|tamluat","ຊ້າຍ|sai","ຂວາ|khwa"],
+  ur: ["ہوائی اڈا|hawai adda","اسٹیشن|station","ٹکٹ|tikat","ٹیکسی|taiksi","ہوٹل|hotal","وائی فائی|wai fai","مینو|menyu","بل|bil","ڈاکٹر|doctor","پولیس|pulis","بائیں|baayen","دائیں|daayen"],
+  sq: ["Aeroporti","Stacioni","Bileta","Taksi","Hoteli","Wi-Fi","Menyja","Fatura","Mjeku","Policia","Majtas","Djathtas"],
+  hy: ["Օդանավակայան|odanavakayan","Կայարան|kayaran","Տոմս|toms","Տաքսի|taksi","Հյուրանոց|hyuranots","Վայ-ֆայ|vay-fay","Ճաշացանկ|chashatsank","Հաշիվ|hashiv","Բժիշկ|bzhishk","Ոստիկանություն|vostikanutyun","Ձախ|dzakh","Աջ|aj"],
+  ka: ["აეროპორტი|aeroporti","სადგური|sadguri","ბილეთი|bileti","ტაქსი|taksi","სასტუმრო|sastumro","ვაი-ფაი|vai-fai","მენიუ|meniu","ანგარიში|angarishi","ექიმი|ekimi","პოლიცია|politsia","მარცხნივ|martskhniv","მარჯვნივ|marjvniv"],
+  ha: ["Filin jirgin sama","Tasha","Tikiti","Tasi","Otal","Wi-Fi","Menu","Lissafi","Likita","'Yan sanda","Hagu","Dama"],
+  sv: ["Flygplats","Station","Biljett","Taxi","Hotell","Wi-Fi","Meny","Notan","Läkare","Polis","Vänster","Höger"],
+  tet: ["Aeroportu","Estasaun","Bilhete","Taksi","Otel","Wi-Fi","Menu","Konta","Doutór","Polísia","Karuk","Loos"],
+  az: ["Hava limanı","Stansiya","Bilet","Taksi","Otel","Wi-Fi","Menyu","Hesab","Həkim","Polis","Sol","Sağ"],
+  id: ["Bandara","Stasiun","Tiket","Taksi","Hotel","Wi-Fi","Menu","Bon","Dokter","Polisi","Kiri","Kanan"],
+  tl: ["Paliparan","Istasyon","Tiket","Taksi","Hotel","Wi-Fi","Menu","Bayarin","Doktor","Pulis","Kaliwa","Kanan"],
+};
+
 const META: Record<string, Meta> = {
   ar: { flag: "🇸🇦", native: "العربية", ko: "아랍어", en: "Arabic", zh: "阿拉伯语", ja: "アラビア語", speech: "ar-SA", rtl: true },
   en: { flag: "🇺🇸", native: "English", ko: "영어", en: "English", zh: "英语", ja: "英語", speech: "en-US" },
@@ -114,7 +160,7 @@ export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
     ...(m.speech ? { speech: m.speech } : {}),
     ...(m.rtl ? { rtl: m.rtl } : {}),
     names: { ko: m.ko, en: m.en, zh: m.zh, ja: m.ja, es: m.en, de: m.en, fr: m.en, ar: m.en },
-    phrases: RAW[code]!.map((raw, i) => {
+    phrases: [...RAW[code]!, ...(RAW2[code] ?? [])].map((raw, i) => {
       const [text, roman] = raw.split("|");
       return { key: PHRASE_KEYS[i]!, text: text!, ...(roman ? { roman } : {}) };
     }),
@@ -132,4 +178,9 @@ export const UNITS: Unit[] = [
   { id: "unit_basics", icon: "🧊", phraseIdx: [2, 3, 4, 5] },
   { id: "unit_out", icon: "🧭", phraseIdx: [6, 7] },
   { id: "unit_survival", icon: "🆘", phraseIdx: [8, 10, 11] },
+  { id: "unit_transport", icon: "✈️", phraseIdx: [12, 13, 14, 15] },
+  { id: "unit_stay", icon: "🏨", phraseIdx: [16, 17] },
+  { id: "unit_dining", icon: "🍽️", phraseIdx: [18, 19] },
+  { id: "unit_emergency", icon: "🚑", phraseIdx: [20, 21] },
+  { id: "unit_directions", icon: "🧊", phraseIdx: [22, 23] },
 ];
