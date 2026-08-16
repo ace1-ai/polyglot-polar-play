@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export type BoardRow = {
   id: string;
@@ -10,12 +10,6 @@ export type BoardRow = {
   last_seen: string;
 };
 
-function admin() {
-  const url = process.env["SUPABASE_URL"] ?? process.env["VITE_SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_SERVICE_ROLE_KEY"]!;
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-}
-
 export async function heartbeatAndFetch(input: {
   id: string;
   name: string;
@@ -24,7 +18,7 @@ export async function heartbeatAndFetch(input: {
   streak: number;
   learning: string | null;
 }) {
-  const db = admin();
+  const db = supabaseAdmin;
   await db.from("players").upsert(
     {
       id: input.id,
@@ -41,7 +35,7 @@ export async function heartbeatAndFetch(input: {
 }
 
 export async function fetchBoard() {
-  const db = admin();
+  const db = supabaseAdmin;
   const since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
   const { data } = await db
     .from("players")
