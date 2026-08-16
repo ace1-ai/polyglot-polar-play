@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
 import { LANGUAGES, langName, UNITS } from "@/lib/languages";
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/languages")({
 
 function LanguagesPage() {
   const { t, data, toggleLang, setActive, isDone } = useApp();
+  const navigate = useNavigate();
   const [q, setQ] = useState("");
   const query = q.trim().toLowerCase();
   const list = LANGUAGES.filter(
@@ -54,7 +55,7 @@ function LanguagesPage() {
               </div>
               <div className="mt-3 flex gap-2">
                 <button
-                  onClick={() => setActive(l.code)}
+                  onClick={() => { setActive(l.code); void navigate({ to: "/learn" }); }}
                   className="btn-pop flex-1 bg-primary px-3 py-2 text-sm text-primary-foreground shadow-[0_4px_0_0_oklch(0.5_0.14_240)]"
                 >
                   {data.active === l.code ? t("continue") : t("switchLang")}
