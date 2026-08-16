@@ -106,24 +106,24 @@ const META: Record<string, Meta> = {
 };
 
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
-  const m = META[code];
+  const m = META[code]!;
   return {
     code,
     flag: m.flag,
     native: m.native,
-    speech: m.speech,
-    rtl: m.rtl,
+    ...(m.speech ? { speech: m.speech } : {}),
+    ...(m.rtl ? { rtl: m.rtl } : {}),
     names: { ko: m.ko, en: m.en, zh: m.zh, ja: m.ja, es: m.en, de: m.en, fr: m.en, ar: m.en },
-    phrases: RAW[code].map((raw, i) => {
+    phrases: RAW[code]!.map((raw, i) => {
       const [text, roman] = raw.split("|");
-      return { key: PHRASE_KEYS[i], text, roman };
+      return { key: PHRASE_KEYS[i]!, text: text!, ...(roman ? { roman } : {}) };
     }),
   };
 });
 
 export const getLanguage = (code: string) => LANGUAGES.find((l) => l.code === code);
 
-export const langName = (l: Language, ui: string) => l.names[ui] ?? l.names.en;
+export const langName = (l: Language, ui: string) => l.names[ui] ?? l.names["en"] ?? l.native;
 
 export type Unit = { id: string; icon: string; phraseIdx: number[] };
 
