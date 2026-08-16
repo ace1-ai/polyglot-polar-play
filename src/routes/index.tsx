@@ -75,7 +75,7 @@ function Home() {
 
                   <ul className="mt-3 space-y-1.5">
                     {u.phraseIdx.map((pi) => {
-                      const p = lang.phrases[pi];
+                      const p = lang.phrases[pi]!;
                       return (
                         <li key={p.key} className="flex items-center gap-2 rounded-xl bg-muted/60 px-3 py-2">
                           <button onClick={() => speak(p.text, lang.speech)} aria-label={t("speak")} className="text-lg">🔊</button>
@@ -111,7 +111,7 @@ function Home() {
               <Link
                 key={c}
                 to="/learn/$code/$unit"
-                params={{ code: c, unit: UNITS[Math.min(cnt, UNITS.length - 1)].id }}
+                params={{ code: c, unit: UNITS[Math.min(cnt, UNITS.length - 1)]!.id }}
                 className={`btn-pop border-2 px-3 py-2 text-sm ${c === data.active ? "border-primary bg-secondary" : "border-border bg-card"}`}
               >
                 {l.flag} {langName(l, data.ui)} · {cnt}/{UNITS.length}

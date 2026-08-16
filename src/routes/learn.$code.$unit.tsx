@@ -41,7 +41,7 @@ function LessonPage() {
     );
   }
 
-  const q = questions[i];
+  const q = questions[i]!;
   const progress = Math.round((i / questions.length) * 100);
 
   const check = () => {
