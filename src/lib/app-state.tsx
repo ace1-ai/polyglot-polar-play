@@ -12,6 +12,7 @@ export type SaveData = {
   lastDay: string;
   done: string[]; // "lang:unitId"
   name: string;
+  playerId: string;
 };
 
 const DEFAULTS: SaveData = {
@@ -23,6 +24,7 @@ const DEFAULTS: SaveData = {
   lastDay: "",
   done: [],
   name: "",
+  playerId: "",
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -58,6 +60,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (d > 1) loaded.streak = 0;
       }
       if (!loaded.name) loaded.name = "Learner" + Math.floor(1000 + Math.random() * 9000);
+      if (!loaded.playerId) {
+        loaded.playerId =
+          typeof crypto !== "undefined" && "randomUUID" in crypto
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random()}`.replace(/\D/g, "").slice(0, 32);
+        try {
+          localStorage.setItem(KEY, JSON.stringify(loaded));
+        } catch {
+          /* ignore */
+        }
+      }
       setData(loaded);
     } catch {
       setData({ ...DEFAULTS });
