@@ -5,7 +5,7 @@ import { useApp, speak } from "@/lib/app-state";
 import { getLanguage, UNITS, langName } from "@/lib/languages";
 import { buildLesson, normalize } from "@/lib/lesson";
 
-export const Route = createFileRoute("/learn/")({
+export const Route = createFileRoute("/learn/$code/$unit")({
   head: () => ({
     meta: [
       { title: "레슨 학습 — Polalingo" },
