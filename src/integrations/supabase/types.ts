@@ -14,7 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      players: {
+        Row: {
+          created_at: string
+          flag: string
+          id: string
+          last_seen: string
+          learning: string | null
+          name: string
+          streak: number
+          xp: number
+        }
+        Insert: {
+          created_at?: string
+          flag?: string
+          id: string
+          last_seen?: string
+          learning?: string | null
+          name: string
+          streak?: number
+          xp?: number
+        }
+        Update: {
+          created_at?: string
+          flag?: string
+          id?: string
+          last_seen?: string
+          learning?: string | null
+          name?: string
+          streak?: number
+          xp?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
