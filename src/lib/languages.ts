@@ -5,8 +5,6 @@ export const PHRASE_KEYS = [
   "howmuch", "toilet", "help", "bye", "water", "delicious",
   "airport", "station", "ticket", "taxi", "hotel", "wifi",
   "menu", "bill", "doctor", "police", "left", "right",
-  "coffee", "bread", "cheap", "expensive", "open", "closed",
-  "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10",
 ] as const;
 
 export type PhraseKey = (typeof PHRASE_KEYS)[number];
@@ -110,95 +108,6 @@ const RAW2: Record<string, string[]> = {
   tl: ["Paliparan","Istasyon","Tiket","Taksi","Hotel","Wi-Fi","Menu","Bayarin","Doktor","Pulis","Kaliwa","Kanan"],
 };
 
-
-// Cafe & shopping words: coffee, bread, cheap, expensive, open, closed
-const RAW3: Record<string, string[]> = {
-  ar: ["قهوة|qahwa","خبز|khubz","رخيص|rakhees","غالي|ghali","مفتوح|maftooh","مغلق|mughlaq"],
-  en: ["Coffee","Bread","Cheap","Expensive","Open","Closed"],
-  es: ["Café","Pan","Barato","Caro","Abierto","Cerrado"],
-  fr: ["Café","Pain","Bon marché","Cher","Ouvert","Fermé"],
-  de: ["Kaffee","Brot","Billig","Teuer","Geöffnet","Geschlossen"],
-  zh: ["咖啡|kāfēi","面包|miànbāo","便宜|piányi","贵|guì","开门|kāimén","关门|guānmén"],
-  ru: ["Кофе|kofe","Хлеб|khleb","Дёшево|dyoshevo","Дорого|dorogo","Открыто|otkryto","Закрыто|zakryto"],
-  ja: ["コーヒー|koohii","パン|pan","安い|yasui","高い|takai","営業中|eigyouchuu","閉店|heiten"],
-  ko: ["커피|keopi","빵|ppang","싸요|ssayo","비싸요|bissayo","열림|yeollim","닫힘|dadhim"],
-  hi: ["कॉफ़ी|coffee","रोटी|roti","सस्ता|sasta","महँगा|mahanga","खुला|khula","बंद|band"],
-  pt: ["Café","Pão","Barato","Caro","Aberto","Fechado"],
-  nl: ["Koffie","Brood","Goedkoop","Duur","Open","Gesloten"],
-  it: ["Caffè","Pane","Economico","Caro","Aperto","Chiuso"],
-  no: ["Kaffe","Brød","Billig","Dyr","Åpent","Stengt"],
-  tr: ["Kahve","Ekmek","Ucuz","Pahalı","Açık","Kapalı"],
-  fa: ["قهوه|ghahve","نان|nan","ارزان|arzan","گران|geran","باز|baz","بسته|baste"],
-  sw: ["Kahawa","Mkate","Rahisi","Ghali","Wazi","Imefungwa"],
-  pl: ["Kawa","Chleb","Tani","Drogi","Otwarte","Zamknięte"],
-  hu: ["Kávé","Kenyér","Olcsó","Drága","Nyitva","Zárva"],
-  hr: ["Kava","Kruh","Jeftino","Skupo","Otvoreno","Zatvoreno"],
-  uz: ["Qahva","Non","Arzon","Qimmat","Ochiq","Yopiq"],
-  cs: ["Káva","Chléb","Levné","Drahé","Otevřeno","Zavřeno"],
-  uk: ["Кава|kava","Хліб|khlib","Дешево|deshevo","Дорого|doroho","Відчинено|vidchyneno","Зачинено|zachyneno"],
-  el: ["Καφές|kafes","Ψωμί|psomi","Φθηνό|fthino","Ακριβό|akrivo","Ανοιχτά|anihta","Κλειστά|klista"],
-  mn: ["Кофе|kofe","Талх|talkh","Хямд|khyamd","Үнэтэй|unetei","Нээлттэй|neelttei","Хаалттай|khaalttai"],
-  bg: ["Кафе|kafe","Хляб|hlyab","Евтино|evtino","Скъпо|skapo","Отворено|otvoreno","Затворено|zatvoreno"],
-  sk: ["Káva","Chlieb","Lacné","Drahé","Otvorené","Zatvorené"],
-  vi: ["Cà phê","Bánh mì","Rẻ","Đắt","Mở cửa","Đóng cửa"],
-  th: ["กาแฟ|kafae","ขนมปัง|khanompang","ถูก|thuk","แพง|phaeng","เปิด|poet","ปิด|pit"],
-  lo: ["ກາເຟ|kafe","ເຂົ້າຈີ່|khaochi","ຖືກ|thuk","ແພງ|phaeng","ເປີດ|poet","ປິດ|pit"],
-  ur: ["کافی|kaafi","روٹی|roti","سستا|sasta","مہنگا|mehnga","کھلا|khula","بند|band"],
-  sq: ["Kafe","Bukë","Lirë","Shtrenjtë","Hapur","Mbyllur"],
-  hy: ["Սուրճ|surch","Հաց|hats","Էժան|ezhan","Թանկ|tank","Բաց|bats","Փակ|pak"],
-  ka: ["ყავა|qava","პური|puri","იაფი|iapi","ძვირი|dzviri","ღიაა|ghiaa","დაკეტილია|daketilia"],
-  ha: ["Kofi","Burodi","Mai rahusa","Mai tsada","A bude","A rufe"],
-  sv: ["Kaffe","Bröd","Billig","Dyr","Öppet","Stängt"],
-  tet: ["Kafé","Paun","Baratu","Karu","Loke","Taka"],
-  az: ["Qəhvə","Çörək","Ucuz","Baha","Açıq","Bağlı"],
-  id: ["Kopi","Roti","Murah","Mahal","Buka","Tutup"],
-  tl: ["Kape","Tinapay","Mura","Mahal","Bukas","Sarado"],
-};
-
-// Numbers 1-10
-const RAW4: Record<string, string[]> = {
-  ar: ["واحد|wahid","اثنان|ithnan","ثلاثة|thalatha","أربعة|arba'a","خمسة|khamsa","ستة|sitta","سبعة|sab'a","ثمانية|thamaniya","تسعة|tis'a","عشرة|ashara"],
-  en: ["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"],
-  es: ["Uno","Dos","Tres","Cuatro","Cinco","Seis","Siete","Ocho","Nueve","Diez"],
-  fr: ["Un","Deux","Trois","Quatre","Cinq","Six","Sept","Huit","Neuf","Dix"],
-  de: ["Eins","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn"],
-  zh: ["一|yī","二|èr","三|sān","四|sì","五|wǔ","六|liù","七|qī","八|bā","九|jiǔ","十|shí"],
-  ru: ["Один|odin","Два|dva","Три|tri","Четыре|chetyre","Пять|pyat","Шесть|shest","Семь|sem","Восемь|vosem","Девять|devyat","Десять|desyat"],
-  ja: ["一|ichi","二|ni","三|san","四|yon","五|go","六|roku","七|nana","八|hachi","九|kyuu","十|juu"],
-  ko: ["하나|hana","둘|dul","셋|set","넷|net","다섯|daseot","여섯|yeoseot","일곱|ilgop","여덟|yeodeol","아홉|ahop","열|yeol"],
-  hi: ["एक|ek","दो|do","तीन|teen","चार|chaar","पाँच|paanch","छह|chhah","सात|saat","आठ|aath","नौ|nau","दस|das"],
-  pt: ["Um","Dois","Três","Quatro","Cinco","Seis","Sete","Oito","Nove","Dez"],
-  nl: ["Een","Twee","Drie","Vier","Vijf","Zes","Zeven","Acht","Negen","Tien"],
-  it: ["Uno","Due","Tre","Quattro","Cinque","Sei","Sette","Otto","Nove","Dieci"],
-  no: ["En","To","Tre","Fire","Fem","Seks","Sju","Åtte","Ni","Ti"],
-  tr: ["Bir","İki","Üç","Dört","Beş","Altı","Yedi","Sekiz","Dokuz","On"],
-  fa: ["یک|yek","دو|do","سه|se","چهار|chahar","پنج|panj","شش|shesh","هفت|haft","هشت|hasht","نه|noh","ده|dah"],
-  sw: ["Moja","Mbili","Tatu","Nne","Tano","Sita","Saba","Nane","Tisa","Kumi"],
-  pl: ["Jeden","Dwa","Trzy","Cztery","Pięć","Sześć","Siedem","Osiem","Dziewięć","Dziesięć"],
-  hu: ["Egy","Kettő","Három","Négy","Öt","Hat","Hét","Nyolc","Kilenc","Tíz"],
-  hr: ["Jedan","Dva","Tri","Četiri","Pet","Šest","Sedam","Osam","Devet","Deset"],
-  uz: ["Bir","Ikki","Uch","To'rt","Besh","Olti","Yetti","Sakkiz","To'qqiz","O'n"],
-  cs: ["Jedna","Dva","Tři","Čtyři","Pět","Šest","Sedm","Osm","Devět","Deset"],
-  uk: ["Один|odyn","Два|dva","Три|try","Чотири|chotyry","П'ять|piat","Шість|shist","Сім|sim","Вісім|visim","Дев'ять|deviat","Десять|desiat"],
-  el: ["Ένα|ena","Δύο|dio","Τρία|tria","Τέσσερα|tessera","Πέντε|pende","Έξι|exi","Επτά|epta","Οκτώ|okto","Εννέα|ennea","Δέκα|deka"],
-  mn: ["Нэг|neg","Хоёр|khoyor","Гурав|gurav","Дөрөв|dorov","Тав|tav","Зургаа|zurgaa","Долоо|doloo","Найм|naim","Ес|yes","Арав|arav"],
-  bg: ["Едно|edno","Две|dve","Три|tri","Четири|chetiri","Пет|pet","Шест|shest","Седем|sedem","Осем|osem","Девет|devet","Десет|deset"],
-  sk: ["Jeden","Dva","Tri","Štyri","Päť","Šesť","Sedem","Osem","Deväť","Desať"],
-  vi: ["Một","Hai","Ba","Bốn","Năm","Sáu","Bảy","Tám","Chín","Mười"],
-  th: ["หนึ่ง|nueng","สอง|song","สาม|sam","สี่|si","ห้า|ha","หก|hok","เจ็ด|chet","แปด|paet","เก้า|kao","สิบ|sip"],
-  lo: ["ໜຶ່ງ|nueng","ສອງ|song","ສາມ|sam","ສີ່|si","ຫ້າ|ha","ຫົກ|hok","ເຈັດ|chet","ແປດ|paet","ເກົ້າ|kao","ສິບ|sip"],
-  ur: ["ایک|aik","دو|do","تین|teen","چار|chaar","پانچ|paanch","چھ|chhe","سات|saat","آٹھ|aath","نو|nau","دس|das"],
-  sq: ["Një","Dy","Tre","Katër","Pesë","Gjashtë","Shtatë","Tetë","Nëntë","Dhjetë"],
-  hy: ["Մեկ|mek","Երկու|yerku","Երեք|yerek","Չորս|chors","Հինգ|hing","Վեց|vets","Յոթ|yot","Ութ|ut","Ինը|iny","Տասը|tasy"],
-  ka: ["ერთი|erti","ორი|ori","სამი|sami","ოთხი|otkhi","ხუთი|khuti","ექვსი|ekvsi","შვიდი|shvidi","რვა|rva","ცხრა|tskhra","ათი|ati"],
-  ha: ["Daya","Biyu","Uku","Hudu","Biyar","Shida","Bakwai","Takwas","Tara","Goma"],
-  sv: ["Ett","Två","Tre","Fyra","Fem","Sex","Sju","Åtta","Nio","Tio"],
-  tet: ["Ida","Rua","Tolu","Haat","Lima","Neen","Hitu","Ualu","Sia","Sanulu"],
-  az: ["Bir","İki","Üç","Dörd","Beş","Altı","Yeddi","Səkkiz","Doqquz","On"],
-  id: ["Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh"],
-  tl: ["Isa","Dalawa","Tatlo","Apat","Lima","Anim","Pito","Walo","Siyam","Sampu"],
-};
-
 const META: Record<string, Meta> = {
   ar: { flag: "🇸🇦", native: "العربية", ko: "아랍어", en: "Arabic", zh: "阿拉伯语", ja: "アラビア語", speech: "ar-SA", rtl: true },
   en: { flag: "🇺🇸", native: "English", ko: "영어", en: "English", zh: "英语", ja: "英語", speech: "en-US" },
@@ -251,7 +160,7 @@ export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
     ...(m.speech ? { speech: m.speech } : {}),
     ...(m.rtl ? { rtl: m.rtl } : {}),
     names: { ko: m.ko, en: m.en, zh: m.zh, ja: m.ja, es: m.en, de: m.en, fr: m.en, ar: m.en },
-    phrases: [...RAW[code]!, ...(RAW2[code] ?? []), ...(RAW3[code] ?? []), ...(RAW4[code] ?? [])].map((raw, i) => {
+    phrases: [...RAW[code]!, ...(RAW2[code] ?? [])].map((raw, i) => {
       const [text, roman] = raw.split("|");
       return { key: PHRASE_KEYS[i]!, text: text!, ...(roman ? { roman } : {}) };
     }),
@@ -265,8 +174,13 @@ export const langName = (l: Language, ui: string) => l.names[ui] ?? l.names["en"
 export type Unit = { id: string; icon: string; phraseIdx: number[] };
 
 export const UNITS: Unit[] = [
-  { id: "unit_greetings", icon: "👋", phraseIdx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
-  { id: "unit_transport", icon: "✈️", phraseIdx: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19] },
-  { id: "unit_city", icon: "🏙️", phraseIdx: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29] },
-  { id: "unit_numbers", icon: "🔢", phraseIdx: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39] },
+  { id: "unit_greetings", icon: "👋", phraseIdx: [0, 1, 9] },
+  { id: "unit_basics", icon: "🧊", phraseIdx: [2, 3, 4, 5] },
+  { id: "unit_out", icon: "🧭", phraseIdx: [6, 7] },
+  { id: "unit_survival", icon: "🆘", phraseIdx: [8, 10, 11] },
+  { id: "unit_transport", icon: "✈️", phraseIdx: [12, 13, 14, 15] },
+  { id: "unit_stay", icon: "🏨", phraseIdx: [16, 17] },
+  { id: "unit_dining", icon: "🍽️", phraseIdx: [18, 19] },
+  { id: "unit_emergency", icon: "🚑", phraseIdx: [20, 21] },
+  { id: "unit_directions", icon: "🧊", phraseIdx: [22, 23] },
 ];
