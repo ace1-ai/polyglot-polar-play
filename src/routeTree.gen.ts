@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearnAlphabetRouteImport } from './routes/learn.alphabet'
+import { Route as LearnGrammarRouteImport } from './routes/learn.grammar'
 import { Route as LearnCodeUnitRouteImport } from './routes/learn.$code.$unit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +37,16 @@ const LearnIndexRoute = LearnIndexRouteImport.update({
   path: '/learn/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnAlphabetRoute = LearnAlphabetRouteImport.update({
+  id: '/learn/alphabet',
+  path: '/learn/alphabet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnGrammarRoute = LearnGrammarRouteImport.update({
+  id: '/learn/grammar',
+  path: '/learn/grammar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnCodeUnitRoute = LearnCodeUnitRouteImport.update({
   id: '/learn/$code/$unit',
   path: '/learn/$code/$unit',
@@ -45,6 +57,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/ranking': typeof RankingRoute
+  '/learn/alphabet': typeof LearnAlphabetRoute
+  '/learn/grammar': typeof LearnGrammarRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
@@ -52,6 +66,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/ranking': typeof RankingRoute
+  '/learn/alphabet': typeof LearnAlphabetRoute
+  '/learn/grammar': typeof LearnGrammarRoute
   '/learn': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
@@ -60,19 +76,37 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/ranking': typeof RankingRoute
+  '/learn/alphabet': typeof LearnAlphabetRoute
+  '/learn/grammar': typeof LearnGrammarRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/languages' | '/ranking' | '/learn/' | '/learn/$code/$unit'
+  fullPaths:
+    | '/'
+    | '/languages'
+    | '/ranking'
+    | '/learn/alphabet'
+    | '/learn/grammar'
+    | '/learn/'
+    | '/learn/$code/$unit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/languages' | '/ranking' | '/learn' | '/learn/$code/$unit'
+  to:
+    | '/'
+    | '/languages'
+    | '/ranking'
+    | '/learn/alphabet'
+    | '/learn/grammar'
+    | '/learn'
+    | '/learn/$code/$unit'
   id:
     | '__root__'
     | '/'
     | '/languages'
     | '/ranking'
+    | '/learn/alphabet'
+    | '/learn/grammar'
     | '/learn/'
     | '/learn/$code/$unit'
   fileRoutesById: FileRoutesById
@@ -81,6 +115,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LanguagesRoute: typeof LanguagesRoute
   RankingRoute: typeof RankingRoute
+  LearnAlphabetRoute: typeof LearnAlphabetRoute
+  LearnGrammarRoute: typeof LearnGrammarRoute
   LearnIndexRoute: typeof LearnIndexRoute
   LearnCodeUnitRoute: typeof LearnCodeUnitRoute
 }
@@ -115,6 +151,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/alphabet': {
+      id: '/learn/alphabet'
+      path: '/learn/alphabet'
+      fullPath: '/learn/alphabet'
+      preLoaderRoute: typeof LearnAlphabetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/grammar': {
+      id: '/learn/grammar'
+      path: '/learn/grammar'
+      fullPath: '/learn/grammar'
+      preLoaderRoute: typeof LearnGrammarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/$code/$unit': {
       id: '/learn/$code/$unit'
       path: '/learn/$code/$unit'
@@ -129,6 +179,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LanguagesRoute: LanguagesRoute,
   RankingRoute: RankingRoute,
+  LearnAlphabetRoute: LearnAlphabetRoute,
+  LearnGrammarRoute: LearnGrammarRoute,
   LearnIndexRoute: LearnIndexRoute,
   LearnCodeUnitRoute: LearnCodeUnitRoute,
 }
