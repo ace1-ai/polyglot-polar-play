@@ -5,6 +5,8 @@ export const PHRASE_KEYS = [
   "howmuch", "toilet", "help", "bye", "water", "delicious",
   "airport", "station", "ticket", "taxi", "hotel", "wifi",
   "menu", "bill", "doctor", "police", "left", "right",
+  "coffee", "bread", "cheap", "expensive", "open", "closed",
+  "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10",
 ] as const;
 
 export type PhraseKey = (typeof PHRASE_KEYS)[number];
