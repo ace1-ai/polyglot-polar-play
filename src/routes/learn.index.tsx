@@ -55,6 +55,23 @@ function LearnHub() {
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Link to="/learn/alphabet" className="card-pop flex items-center gap-4 p-5 transition-transform hover:-translate-y-1">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent/25 text-2xl">🔤</span>
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-extrabold">{t("alphabet")}</h2>
+            <p className="text-sm font-bold text-muted-foreground">{t("alphabetDesc")}</p>
+          </div>
+        </Link>
+        <Link to="/learn/grammar" className="card-pop flex items-center gap-4 p-5 transition-transform hover:-translate-y-1">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-success/25 text-2xl">📚</span>
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-extrabold">{t("grammar")}</h2>
+            <p className="text-sm font-bold text-muted-foreground">{t("grammarDesc")}</p>
+          </div>
+        </Link>
+      </div>
+
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {UNITS.map((u, idx) => {
           const done = isDone(lang.code, u.id);
           return (
