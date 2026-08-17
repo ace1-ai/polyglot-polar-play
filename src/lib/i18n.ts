@@ -225,3 +225,30 @@ for (const lang of UI_LANGS) {
   Object.assign(STRINGS[lang.code], EXTRA_STRINGS[lang.code]);
   Object.assign(MEANINGS[lang.code], EXTRA_MEANINGS[lang.code]);
 }
+
+const EXTRA2_STRINGS: Record<UiLang, Dict> = {
+  ko: { unit_city: "거리와 가게", unit_numbers: "숫자 1~10", alphabet: "알파벳 배우기", grammar: "문법 배우기", alphabetDesc: "글자와 소리를 하나씩 익혀요", grammarDesc: "어순과 핵심 규칙을 배워요", letters: "글자", script: "문자 체계", wordOrder: "어순", tips: "핵심 규칙", example: "예문", backLearn: "학습으로 돌아가기", readingNote: "발음 참고" },
+  en: { unit_city: "Street & shops", unit_numbers: "Numbers 1-10", alphabet: "Learn the alphabet", grammar: "Learn grammar", alphabetDesc: "Letters and their sounds, one by one", grammarDesc: "Word order and key rules", letters: "Letters", script: "Writing system", wordOrder: "Word order", tips: "Key rules", example: "Example", backLearn: "Back to learning", readingNote: "Pronunciation note" },
+  zh: { unit_city: "街道与商店", unit_numbers: "数字 1-10", alphabet: "学字母", grammar: "学语法", alphabetDesc: "逐个学习字母与发音", grammarDesc: "语序与核心规则", letters: "字母", script: "文字体系", wordOrder: "语序", tips: "核心规则", example: "例句", backLearn: "返回学习", readingNote: "发音提示" },
+  ja: { unit_city: "街とお店", unit_numbers: "数字 1〜10", alphabet: "アルファベット学習", grammar: "文法学習", alphabetDesc: "文字と音をひとつずつ", grammarDesc: "語順と重要ルール", letters: "文字", script: "文字体系", wordOrder: "語順", tips: "重要ルール", example: "例文", backLearn: "学習に戻る", readingNote: "発音メモ" },
+  ar: { unit_city: "الشارع والمتاجر", unit_numbers: "الأرقام ١-١٠", alphabet: "تعلم الأبجدية", grammar: "تعلم القواعد", alphabetDesc: "الحروف وأصواتها واحدًا تلو الآخر", grammarDesc: "ترتيب الكلمات والقواعد الأساسية", letters: "الحروف", script: "نظام الكتابة", wordOrder: "ترتيب الكلمات", tips: "قواعد أساسية", example: "مثال", backLearn: "العودة للتعلم", readingNote: "ملاحظة النطق" },
+  es: { unit_city: "Calle y tiendas", unit_numbers: "Números 1-10", alphabet: "Aprender el alfabeto", grammar: "Aprender gramática", alphabetDesc: "Letras y sonidos, uno a uno", grammarDesc: "Orden de palabras y reglas clave", letters: "Letras", script: "Sistema de escritura", wordOrder: "Orden de palabras", tips: "Reglas clave", example: "Ejemplo", backLearn: "Volver a aprender", readingNote: "Nota de pronunciación" },
+  de: { unit_city: "Straße & Läden", unit_numbers: "Zahlen 1-10", alphabet: "Alphabet lernen", grammar: "Grammatik lernen", alphabetDesc: "Buchstaben und Laute, einer nach dem anderen", grammarDesc: "Wortstellung und Grundregeln", letters: "Buchstaben", script: "Schriftsystem", wordOrder: "Wortstellung", tips: "Grundregeln", example: "Beispiel", backLearn: "Zurück zum Lernen", readingNote: "Aussprachehinweis" },
+  fr: { unit_city: "Rue & boutiques", unit_numbers: "Nombres 1-10", alphabet: "Apprendre l'alphabet", grammar: "Apprendre la grammaire", alphabetDesc: "Les lettres et leurs sons, une à une", grammarDesc: "Ordre des mots et règles clés", letters: "Lettres", script: "Système d'écriture", wordOrder: "Ordre des mots", tips: "Règles clés", example: "Exemple", backLearn: "Retour à l'apprentissage", readingNote: "Note de prononciation" },
+};
+
+const EXTRA2_MEANINGS: Record<UiLang, Dict> = {
+  ko: { coffee: "커피", bread: "빵", cheap: "싸요", expensive: "비싸요", open: "열림(영업 중)", closed: "닫힘", n1: "1 (하나)", n2: "2 (둘)", n3: "3 (셋)", n4: "4 (넷)", n5: "5 (다섯)", n6: "6 (여섯)", n7: "7 (일곱)", n8: "8 (여덟)", n9: "9 (아홉)", n10: "10 (열)" },
+  en: { coffee: "Coffee", bread: "Bread", cheap: "Cheap", expensive: "Expensive", open: "Open", closed: "Closed", n1: "1 (One)", n2: "2 (Two)", n3: "3 (Three)", n4: "4 (Four)", n5: "5 (Five)", n6: "6 (Six)", n7: "7 (Seven)", n8: "8 (Eight)", n9: "9 (Nine)", n10: "10 (Ten)" },
+  zh: { coffee: "咖啡", bread: "面包", cheap: "便宜", expensive: "贵", open: "营业中", closed: "关门", n1: "1 (一)", n2: "2 (二)", n3: "3 (三)", n4: "4 (四)", n5: "5 (五)", n6: "6 (六)", n7: "7 (七)", n8: "8 (八)", n9: "9 (九)", n10: "10 (十)" },
+  ja: { coffee: "コーヒー", bread: "パン", cheap: "安い", expensive: "高い", open: "営業中", closed: "閉店", n1: "1 (一)", n2: "2 (二)", n3: "3 (三)", n4: "4 (四)", n5: "5 (五)", n6: "6 (六)", n7: "7 (七)", n8: "8 (八)", n9: "9 (九)", n10: "10 (十)" },
+  ar: { coffee: "قهوة", bread: "خبز", cheap: "رخيص", expensive: "غالي", open: "مفتوح", closed: "مغلق", n1: "1 (واحد)", n2: "2 (اثنان)", n3: "3 (ثلاثة)", n4: "4 (أربعة)", n5: "5 (خمسة)", n6: "6 (ستة)", n7: "7 (سبعة)", n8: "8 (ثمانية)", n9: "9 (تسعة)", n10: "10 (عشرة)" },
+  es: { coffee: "Café", bread: "Pan", cheap: "Barato", expensive: "Caro", open: "Abierto", closed: "Cerrado", n1: "1 (Uno)", n2: "2 (Dos)", n3: "3 (Tres)", n4: "4 (Cuatro)", n5: "5 (Cinco)", n6: "6 (Seis)", n7: "7 (Siete)", n8: "8 (Ocho)", n9: "9 (Nueve)", n10: "10 (Diez)" },
+  de: { coffee: "Kaffee", bread: "Brot", cheap: "Billig", expensive: "Teuer", open: "Geöffnet", closed: "Geschlossen", n1: "1 (Eins)", n2: "2 (Zwei)", n3: "3 (Drei)", n4: "4 (Vier)", n5: "5 (Fünf)", n6: "6 (Sechs)", n7: "7 (Sieben)", n8: "8 (Acht)", n9: "9 (Neun)", n10: "10 (Zehn)" },
+  fr: { coffee: "Café", bread: "Pain", cheap: "Bon marché", expensive: "Cher", open: "Ouvert", closed: "Fermé", n1: "1 (Un)", n2: "2 (Deux)", n3: "3 (Trois)", n4: "4 (Quatre)", n5: "5 (Cinq)", n6: "6 (Six)", n7: "7 (Sept)", n8: "8 (Huit)", n9: "9 (Neuf)", n10: "10 (Dix)" },
+};
+
+for (const lang of UI_LANGS) {
+  Object.assign(STRINGS[lang.code], EXTRA2_STRINGS[lang.code]);
+  Object.assign(MEANINGS[lang.code], EXTRA2_MEANINGS[lang.code]);
+}
