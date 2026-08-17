@@ -7,9 +7,9 @@ export const Route = createFileRoute("/learn/")({
   head: () => ({
     meta: [
       { title: "언어 학습 — 폴라링고 여행 회화 커리큘럼" },
-      { name: "description", content: "9개 단원, 24개 여행 필수 표현으로 구성된 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
+      { name: "description", content: "단원마다 표현 10개, 총 40개 여행 필수 표현과 알파벳·문법 학습까지. 하트 없이 무제한 도전." },
       { property: "og:title", content: "언어 학습 — 폴라링고" },
-      { property: "og:description", content: "9개 단원의 여행 회화 커리큘럼을 게임처럼 학습하세요." },
+      { property: "og:description", content: "단원별 표현 10개의 여행 회화 커리큘럼과 알파벳·문법 학습." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -52,6 +52,23 @@ function LearnHub() {
 
       <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-muted">
         <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / UNITS.length) * 100}%` }} />
+      </div>
+
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Link to="/learn/alphabet" className="card-pop flex items-center gap-4 p-5 transition-transform hover:-translate-y-1">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent/25 text-2xl">🔤</span>
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-extrabold">{t("alphabet")}</h2>
+            <p className="text-sm font-bold text-muted-foreground">{t("alphabetDesc")}</p>
+          </div>
+        </Link>
+        <Link to="/learn/grammar" className="card-pop flex items-center gap-4 p-5 transition-transform hover:-translate-y-1">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-success/25 text-2xl">📚</span>
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-extrabold">{t("grammar")}</h2>
+            <p className="text-sm font-bold text-muted-foreground">{t("grammarDesc")}</p>
+          </div>
+        </Link>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
