@@ -139,7 +139,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   ko: {
     chapters: "챕터", chHome: "홈", chSelect: "언어 선택", chLearn: "언어 학습", chRank: "실시간 랭킹",
     homeDesc: "폴라링고 소개와 나의 학습 현황", selectDesc: "40개 언어 중 배울 언어를 고르고 교체하세요",
-    learnDesc: "여행 회화 커리큘럼 9단원을 게임처럼", rankDesc: "지금 접속한 실제 참가자들의 순위",
+    learnDesc: "여행 회화 커리큘럼 12단원을 게임처럼", rankDesc: "지금 접속한 실제 참가자들의 순위",
     go: "이동", heroCta: "지금 시작하기", online: "접속 중", nowLearning: "학습 중",
     liveEmpty: "아직 접속한 참가자가 없어요. 학습을 시작하면 순위에 올라갑니다!",
     curriculum: "커리큘럼", units: "단원", phrases: "표현",
@@ -148,7 +148,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   en: {
     chapters: "Chapters", chHome: "Home", chSelect: "Choose language", chLearn: "Learn", chRank: "Live ranking",
     homeDesc: "About Polalingo and your progress", selectDesc: "Pick or swap from 40 languages",
-    learnDesc: "9 travel units, played like a game", rankDesc: "Ranking of real learners online now",
+    learnDesc: "12 travel units, played like a game", rankDesc: "Ranking of real learners online now",
     go: "Open", heroCta: "Start now", online: "Online", nowLearning: "Learning",
     liveEmpty: "No learners online yet. Start a lesson to join the board!",
     curriculum: "Curriculum", units: "units", phrases: "phrases",
@@ -157,7 +157,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   zh: {
     chapters: "章节", chHome: "首页", chSelect: "选择语言", chLearn: "语言学习", chRank: "实时排行",
     homeDesc: "了解北极灵与你的学习进度", selectDesc: "在40种语言中选择或更换",
-    learnDesc: "9个旅行单元，像游戏一样学", rankDesc: "当前在线真实学习者排名",
+    learnDesc: "12个旅行单元，像游戏一样学", rankDesc: "当前在线真实学习者排名",
     go: "进入", heroCta: "立即开始", online: "在线", nowLearning: "学习中",
     liveEmpty: "目前还没有在线学习者。开始学习即可上榜！",
     curriculum: "课程", units: "单元", phrases: "表达",
@@ -166,7 +166,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   ja: {
     chapters: "チャプター", chHome: "ホーム", chSelect: "言語を選ぶ", chLearn: "言語学習", chRank: "リアルタイム順位",
     homeDesc: "ポラリンゴの紹介と学習状況", selectDesc: "40言語から選択・交換",
-    learnDesc: "旅行会話9ユニットをゲーム感覚で", rankDesc: "今オンラインの実際の学習者ランキング",
+    learnDesc: "旅行会話12ユニットをゲーム感覚で", rankDesc: "今オンラインの実際の学習者ランキング",
     go: "開く", heroCta: "今すぐ始める", online: "オンライン", nowLearning: "学習中",
     liveEmpty: "まだオンラインの学習者はいません。学習を始めるとランクインします！",
     curriculum: "カリキュラム", units: "ユニット", phrases: "表現",
@@ -175,7 +175,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   ar: {
     chapters: "الفصول", chHome: "الرئيسية", chSelect: "اختر اللغة", chLearn: "التعلم", chRank: "الترتيب المباشر",
     homeDesc: "عن بولالينغو وتقدمك", selectDesc: "اختر أو بدّل من بين 40 لغة",
-    learnDesc: "9 وحدات سفر بأسلوب اللعب", rankDesc: "ترتيب المتعلمين المتصلين الآن",
+    learnDesc: "12 وحدة سفر بأسلوب اللعب", rankDesc: "ترتيب المتعلمين المتصلين الآن",
     go: "افتح", heroCta: "ابدأ الآن", online: "متصل", nowLearning: "يتعلم",
     liveEmpty: "لا يوجد متعلمون متصلون بعد. ابدأ درسًا لتظهر في القائمة!",
     curriculum: "المنهج", units: "وحدات", phrases: "عبارات",
@@ -184,7 +184,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   es: {
     chapters: "Capítulos", chHome: "Inicio", chSelect: "Elegir idioma", chLearn: "Aprender", chRank: "Ranking en vivo",
     homeDesc: "Sobre Polalingo y tu progreso", selectDesc: "Elige o cambia entre 40 idiomas",
-    learnDesc: "9 unidades de viaje como un juego", rankDesc: "Ranking de estudiantes conectados ahora",
+    learnDesc: "12 unidades de viaje como un juego", rankDesc: "Ranking de estudiantes conectados ahora",
     go: "Abrir", heroCta: "Empezar ya", online: "En línea", nowLearning: "Aprendiendo",
     liveEmpty: "Aún no hay estudiantes conectados. ¡Empieza una lección para aparecer!",
     curriculum: "Currículo", units: "unidades", phrases: "frases",
@@ -193,7 +193,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   de: {
     chapters: "Kapitel", chHome: "Start", chSelect: "Sprache wählen", chLearn: "Lernen", chRank: "Live-Rangliste",
     homeDesc: "Über Polalingo und deinen Fortschritt", selectDesc: "Aus 40 Sprachen wählen oder wechseln",
-    learnDesc: "9 Reise-Einheiten wie ein Spiel", rankDesc: "Rangliste der gerade aktiven Lernenden",
+    learnDesc: "12 Reise-Einheiten wie ein Spiel", rankDesc: "Rangliste der gerade aktiven Lernenden",
     go: "Öffnen", heroCta: "Jetzt starten", online: "Online", nowLearning: "Lernt",
     liveEmpty: "Noch niemand online. Starte eine Lektion und komm auf die Liste!",
     curriculum: "Lehrplan", units: "Einheiten", phrases: "Ausdrücke",
@@ -202,7 +202,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   fr: {
     chapters: "Chapitres", chHome: "Accueil", chSelect: "Choisir la langue", chLearn: "Apprendre", chRank: "Classement en direct",
     homeDesc: "À propos de Polalingo et ta progression", selectDesc: "Choisis ou change parmi 40 langues",
-    learnDesc: "9 unités de voyage comme un jeu", rankDesc: "Classement des apprenants connectés",
+    learnDesc: "12 unités de voyage comme un jeu", rankDesc: "Classement des apprenants connectés",
     go: "Ouvrir", heroCta: "Commencer", online: "En ligne", nowLearning: "Apprend",
     liveEmpty: "Aucun apprenant connecté pour l'instant. Commence une leçon !",
     curriculum: "Programme", units: "unités", phrases: "expressions",
@@ -225,3 +225,57 @@ for (const lang of UI_LANGS) {
   Object.assign(STRINGS[lang.code], EXTRA_STRINGS[lang.code]);
   Object.assign(MEANINGS[lang.code], EXTRA_MEANINGS[lang.code]);
 }
+
+// ---- Chapters 10-12, grammar & alphabet ----
+const EXTRA_STRINGS2: Record<UiLang, Dict> = {
+  ko: { unit_shopping: "쇼핑과 흥정", unit_culture: "문화와 예절", unit_review: "종합 복습",
+    grammar: "문법 배우기", alphabet: "알파벳 배우기", grammarDesc: "어순과 기본 규칙을 익혀요", alphabetDesc: "글자와 발음을 익혀요",
+    wordOrder: "어순", letters: "글자", sound: "소리", tips: "핵심 규칙", perUnit: "단원당 표현",
+    gGender: "명사에 성(性)이 있어요", gNoGender: "명사에 성 구분이 없어요", gCases: "격변화가 있어요", gNoCases: "격변화가 거의 없어요",
+    gArticles: "관사를 사용해요", gNoArticles: "관사가 없어요", gFormal: "높임말·존댓말 구분이 중요해요", gNoFormal: "존댓말 구분이 크지 않아요",
+    scriptName: "문자" },
+  en: { unit_shopping: "Shopping & bargaining", unit_culture: "Culture & manners", unit_review: "Full review",
+    grammar: "Learn grammar", alphabet: "Learn alphabet", grammarDesc: "Word order and core rules", alphabetDesc: "Letters and their sounds",
+    wordOrder: "Word order", letters: "Letters", sound: "Sound", tips: "Key rules", perUnit: "phrases per unit",
+    gGender: "Nouns have grammatical gender", gNoGender: "No grammatical gender", gCases: "Nouns change by case", gNoCases: "Almost no case endings",
+    gArticles: "Uses articles", gNoArticles: "No articles", gFormal: "Politeness levels matter", gNoFormal: "Politeness levels are simple",
+    scriptName: "Script" },
+  zh: { unit_shopping: "购物与议价", unit_culture: "文化与礼仪", unit_review: "综合复习",
+    grammar: "学习语法", alphabet: "学习字母", grammarDesc: "语序与基本规则", alphabetDesc: "字母与发音",
+    wordOrder: "语序", letters: "字母", sound: "发音", tips: "核心规则", perUnit: "每单元表达",
+    gGender: "名词有性别", gNoGender: "名词无性别", gCases: "有格变化", gNoCases: "几乎没有格变化",
+    gArticles: "使用冠词", gNoArticles: "没有冠词", gFormal: "敬语区分很重要", gNoFormal: "敬语区分不多",
+    scriptName: "文字" },
+  ja: { unit_shopping: "買い物と交渉", unit_culture: "文化とマナー", unit_review: "総合復習",
+    grammar: "文法を学ぶ", alphabet: "文字を学ぶ", grammarDesc: "語順と基本ルール", alphabetDesc: "文字と発音",
+    wordOrder: "語順", letters: "文字", sound: "音", tips: "重要ルール", perUnit: "1ユニットの表現",
+    gGender: "名詞に性がある", gNoGender: "名詞に性がない", gCases: "格変化がある", gNoCases: "格変化はほぼない",
+    gArticles: "冠詞を使う", gNoArticles: "冠詞がない", gFormal: "敬語の区別が大切", gNoFormal: "敬語の区別は少ない",
+    scriptName: "文字体系" },
+  ar: { unit_shopping: "التسوق والمساومة", unit_culture: "الثقافة والآداب", unit_review: "مراجعة شاملة",
+    grammar: "تعلم القواعد", alphabet: "تعلم الحروف", grammarDesc: "ترتيب الكلمات والقواعد الأساسية", alphabetDesc: "الحروف وأصواتها",
+    wordOrder: "ترتيب الكلمات", letters: "الحروف", sound: "الصوت", tips: "قواعد أساسية", perUnit: "عبارات لكل وحدة",
+    gGender: "الأسماء لها جنس نحوي", gNoGender: "لا يوجد جنس نحوي", gCases: "توجد حالات إعرابية", gNoCases: "لا توجد حالات إعرابية تقريبًا",
+    gArticles: "تستخدم أدوات التعريف", gNoArticles: "لا توجد أدوات تعريف", gFormal: "مستويات التأدب مهمة", gNoFormal: "مستويات التأدب بسيطة",
+    scriptName: "النظام الكتابي" },
+  es: { unit_shopping: "Compras y regateo", unit_culture: "Cultura y modales", unit_review: "Repaso general",
+    grammar: "Aprender gramática", alphabet: "Aprender alfabeto", grammarDesc: "Orden de palabras y reglas básicas", alphabetDesc: "Letras y sonidos",
+    wordOrder: "Orden de palabras", letters: "Letras", sound: "Sonido", tips: "Reglas clave", perUnit: "frases por unidad",
+    gGender: "Los sustantivos tienen género", gNoGender: "Sin género gramatical", gCases: "Tiene casos", gNoCases: "Casi sin casos",
+    gArticles: "Usa artículos", gNoArticles: "Sin artículos", gFormal: "Los niveles de cortesía importan", gNoFormal: "Cortesía sencilla",
+    scriptName: "Escritura" },
+  de: { unit_shopping: "Einkaufen & Handeln", unit_culture: "Kultur & Umgangsformen", unit_review: "Gesamtwiederholung",
+    grammar: "Grammatik lernen", alphabet: "Alphabet lernen", grammarDesc: "Wortstellung und Grundregeln", alphabetDesc: "Buchstaben und Laute",
+    wordOrder: "Wortstellung", letters: "Buchstaben", sound: "Laut", tips: "Kernregeln", perUnit: "Ausdrücke pro Einheit",
+    gGender: "Substantive haben ein Genus", gNoGender: "Kein grammatisches Genus", gCases: "Hat Fälle", gNoCases: "Kaum Fälle",
+    gArticles: "Nutzt Artikel", gNoArticles: "Keine Artikel", gFormal: "Höflichkeitsformen sind wichtig", gNoFormal: "Höflichkeitsformen einfach",
+    scriptName: "Schrift" },
+  fr: { unit_shopping: "Achats et marchandage", unit_culture: "Culture et politesse", unit_review: "Révision générale",
+    grammar: "Apprendre la grammaire", alphabet: "Apprendre l'alphabet", grammarDesc: "Ordre des mots et règles de base", alphabetDesc: "Lettres et sons",
+    wordOrder: "Ordre des mots", letters: "Lettres", sound: "Son", tips: "Règles clés", perUnit: "expressions par unité",
+    gGender: "Les noms ont un genre", gNoGender: "Pas de genre grammatical", gCases: "Possède des cas", gNoCases: "Presque pas de cas",
+    gArticles: "Utilise des articles", gNoArticles: "Pas d'articles", gFormal: "Les niveaux de politesse comptent", gNoFormal: "Politesse simple",
+    scriptName: "Écriture" },
+};
+
+for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EXTRA_STRINGS2[lang.code]);
