@@ -50,6 +50,10 @@ export const GRAMMAR: Record<string, Grammar> = {
   az: g({ order: "SOV", cases: true, articles: false }),
   id: g({ articles: false }),
   tl: g({ order: "VSO" }),
+  tpi: g({ articles: false }),
+  he: g({ order: "SVO", gender: true }),
+  gn: g({ articles: false }),
+  tt: g({ order: "SOV", cases: true, articles: false, formality: true }),
 };
 
 export const getGrammar = (code: string): Grammar => GRAMMAR[code] ?? D;
@@ -86,6 +90,8 @@ export const ALPHABETS: Record<string, Alphabet> = {
   hi: L("Devanagari देवनागरी", "अ/a आ/aa इ/i ई/ii उ/u ऊ/uu ए/e ऐ/ai ओ/o औ/au क/ka ख/kha ग/ga घ/gha च/cha छ/chha ज/ja ट/ta ड/da ण/na त/ta द/da न/na प/pa ब/ba म/ma य/ya र/ra ल/la व/va श/sha स/sa ह/ha"),
   th: L("Thai อักษรไทย", "ก/k ข/kh ค/kh ง/ng จ/ch ฉ/ch ช/ch ซ/s ด/d ต/t ถ/th ท/th น/n บ/b ป/p ผ/ph พ/ph ฟ/f ม/m ย/y ร/r ล/l ว/w ส/s ห/h อ/o"),
   lo: L("Lao ອັກສອນລາວ", "ກ/k ຂ/kh ຄ/kh ງ/ng ຈ/ch ຊ/s ຍ/ny ດ/d ຕ/t ຖ/th ທ/th ນ/n ບ/b ປ/p ຜ/ph ພ/ph ຟ/f ມ/m ຢ/y ຣ/r ລ/l ວ/w ສ/s ຫ/h ອ/o"),
+  he: L("Hebrew אלפבית", "א/a ב/b ג/g ד/d ה/h ו/v ז/z ח/kh ט/t י/y כ/k ל/l מ/m נ/n ס/s ע/' פ/p צ/ts ק/k ר/r ש/sh ת/t"),
+  tt: L("Cyrillic Татар", "А/a Ә/ä Б/b В/v Г/g Д/d Е/ye Ж/zh З/z И/i Й/y К/k Л/l М/m Н/n Ң/ñ О/o Ө/ö П/p Р/r С/s Т/t У/u Ү/ü Ф/f Х/kh Һ/h Ц/ts Ч/ch Ш/sh Ы/ı Э/e Ю/yu Я/ya"),
 };
 
 export const getAlphabet = (code: string, native: string): Alphabet =>
