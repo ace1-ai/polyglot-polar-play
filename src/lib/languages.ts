@@ -59,6 +59,10 @@ const RAW: Record<string, string[]> = {
   tet: ["Bondia","Obrigadu","Sin","Lae","Favór ida","Deskulpa","Folin hira?","Sintina iha ne'ebé?","Tulun!","Adeus","Bee","Midar"],
   az: ["Salam","Təşəkkür edirəm","Bəli","Xeyr","Zəhmət olmasa","Bağışlayın","Bu neçəyədir?","Tualet haradadır?","Kömək edin!","Sağ olun","Su","Dadlı"],
   id: ["Halo","Terima kasih","Ya","Tidak","Tolong","Maaf","Berapa harganya?","Di mana toilet?","Tolong!","Sampai jumpa","Air","Enak"],
+  tpi: ["Gude","Tenkyu","Yes","Nogat","Plis","Sori","Hamas long en?","Smolhaus i stap we?","Halivim mi!","Gutbai","Wara","Switpela"],
+  he: ["שלום|shalom","תודה|toda","כן|ken","לא|lo","בבקשה|bevakasha","סליחה|slicha","כמה זה עולה?|kama ze ole?","איפה השירותים?|eifo hasherutim?","הצילו!|hatsilu!","להתראות|lehitraot","מים|maim","טעים|taim"],
+  gn: ["Mba'éichapa","Aguyje","Heẽ","Nahániri","Ikatúpa","Ñyrõ","Hepypa?","Moõpa oĩ sanitário?","Pytyvõ!","Jajotopata","Y","He"],
+  tt: ["Исәнмесез|isänmesez","Рәхмәт|rähmät","Әйе|äye","Юк|yuk","Зинһар|zinhar","Гафу итегез|gafu itegez","Бу күпме тора?|bu küpme tora?","Бәдрәф кайда?|bädräf qayda?","Ярдәм итегез!|yardäm itegez!","Сау булыгыз|saw bulygyz","Су|su","Тәмле|tämle"],
   tl: ["Kumusta","Salamat","Oo","Hindi","Pakiusap","Paumanhin","Magkano ito?","Nasaan ang banyo?","Saklolo!","Paalam","Tubig","Masarap"],
 };
 
@@ -105,6 +109,10 @@ const RAW2: Record<string, string[]> = {
   tet: ["Aeroportu","Estasaun","Bilhete","Taksi","Otel","Wi-Fi","Menu","Konta","Doutór","Polísia","Karuk","Loos"],
   az: ["Hava limanı","Stansiya","Bilet","Taksi","Otel","Wi-Fi","Menyu","Hesab","Həkim","Polis","Sol","Sağ"],
   id: ["Bandara","Stasiun","Tiket","Taksi","Hotel","Wi-Fi","Menu","Bon","Dokter","Polisi","Kiri","Kanan"],
+  tpi: ["Balus ples","Steson","Tiket","Teksi","Hotel","Wi-Fi","Menyu","Bil","Dokta","Polis","Lephan","Raithan"],
+  he: ["שדה תעופה|sde teufa","תחנה|tachana","כרטיס|kartis","מונית|monit","מלון|malon","וויי-פיי|wai-fai","תפריט|tafrit","חשבון|kheshbon","רופא|rofe","משטרה|mishtara","שמאלה|smola","ימינה|yamina"],
+  gn: ["Aeropuerto","Estasión","Tikéte","Táxi","Hotél","Wi-Fi","Menú","Kuenta","Pohãnohára","Tahachi","Asu goty","Akatú goty"],
+  tt: ["Аэропорт|aeroport","Вокзал|vokzal","Билет|bilet","Такси|taksi","Кунакханә|qunaqxanä","Вай-фай|vay-fay","Меню|menyu","Хисап|xisap","Табиб|tabib","Полиция|politsiya","Сулга|sulga","Уңга|uñga"],
   tl: ["Paliparan","Istasyon","Tiket","Taksi","Hotel","Wi-Fi","Menu","Bayarin","Doktor","Pulis","Kaliwa","Kanan"],
 };
 
@@ -148,6 +156,10 @@ const META: Record<string, Meta> = {
   tet: { flag: "🇹🇱", native: "Tetun", ko: "태툼어", en: "Tetum", zh: "德顿语", ja: "テトゥン語" },
   az: { flag: "🇦🇿", native: "Azərbaycan", ko: "아제르바이잔어", en: "Azerbaijani", zh: "阿塞拜疆语", ja: "アゼルバイジャン語" },
   id: { flag: "🇮🇩", native: "Bahasa Indonesia", ko: "인도네시아어", en: "Indonesian", zh: "印尼语", ja: "インドネシア語", speech: "id-ID" },
+  tpi: { flag: "🇵🇬", native: "Tok Pisin", ko: "톡피진어", en: "Tok Pisin", zh: "托克皮辛语", ja: "トクピシン語" },
+  he: { flag: "🇮🇱", native: "עברית", ko: "히브리어", en: "Hebrew", zh: "希伯来语", ja: "ヘブライ語", speech: "he-IL", rtl: true },
+  gn: { flag: "🇵🇾", native: "Avañe'ẽ", ko: "과라니어", en: "Guarani", zh: "瓜拉尼语", ja: "グアラニー語" },
+  tt: { flag: "🇷🇺", native: "Татарча", ko: "타타르어", en: "Tatar", zh: "鞑靼语", ja: "タタール語" },
   tl: { flag: "🇵🇭", native: "Filipino", ko: "필리핀어", en: "Filipino", zh: "菲律宾语", ja: "フィリピン語" },
 };
 
