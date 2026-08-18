@@ -7,9 +7,9 @@ export const Route = createFileRoute("/learn/")({
   head: () => ({
     meta: [
       { title: "언어 학습 — 폴라링고 여행 회화 커리큘럼" },
-      { name: "description", content: "9개 단원, 24개 여행 필수 표현으로 구성된 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
+      { name: "description", content: "12개 단원, 단원마다 12개 표현으로 구성된 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
       { property: "og:title", content: "언어 학습 — 폴라링고" },
-      { property: "og:description", content: "9개 단원의 여행 회화 커리큘럼을 게임처럼 학습하세요." },
+      { property: "og:description", content: "12개 단원의 여행 회화 커리큘럼을 게임처럼 학습하세요." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
