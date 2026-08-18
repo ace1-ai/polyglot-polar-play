@@ -54,6 +54,23 @@ function LearnHub() {
         <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / UNITS.length) * 100}%` }} />
       </div>
 
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <Link to="/grammar" className="btn-pop flex items-center gap-3 border-2 border-border bg-card px-4 py-3 text-left">
+          <span className="text-2xl">📚</span>
+          <span>
+            <span className="block font-display font-extrabold">{t("grammar")}</span>
+            <span className="block text-xs font-bold text-muted-foreground">{t("grammarDesc")}</span>
+          </span>
+        </Link>
+        <Link to="/alphabet" className="btn-pop flex items-center gap-3 border-2 border-border bg-card px-4 py-3 text-left">
+          <span className="text-2xl">🔤</span>
+          <span>
+            <span className="block font-display font-extrabold">{t("alphabet")}</span>
+            <span className="block text-xs font-bold text-muted-foreground">{t("alphabetDesc")}</span>
+          </span>
+        </Link>
+      </div>
+
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {UNITS.map((u, idx) => {
           const done = isDone(lang.code, u.id);
