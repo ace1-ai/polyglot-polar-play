@@ -48,6 +48,7 @@ type Ctx = {
   rtl: boolean;
   setUi: (ui: UiLang) => void;
   setActive: (code: string) => void;
+  setName: (name: string) => void;
   toggleLang: (code: string) => void;
   completeUnit: (lang: string, unitId: string, xp: number) => void;
   isDone: (lang: string, unitId: string) => boolean;
@@ -114,6 +115,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [data, persist],
   );
 
+  const setName = useCallback(
+    (name: string) => persist({ ...data, name: name.slice(0, 24) }),
+    [data, persist],
+  );
+
+  const _unusedToggle = useCallback(
+    (code: string) => {
+      const has = data.myLangs.includes(code);
+      const myLangs = has ? data.myLangs.filter((c) => c !== code) : [...data.myLangs, code];
+      const active = has && data.active === code ? (myLangs[0] ?? "") : has ? data.active : code;
+      persist({ ...data, myLangs, active });
+    },
+    [data, persist],
+  );
+
   const completeUnit = useCallback(
     (lang: string, unitId: string, xp: number) => {
       const id = `${lang}:${unitId}`;
@@ -138,11 +154,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       rtl: RTL_UI.includes(data.ui),
       setUi,
       setActive,
+      setName,
       toggleLang,
       completeUnit,
       isDone: (lang, unitId) => data.done.includes(`${lang}:${unitId}`),
     }),
-    [data, ready, setUi, setActive, toggleLang, completeUnit],
+    [data, ready, setUi, setActive, setName, toggleLang, completeUnit],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
