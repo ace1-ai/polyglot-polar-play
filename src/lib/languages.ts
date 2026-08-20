@@ -64,6 +64,13 @@ const RAW: Record<string, string[]> = {
   gn: ["Mba'éichapa","Aguyje","Heẽ","Nahániri","Ikatúpa","Ñyrõ","Hepypa?","Moõpa oĩ sanitário?","Pytyvõ!","Jajotopata","Y","He"],
   tt: ["Исәнмесез|isänmesez","Рәхмәт|rähmät","Әйе|äye","Юк|yuk","Зинһар|zinhar","Гафу итегез|gafu itegez","Бу күпме тора?|bu küpme tora?","Бәдрәф кайда?|bädräf qayda?","Ярдәм итегез!|yardäm itegez!","Сау булыгыз|saw bulygyz","Су|su","Тәмле|tämle"],
   tl: ["Kumusta","Salamat","Oo","Hindi","Pakiusap","Paumanhin","Magkano ito?","Nasaan ang banyo?","Saklolo!","Paalam","Tubig","Masarap"],
+  km: ["សួស្តី|suostei","អរគុណ|arkun","បាទ/ចាស|baat/chaa","ទេ|te","សូម|som","សុំទោស|som toh","តម្លៃប៉ុន្មាន?|tamlai ponman?","បង្គន់នៅឯណា?|bangkon nov ae na?","ជួយផង!|chuoy phong!","លាហើយ|lea haey","ទឹក|tuk","ឆ្ងាញ់|chngañ"],
+  tg: ["Салом|salom","Ташаккур|tashakkur","Ҳа|ha","Не|ne","Лутфан|lutfan","Бубахшед|bubakhshed","Чанд пул аст?|chand pul ast?","Ҳоҷатхона куҷост?|hojatkhona kujost?","Кумак кунед!|kumak kuned!","Хайр|khayr","Об|ob","Бомазза|bomazza"],
+  si: ["ආයුබෝවන්|ayubowan","ස්තූතියි|stutiyi","ඔව්|ow","නැහැ|naha","කරුණාකර|karunakara","සමාවෙන්න|samavenna","මිල කීයද?|mila kiyada?","වැසිකිළිය කොහෙද?|wasikiliya koheda?","උදව් කරන්න!|udaw karanna!","ගිහින් එන්නම්|gihin ennam","වතුර|wathura","රසයි|rasai"],
+  ky: ["Салам|salam","Рахмат|rahmat","Ооба|ooba","Жок|jok","Сураныч|suranych","Кечиресиз|kechiresiz","Канча турат?|kancha turat?","Даараткана кайда?|daaratkana kaida?","Жардам бериңиз!|jardam beringiz!","Кош болуңуз|kosh bolunguz","Суу|suu","Даамдуу|daamduu"],
+  ku: ["Silav","Spas","Erê","Na","Ji kerema xwe","Bibore","Ev çend e?","Destav li ku ye?","Alîkarî!","Bi xatirê te","Av","Bi tam"],
+  pap: ["Bon dia","Danki","Sí","No","Por fabor","Despensa","Kuantu ta kosta?","Unda tin baño?","Yudansa!","Ayó","Awa","Delisioso"],
+  jam: ["Wah gwaan","Tank yu","Yeh man","No man","Pliiz","Beg yu pardon","Ow much dis cost?","Weh di bat'room deh?","Elp mi!","Waak gud","Wata","Nyam gud"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
@@ -114,6 +121,13 @@ const RAW2: Record<string, string[]> = {
   gn: ["Aeropuerto","Estasión","Tikéte","Táxi","Hotél","Wi-Fi","Menú","Kuenta","Pohãnohára","Tahachi","Asu goty","Akatú goty"],
   tt: ["Аэропорт|aeroport","Вокзал|vokzal","Билет|bilet","Такси|taksi","Кунакханә|qunaqxanä","Вай-фай|vay-fay","Меню|menyu","Хисап|xisap","Табиб|tabib","Полиция|politsiya","Сулга|sulga","Уңга|uñga"],
   tl: ["Paliparan","Istasyon","Tiket","Taksi","Hotel","Wi-Fi","Menu","Bayarin","Doktor","Pulis","Kaliwa","Kanan"],
+  km: ["អាកាសយានដ្ឋាន|akasyeanhdthan","ស្ថានីយ|sthaniy","សំបុត្រ|sambot","តាក់ស៊ី|taksi","សណ្ឋាគារ|santhakea","វ៉ាយហ្វាយ|wifi","ម៉ឺនុយ|menu","វិក្កយបត្រ|vikkayabath","វេជ្ជបណ្ឌិត|vejjabandet","ប៉ូលិស|polis","ឆ្វេង|chveng","ស្តាំ|sdam"],
+  tg: ["Фурудгоҳ|furudgoh","Истгоҳ|istgoh","Чипта|chipta","Такси|taksi","Меҳмонхона|mehmonkhona","Вай-фай|vay-fay","Меню|menyu","Ҳисоб|hisob","Духтур|dukhtur","Полис|polis","Чап|chap","Рост|rost"],
+  si: ["ගුවන් තොටුපළ|guwan thotupala","දුම්රියපොළ|dumriyapola","ටිකට්|tikat","කුලී රථය|kuli rathaya","හෝටලය|hotalaya","වයිෆයි|wifi","මෙනුව|menuwa","බිල|bila","වෛද්‍යවරයා|vaidyavaraya","පොලිසිය|polisiya","වම|wama","දකුණ|dakuna"],
+  ky: ["Аэропорт|aeroport","Бекет|beket","Билет|bilet","Такси|taksi","Мейманкана|meymankana","Вай-фай|vay-fay","Меню|menyu","Эсеп|esep","Дарыгер|daryger","Милиция|militsiya","Сол|sol","Оң|ong"],
+  ku: ["Balafirgeh","Stasyon","Bilêt","Taksî","Otêl","Wi-Fi","Menû","Hesab","Bijîşk","Polîs","Çep","Rast"],
+  pap: ["Aeropuerto","Stashon","Beshete","Taksi","Hotel","Wi-Fi","Menu","Kuenta","Dokter","Polis","Robes","Drechi"],
+  jam: ["Erport","Stiechan","Tikit","Taxi","Otel","Wi-Fi","Menyu","Bill","Dokta","Poliis","Lef","Rait"],
 };
 
 const META: Record<string, Meta> = {
@@ -161,6 +175,13 @@ const META: Record<string, Meta> = {
   gn: { flag: "🇵🇾", native: "Avañe'ẽ", ko: "과라니어", en: "Guarani", zh: "瓜拉尼语", ja: "グアラニー語" },
   tt: { flag: "🇷🇺", native: "Татарча", ko: "타타르어", en: "Tatar", zh: "鞑靼语", ja: "タタール語" },
   tl: { flag: "🇵🇭", native: "Filipino", ko: "필리핀어", en: "Filipino", zh: "菲律宾语", ja: "フィリピン語" },
+  km: { flag: "🇰🇭", native: "ភាសាខ្មែរ", ko: "크메르어", en: "Khmer", zh: "高棉语", ja: "クメール語", speech: "km-KH" },
+  tg: { flag: "🇹🇯", native: "Тоҷикӣ", ko: "타지크어", en: "Tajik", zh: "塔吉克语", ja: "タジク語" },
+  si: { flag: "🇱🇰", native: "සිංහල", ko: "싱할라어", en: "Sinhala", zh: "僧伽罗语", ja: "シンハラ語", speech: "si-LK" },
+  ky: { flag: "🇰🇬", native: "Кыргызча", ko: "키르기스어", en: "Kyrgyz", zh: "吉尔吉斯语", ja: "キルギス語" },
+  ku: { flag: "🇹🇷", native: "Kurdî", ko: "쿠르드어", en: "Kurdish", zh: "库尔德语", ja: "クルド語" },
+  pap: { flag: "🇦🇼", native: "Papiamentu", ko: "파피아멘토어", en: "Papiamento", zh: "帕皮阿门托语", ja: "パピアメント語" },
+  jam: { flag: "🇯🇲", native: "Patwa", ko: "자메이카 파투아어", en: "Jamaican Patois", zh: "牙买加土语", ja: "ジャマイカ・パトワ語" },
 };
 
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
