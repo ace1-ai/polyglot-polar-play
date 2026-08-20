@@ -14,6 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
+      chat_bans: {
+        Row: {
+          created_at: string
+          reason: string
+          until: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          reason?: string
+          until: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          reason?: string
+          until?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          flag: string
+          hidden: boolean
+          id: string
+          likes: number
+          name: string
+          reports: number
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          flag?: string
+          hidden?: boolean
+          id?: string
+          likes?: number
+          name: string
+          reports?: number
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          flag?: string
+          hidden?: boolean
+          id?: string
+          likes?: number
+          name?: string
+          reports?: number
+        }
+        Relationships: []
+      }
+      chat_reactions: {
+        Row: {
+          actor_id: string
+          created_at: string
+          kind: string
+          message_id: string
+        }
+        Insert: {
+          actor_id: string
+          created_at?: string
+          kind: string
+          message_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          kind?: string
+          message_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_reactions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "chat_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notices: {
         Row: {
           body: string
