@@ -120,16 +120,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [data, persist],
   );
 
-  const _unusedToggle = useCallback(
-    (code: string) => {
-      const has = data.myLangs.includes(code);
-      const myLangs = has ? data.myLangs.filter((c) => c !== code) : [...data.myLangs, code];
-      const active = has && data.active === code ? (myLangs[0] ?? "") : has ? data.active : code;
-      persist({ ...data, myLangs, active });
-    },
-    [data, persist],
-  );
-
   const completeUnit = useCallback(
     (lang: string, unitId: string, xp: number) => {
       const id = `${lang}:${unitId}`;
