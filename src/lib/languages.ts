@@ -71,6 +71,9 @@ const RAW: Record<string, string[]> = {
   ku: ["Silav","Spas","Erê","Na","Ji kerema xwe","Bibore","Ev çend e?","Destav li ku ye?","Alîkarî!","Bi xatirê te","Av","Bi tam"],
   pap: ["Bon dia","Danki","Sí","No","Por fabor","Despensa","Kuantu ta kosta?","Unda tin baño?","Yudansa!","Ayó","Awa","Delisioso"],
   jam: ["Wah gwaan","Tank yu","Yeh man","No man","Pliiz","Beg yu pardon","Ow much dis cost?","Weh di bat'room deh?","Elp mi!","Waak gud","Wata","Nyam gud"],
+  sl: ["Živjo","Hvala","Da","Ne","Prosim","Oprostite","Koliko stane?","Kje je stranišče?","Na pomoč!","Nasvidenje","Voda","Okusno"],
+  ta: ["வணக்கம்|vanakkam","நன்றி|nandri","ஆம்|aam","இல்லை|illai","தயவுசெய்து|thayavuseithu","மன்னிக்கவும்|mannikkavum","இது எவ்வளவு?|idhu evvalavu?","கழிவறை எங்கே?|kazhivarai enge?","உதவி!|udhavi!","போய் வருகிறேன்|poi varugiren","தண்ணீர்|thanneer","சுவையானது|suvaiyaanadhu"],
+  ig: ["Ndewo","Daalụ","Ee","Mba","Biko","Ndo","Ego ole ka ọ bụ?","Ebee ka mposi dị?","Nyere m aka!","Ka ọ dị","Mmiri","Ọ tọrọ ụtọ"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
