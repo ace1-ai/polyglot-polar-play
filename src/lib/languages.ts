@@ -71,6 +71,9 @@ const RAW: Record<string, string[]> = {
   ku: ["Silav","Spas","Erê","Na","Ji kerema xwe","Bibore","Ev çend e?","Destav li ku ye?","Alîkarî!","Bi xatirê te","Av","Bi tam"],
   pap: ["Bon dia","Danki","Sí","No","Por fabor","Despensa","Kuantu ta kosta?","Unda tin baño?","Yudansa!","Ayó","Awa","Delisioso"],
   jam: ["Wah gwaan","Tank yu","Yeh man","No man","Pliiz","Beg yu pardon","Ow much dis cost?","Weh di bat'room deh?","Elp mi!","Waak gud","Wata","Nyam gud"],
+  sl: ["Živjo","Hvala","Da","Ne","Prosim","Oprostite","Koliko stane?","Kje je stranišče?","Na pomoč!","Nasvidenje","Voda","Okusno"],
+  ta: ["வணக்கம்|vanakkam","நன்றி|nandri","ஆம்|aam","இல்லை|illai","தயவுசெய்து|thayavuseithu","மன்னிக்கவும்|mannikkavum","இது எவ்வளவு?|idhu evvalavu?","கழிவறை எங்கே?|kazhivarai enge?","உதவி!|udhavi!","போய் வருகிறேன்|poi varugiren","தண்ணீர்|thanneer","சுவையானது|suvaiyaanadhu"],
+  ig: ["Ndewo","Daalụ","Ee","Mba","Biko","Ndo","Ego ole ka ọ bụ?","Ebee ka mposi dị?","Nyere m aka!","Ka ọ dị","Mmiri","Ọ tọrọ ụtọ"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
@@ -128,6 +131,9 @@ const RAW2: Record<string, string[]> = {
   ku: ["Balafirgeh","Stasyon","Bilêt","Taksî","Otêl","Wi-Fi","Menû","Hesab","Bijîşk","Polîs","Çep","Rast"],
   pap: ["Aeropuerto","Stashon","Beshete","Taksi","Hotel","Wi-Fi","Menu","Kuenta","Dokter","Polis","Robes","Drechi"],
   jam: ["Erport","Stiechan","Tikit","Taxi","Otel","Wi-Fi","Menyu","Bill","Dokta","Poliis","Lef","Rait"],
+  sl: ["Letališče","Postaja","Vozovnica","Taksi","Hotel","Wi-Fi","Jedilnik","Račun","Zdravnik","Policija","Levo","Desno"],
+  ta: ["விமான நிலையம்|vimana nilaiyam","நிலையம்|nilaiyam","டிக்கெட்|ticket","டாக்சி|taxi","விடுதி|viduthi","வைஃபை|wifi","மெனு|menu","கட்டணப் பட்டியல்|kattana pattiyal","மருத்துவர்|maruthuvar","காவல்துறை|kavalthurai","இடது|idathu","வலது|valathu"],
+  ig: ["Ọdụ ụgbọelu","Ọdụ ụgbọ","Tiketi","Tagzi","Họtel","Wi-Fi","Menu","Ụgwọ","Dọkịta","Ndị uwe ojii","Aka ekpe","Aka nri"],
 };
 
 const META: Record<string, Meta> = {
@@ -182,6 +188,9 @@ const META: Record<string, Meta> = {
   ku: { flag: "🇹🇷", native: "Kurdî", ko: "쿠르드어", en: "Kurdish", zh: "库尔德语", ja: "クルド語" },
   pap: { flag: "🇦🇼", native: "Papiamentu", ko: "파피아멘토어", en: "Papiamento", zh: "帕皮阿门托语", ja: "パピアメント語" },
   jam: { flag: "🇯🇲", native: "Patwa", ko: "자메이카 파투아어", en: "Jamaican Patois", zh: "牙买加土语", ja: "ジャマイカ・パトワ語" },
+  sl: { flag: "🇸🇮", native: "Slovenščina", ko: "슬로베니아어", en: "Slovenian", zh: "斯洛文尼亚语", ja: "スロベニア語", speech: "sl-SI" },
+  ta: { flag: "🇮🇳", native: "தமிழ்", ko: "타밀어", en: "Tamil", zh: "泰米尔语", ja: "タミル語", speech: "ta-IN" },
+  ig: { flag: "🇳🇬", native: "Igbo", ko: "이보어", en: "Igbo", zh: "伊博语", ja: "イボ語" },
 };
 
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {

@@ -26,6 +26,7 @@ function Home() {
     { to: "/languages" as const, icon: "🌍", title: t("chSelect"), desc: t("selectDesc"), tone: "bg-accent/25" },
     { to: "/learn" as const, icon: "🎮", title: t("chLearn"), desc: t("learnDesc"), tone: "bg-success/25" },
     { to: "/ranking" as const, icon: "🏆", title: t("chRank"), desc: t("rankDesc"), tone: "bg-gold/25" },
+    { to: "/chat" as const, icon: "💬", title: t("chat"), desc: t("chatDesc"), tone: "bg-primary/15" },
   ];
 
   return (
