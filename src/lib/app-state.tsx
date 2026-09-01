@@ -1,5 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
+import { isLimited, PASS_LANGS } from "./languages";
+import {
+  CHECKIN_XP,
+  EVENT_CHECKIN_GOAL,
+  LESSON_MISSION_XP,
+  dayStr,
+  isEventActive,
+  rewardFor,
+} from "./event";
 
 const KEY = "polalingo.v1";
 
@@ -13,6 +22,9 @@ export type SaveData = {
   done: string[]; // "lang:unitId"
   name: string;
   playerId: string;
+  checkIns: string[]; // 출석한 날짜(YYYY-MM-DD), 중복 제외
+  missionDay: string; // 레슨 미션 보상을 받은 날짜
+  unlocked: string[]; // 해금된 한정판 언어
 };
 
 const DEFAULTS: SaveData = {
@@ -25,6 +37,9 @@ const DEFAULTS: SaveData = {
   done: [],
   name: "",
   playerId: "",
+  checkIns: [],
+  missionDay: "",
+  unlocked: [],
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -52,6 +67,10 @@ type Ctx = {
   toggleLang: (code: string) => void;
   completeUnit: (lang: string, unitId: string, xp: number) => void;
   isDone: (lang: string, unitId: string) => boolean;
+  isUnlocked: (code: string) => boolean;
+  claimCheckIn: () => { ok: boolean; reward?: string };
+  checkedToday: boolean;
+  missionDoneToday: boolean;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -85,7 +104,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setReady(true);
   }, []);
 
-  const persist = useCallback((next: SaveData) => {
+  const persist = useCallback((raw: SaveData) => {
+    const unlocked = [...raw.unlocked];
+    for (const p of PASS_LANGS) if (raw.xp >= p.xp && !unlocked.includes(p.code)) unlocked.push(p.code);
+    const next: SaveData = { ...raw, unlocked };
     setData(next);
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
@@ -130,10 +152,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
         streak = data.lastDay && dayDiff(data.lastDay, td) === 1 ? data.streak + 1 : 1;
       }
       if (streak === 0) streak = 1;
-      persist({ ...data, done, xp: data.xp + xp, streak, lastDay: td });
+      const missionBonus = data.missionDay === td ? 0 : LESSON_MISSION_XP;
+      persist({
+        ...data,
+        done,
+        xp: data.xp + xp + missionBonus,
+        streak,
+        lastDay: td,
+        missionDay: td,
+      });
     },
     [data, persist],
   );
+
+  const claimCheckIn = useCallback(() => {
+    const td = dayStr();
+    if (!isEventActive(td)) return { ok: false };
+    if (data.checkIns.includes(td)) return { ok: false };
+    if (data.checkIns.length >= EVENT_CHECKIN_GOAL) return { ok: false };
+    const reward = rewardFor(data.checkIns.length);
+    const unlocked = reward && !data.unlocked.includes(reward) ? [...data.unlocked, reward] : data.unlocked;
+    persist({
+      ...data,
+      checkIns: [...data.checkIns, td],
+      xp: data.xp + CHECKIN_XP,
+      unlocked,
+    });
+    return reward ? { ok: true, reward } : { ok: true };
+  }, [data, persist]);
 
   const value = useMemo<Ctx>(
     () => ({
@@ -148,8 +194,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleLang,
       completeUnit,
       isDone: (lang, unitId) => data.done.includes(`${lang}:${unitId}`),
+      isUnlocked: (code) => !isLimited(code) || data.unlocked.includes(code),
+      claimCheckIn,
+      checkedToday: data.checkIns.includes(dayStr()),
+      missionDoneToday: data.missionDay === dayStr(),
     }),
-    [data, ready, setUi, setActive, setName, toggleLang, completeUnit],
+    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
