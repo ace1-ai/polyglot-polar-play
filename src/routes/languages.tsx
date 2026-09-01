@@ -1,7 +1,7 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
-import { LANGUAGES, langName, UNITS } from "@/lib/languages";
+import { LANGUAGES, langName, UNITS, isLimited } from "@/lib/languages";
 
 export const Route = createFileRoute("/languages")({
   head: () => ({
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/languages")({
 });
 
 function LanguagesPage() {
-  const { t, data, toggleLang, setActive, isDone } = useApp();
+  const { t, data, toggleLang, setActive, isDone, isUnlocked } = useApp();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
   const query = q.trim().toLowerCase();
@@ -44,13 +44,33 @@ function LanguagesPage() {
         {list.map((l) => {
           const added = data.myLangs.includes(l.code);
           const cnt = UNITS.filter((u) => isDone(l.code, u.id)).length;
+          const limited = isLimited(l.code);
+          const locked = !isUnlocked(l.code);
+          if (locked) {
+            return (
+              <div key={l.code} className="card-pop border-dashed p-4 opacity-80">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl grayscale">{l.flag}</span>
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-lg font-extrabold">{langName(l, data.ui)}</p>
+                    <p className="truncate text-xs font-bold text-muted-foreground">🍂 {t("limited")} · {t("lockedHint")}</p>
+                  </div>
+                </div>
+                <Link to="/event" className="btn-pop mt-3 block bg-gold px-3 py-2 text-center text-sm font-extrabold text-foreground">
+                  🔒 {t("event")}
+                </Link>
+              </div>
+            );
+          }
           return (
             <div key={l.code} className={`card-pop p-4 ${data.active === l.code ? "border-primary" : ""}`}>
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{l.flag}</span>
                 <div className="min-w-0">
                   <p className="truncate font-display text-lg font-extrabold">{langName(l, data.ui)}</p>
-                  <p className="truncate text-xs font-bold text-muted-foreground">{l.native} · {cnt}/{UNITS.length}</p>
+                  <p className="truncate text-xs font-bold text-muted-foreground">
+                    {limited ? `🍂 ${t("limited")} · ` : ""}{l.native} · {cnt}/{UNITS.length}
+                  </p>
                 </div>
               </div>
               <div className="mt-3 flex gap-2">

@@ -74,6 +74,13 @@ const RAW: Record<string, string[]> = {
   sl: ["Živjo","Hvala","Da","Ne","Prosim","Oprostite","Koliko stane?","Kje je stranišče?","Na pomoč!","Nasvidenje","Voda","Okusno"],
   ta: ["வணக்கம்|vanakkam","நன்றி|nandri","ஆம்|aam","இல்லை|illai","தயவுசெய்து|thayavuseithu","மன்னிக்கவும்|mannikkavum","இது எவ்வளவு?|idhu evvalavu?","கழிவறை எங்கே?|kazhivarai enge?","உதவி!|udhavi!","போய் வருகிறேன்|poi varugiren","தண்ணீர்|thanneer","சுவையானது|suvaiyaanadhu"],
   ig: ["Ndewo","Daalụ","Ee","Mba","Biko","Ndo","Ego ole ka ọ bụ?","Ebee ka mposi dị?","Nyere m aka!","Ka ọ dị","Mmiri","Ọ tọrọ ụtọ"],
+  fo: ["Halló","Takk fyri","Ja","Nei","Gerið so væl","Orsaka","Hvat kostar tað?","Hvar er vesi?","Hjálp!","Farvæl","Vatn","Gott"],
+  is: ["Halló","Takk","Já","Nei","Vinsamlegast","Afsakið","Hvað kostar þetta?","Hvar er klósettið?","Hjálp!","Bless","Vatn","Ljúffengt"],
+  la: ["Salve","Gratias tibi","Ita","Non","Quaeso","Ignosce mihi","Quanti constat?","Ubi est latrina?","Auxilium!","Vale","Aqua","Delectabile"],
+  eu: ["Kaixo","Eskerrik asko","Bai","Ez","Mesedez","Barkatu","Zenbat balio du?","Non dago komuna?","Lagundu!","Agur","Ura","Goxoa"],
+  mt: ["Bonġu","Grazzi","Iva","Le","Jekk jogħġbok","Skużani","Kemm jiswa?","Fejn hu t-tojlit?","Ajjut!","Saħħa","Ilma","Tajjeb"],
+  sr: ["Здраво|zdravo","Хвала|hvala","Да|da","Не|ne","Молим|molim","Извините|izvinite","Колико кошта?|koliko košta?","Где је тоалет?|gde je toalet?","Упомоћ!|upomoć!","Довиђења|doviđenja","Вода|voda","Укусно|ukusno"],
+  ca: ["Hola","Gràcies","Sí","No","Si us plau","Perdoni","Quant costa?","On és el lavabo?","Ajuda!","Adéu","Aigua","Deliciós"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
@@ -134,6 +141,13 @@ const RAW2: Record<string, string[]> = {
   sl: ["Letališče","Postaja","Vozovnica","Taksi","Hotel","Wi-Fi","Jedilnik","Račun","Zdravnik","Policija","Levo","Desno"],
   ta: ["விமான நிலையம்|vimana nilaiyam","நிலையம்|nilaiyam","டிக்கெட்|ticket","டாக்சி|taxi","விடுதி|viduthi","வைஃபை|wifi","மெனு|menu","கட்டணப் பட்டியல்|kattana pattiyal","மருத்துவர்|maruthuvar","காவல்துறை|kavalthurai","இடது|idathu","வலது|valathu"],
   ig: ["Ọdụ ụgbọelu","Ọdụ ụgbọ","Tiketi","Tagzi","Họtel","Wi-Fi","Menu","Ụgwọ","Dọkịta","Ndị uwe ojii","Aka ekpe","Aka nri"],
+  fo: ["Flogvøllur","Støð","Ferðaseðil","Taxa","Hotell","Wi-Fi","Matseðil","Rokningin","Lækni","Politi","Vinstru","Høgru"],
+  is: ["Flugvöllur","Stöð","Miði","Leigubíll","Hótel","Wi-Fi","Matseðill","Reikningurinn","Læknir","Lögregla","Vinstri","Hægri"],
+  la: ["Aeroportus","Statio","Tessera","Raeda meritoria","Deversorium","Rete sine filo","Index ciborum","Ratio","Medicus","Vigiles","Sinistra","Dextra"],
+  eu: ["Aireportua","Geltokia","Txartela","Taxia","Hotela","Wi-Fi","Menua","Kontua","Medikua","Polizia","Ezkerra","Eskuina"],
+  mt: ["Ajruport","Stazzjon","Biljett","Taxi","Lukanda","Wi-Fi","Menu","Il-kont","Tabib","Pulizija","Xellug","Lemin"],
+  sr: ["Аеродром|aerodrom","Станица|stanica","Карта|karta","Такси|taksi","Хотел|hotel","Вај-фај|vaj-faj","Јеловник|jelovnik","Рачун|račun","Лекар|lekar","Полиција|policija","Лево|levo","Десно|desno"],
+  ca: ["Aeroport","Estació","Bitllet","Taxi","Hotel","Wi-Fi","Menú","El compte","Metge","Policia","Esquerra","Dreta"],
 };
 
 const META: Record<string, Meta> = {
@@ -191,6 +205,13 @@ const META: Record<string, Meta> = {
   sl: { flag: "🇸🇮", native: "Slovenščina", ko: "슬로베니아어", en: "Slovenian", zh: "斯洛文尼亚语", ja: "スロベニア語", speech: "sl-SI" },
   ta: { flag: "🇮🇳", native: "தமிழ்", ko: "타밀어", en: "Tamil", zh: "泰米尔语", ja: "タミル語", speech: "ta-IN" },
   ig: { flag: "🇳🇬", native: "Igbo", ko: "이보어", en: "Igbo", zh: "伊博语", ja: "イボ語" },
+  fo: { flag: "🇫🇴", native: "Føroyskt", ko: "페로제도어", en: "Faroese", zh: "法罗语", ja: "フェロー語" },
+  is: { flag: "🇮🇸", native: "Íslenska", ko: "아이슬란드어", en: "Icelandic", zh: "冰岛语", ja: "アイスランド語", speech: "is-IS" },
+  la: { flag: "🏛️", native: "Latina", ko: "라틴어", en: "Latin", zh: "拉丁语", ja: "ラテン語" },
+  eu: { flag: "🏴", native: "Euskara", ko: "바스크어", en: "Basque", zh: "巴斯克语", ja: "バスク語", speech: "eu-ES" },
+  mt: { flag: "🇲🇹", native: "Malti", ko: "몰타어", en: "Maltese", zh: "马耳他语", ja: "マルタ語" },
+  sr: { flag: "🇷🇸", native: "Српски", ko: "세르비아어", en: "Serbian", zh: "塞尔维亚语", ja: "セルビア語", speech: "sr-RS" },
+  ca: { flag: "🎗️", native: "Català", ko: "카탈루냐어", en: "Catalan", zh: "加泰罗尼亚语", ja: "カタルーニャ語", speech: "ca-ES" },
 };
 
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
@@ -232,3 +253,16 @@ export const UNITS: Unit[] = [
   { id: "unit_health", icon: "💊", phraseIdx: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] },
   { id: "unit_review", icon: "🏅", phraseIdx: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] },
 ];
+
+/** 가을 이벤트 한정판 언어 (이벤트 기간에만 획득 가능) */
+export const EVENT_DAY_LANGS = ["fo", "is", "la", "eu", "mt"] as const;
+
+/** 폴라링고 패스 보상 언어 (레벨 달성 시 해금) */
+export const PASS_LANGS: { code: string; level: number; xp: number }[] = [
+  { code: "sr", level: 10, xp: 1000 },
+  { code: "ca", level: 20, xp: 2000 },
+];
+
+export const LIMITED_CODES: string[] = [...EVENT_DAY_LANGS, ...PASS_LANGS.map((p) => p.code)];
+
+export const isLimited = (code: string) => LIMITED_CODES.includes(code);
