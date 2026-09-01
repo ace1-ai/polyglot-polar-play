@@ -253,3 +253,16 @@ export const UNITS: Unit[] = [
   { id: "unit_health", icon: "💊", phraseIdx: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] },
   { id: "unit_review", icon: "🏅", phraseIdx: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] },
 ];
+
+/** 가을 이벤트 한정판 언어 (이벤트 기간에만 획득 가능) */
+export const EVENT_DAY_LANGS = ["fo", "is", "la", "eu", "mt"] as const;
+
+/** 폴라링고 패스 보상 언어 (레벨 달성 시 해금) */
+export const PASS_LANGS: { code: string; level: number; xp: number }[] = [
+  { code: "sr", level: 10, xp: 1000 },
+  { code: "ca", level: 20, xp: 2000 },
+];
+
+export const LIMITED_CODES: string[] = [...EVENT_DAY_LANGS, ...PASS_LANGS.map((p) => p.code)];
+
+export const isLimited = (code: string) => LIMITED_CODES.includes(code);
