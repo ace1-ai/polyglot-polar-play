@@ -1,0 +1,61 @@
+import { EVENT_DAY_LANGS, PASS_LANGS } from "./languages";
+
+/** 가을 이벤트: 총 7일간 진행, 그 안에 5일 출석 체크 (하루 1회, 중복 제외) */
+export const EVENT_START = "2026-09-01";
+export const EVENT_DAYS = 7;
+export const EVENT_CHECKIN_GOAL = 5;
+
+export const CHECKIN_XP = 200;
+export const LESSON_MISSION_XP = 200;
+
+export const dayStr = (d: Date = new Date()) => {
+  const off = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - off).toISOString().slice(0, 10);
+};
+
+export const addDays = (iso: string, n: number) => {
+  const d = new Date(iso + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  return dayStr(d);
+};
+
+export const EVENT_END = addDays(EVENT_START, EVENT_DAYS - 1);
+
+export const isEventActive = (today = dayStr()) => today >= EVENT_START && today <= EVENT_END;
+
+export const daysLeft = (today = dayStr()) => {
+  const ms = new Date(EVENT_END + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime();
+  return Math.max(0, Math.round(ms / 86400000) + 1);
+};
+
+/** 출석 n일차 보상 언어 */
+export const rewardFor = (dayIndex: number) => EVENT_DAY_LANGS[dayIndex];
+
+/** 폴라링고 패스: 1레벨 0xp, 10레벨 1000xp, 20레벨 2000xp */
+export const MAX_LEVEL = 20;
+
+export const xpForLevel = (level: number) => {
+  const L = Math.max(1, Math.min(MAX_LEVEL, level));
+  return L <= 10 ? Math.round(((L - 1) * 1000) / 9) : 1000 + (L - 10) * 100;
+};
+
+export const levelFromXp = (xp: number) => {
+  let lv = 1;
+  for (let l = 1; l <= MAX_LEVEL; l++) if (xp >= xpForLevel(l)) lv = l;
+  return lv;
+};
+
+export const passProgress = (xp: number) => {
+  const level = levelFromXp(xp);
+  if (level >= MAX_LEVEL) return { level, next: MAX_LEVEL, pct: 100, need: 0 };
+  const cur = xpForLevel(level);
+  const next = xpForLevel(level + 1);
+  return {
+    level,
+    next: level + 1,
+    pct: Math.round(((xp - cur) / (next - cur)) * 100),
+    need: next - xp,
+  };
+};
+
+export const passRewards = PASS_LANGS;
