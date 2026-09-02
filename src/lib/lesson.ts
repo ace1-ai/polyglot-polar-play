@@ -39,7 +39,8 @@ export function buildLesson(lang: Language, unitId: string): Question[] {
 
   const qs: Question[] = [];
   target.forEach((p, idx) => {
-    const picks: Question["kind"][] = [kinds[idx % 2]!, kinds[2 + (idx % 2)]!];
+    // 표현은 그대로, 표현당 문제 1개로 문항 수 절반 감소
+    const picks: Question["kind"][] = [kinds[idx % 4]!];
     picks.forEach((kind) => {
       const distractors = shuffle(
         pool.filter((x) => x.key !== p.key),
