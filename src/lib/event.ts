@@ -59,3 +59,19 @@ export const passProgress = (xp: number) => {
 };
 
 export const passRewards = PASS_LANGS;
+
+/** 🇨🇳 중국 이벤트: 18일간, 레슨 완료 수로 한정판 언어 해금 */
+export const CHINA_START = "2026-09-01";
+export const CHINA_DAYS = 18;
+export const CHINA_END = addDays(CHINA_START, CHINA_DAYS - 1);
+export const isChinaActive = (today = dayStr()) => today >= CHINA_START && today <= CHINA_END;
+export const chinaDaysLeft = (today = dayStr()) => {
+  const ms = new Date(CHINA_END + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime();
+  return Math.max(0, Math.round(ms / 86400000) + 1);
+};
+export const CHINA_LANGS: { code: string; lessons: number }[] = [
+  { code: "yue", lessons: 3 },
+  { code: "ug", lessons: 5 },
+  { code: "bo", lessons: 7 },
+  { code: "nan", lessons: 9 },
+];
