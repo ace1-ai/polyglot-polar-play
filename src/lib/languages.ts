@@ -17,6 +17,9 @@ export type Language = {
   speech?: string;
   rtl?: boolean;
   phrases: Phrase[];
+  et: ["Tere","Aitäh","Jah","Ei","Palun","Vabandust","Kui palju see maksab?","Kus on tualett?","Appi!","Head aega","Vesi","Maitsev"],
+  lv: ["Sveiki","Paldies","Jā","Nē","Lūdzu","Atvainojiet","Cik tas maksā?","Kur ir tualete?","Palīgā!","Uz redzēšanos","Ūdens","Garšīgi"],
+  lt: ["Labas","Ačiū","Taip","Ne","Prašau","Atsiprašau","Kiek tai kainuoja?","Kur yra tualetas?","Padėkite!","Viso gero","Vanduo","Skanu"],
 };
 
 const RAW: Record<string, string[]> = {
@@ -85,6 +88,9 @@ const RAW: Record<string, string[]> = {
   mt: ["Bonġu","Grazzi","Iva","Le","Jekk jogħġbok","Skużani","Kemm jiswa?","Fejn hu t-tojlit?","Ajjut!","Saħħa","Ilma","Tajjeb"],
   sr: ["Здраво|zdravo","Хвала|hvala","Да|da","Не|ne","Молим|molim","Извините|izvinite","Колико кошта?|koliko košta?","Где је тоалет?|gde je toalet?","Упомоћ!|upomoć!","Довиђења|doviđenja","Вода|voda","Укусно|ukusno"],
   ca: ["Hola","Gràcies","Sí","No","Si us plau","Perdoni","Quant costa?","On és el lavabo?","Ajuda!","Adéu","Aigua","Deliciós"],
+  et: ["Lennujaam","Jaam","Pilet","Takso","Hotell","Wi-Fi","Menüü","Arve","Arst","Politsei","Vasak","Parem"],
+  lv: ["Lidosta","Stacija","Biļete","Taksometrs","Viesnīca","Wi-Fi","Ēdienkarte","Rēķins","Ārsts","Policija","Pa kreisi","Pa labi"],
+  lt: ["Oro uostas","Stotis","Bilietas","Taksi","Viešbutis","Wi-Fi","Meniu","Sąskaita","Gydytojas","Policija","Kairė","Dešinė"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
@@ -156,6 +162,9 @@ const RAW2: Record<string, string[]> = {
   mt: ["Ajruport","Stazzjon","Biljett","Taxi","Lukanda","Wi-Fi","Menu","Il-kont","Tabib","Pulizija","Xellug","Lemin"],
   sr: ["Аеродром|aerodrom","Станица|stanica","Карта|karta","Такси|taksi","Хотел|hotel","Вај-фај|vaj-faj","Јеловник|jelovnik","Рачун|račun","Лекар|lekar","Полиција|policija","Лево|levo","Десно|desno"],
   ca: ["Aeroport","Estació","Bitllet","Taxi","Hotel","Wi-Fi","Menú","El compte","Metge","Policia","Esquerra","Dreta"],
+  et: { flag: "🇪🇪", native: "Eesti", ko: "에스토니아어", en: "Estonian", zh: "爱沙尼亚语", ja: "エストニア語", speech: "et-EE" },
+  lv: { flag: "🇱🇻", native: "Latviešu", ko: "라트비아어", en: "Latvian", zh: "拉脱维亚语", ja: "ラトビア語", speech: "lv-LV" },
+  lt: { flag: "🇱🇹", native: "Lietuvių", ko: "리투아니아어", en: "Lithuanian", zh: "立陶宛语", ja: "リトアニア語", speech: "lt-LT" },
 };
 
 const META: Record<string, Meta> = {
@@ -278,7 +287,11 @@ export const PASS_LANGS: { code: string; level: number; xp: number }[] = [
 /** 🇨🇳 중국 이벤트 한정판 언어 (레슨 완료 수로 해금) */
 export const CHINA_EVENT_LANGS = ["yue", "ug", "bo", "nan"] as const;
 
+/** 🇪🇪🇱🇻🇱🇹 트리오 발트 이벤트 한정판 언어 (연속 3일 출석) */
+export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
+
 export const LIMITED_CODES: string[] = [
+  ...BALTIC_LANGS,
   ...EVENT_DAY_LANGS,
   ...PASS_LANGS.map((p) => p.code),
   ...CHINA_EVENT_LANGS,
