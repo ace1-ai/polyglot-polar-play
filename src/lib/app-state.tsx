@@ -3,9 +3,11 @@ import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS } from "./languages";
 import {
   CHECKIN_XP,
+  CHINA_LANGS,
   EVENT_CHECKIN_GOAL,
   LESSON_MISSION_XP,
   dayStr,
+  isChinaActive,
   isEventActive,
   rewardFor,
 } from "./event";
@@ -107,6 +109,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const persist = useCallback((raw: SaveData) => {
     const unlocked = [...raw.unlocked];
     for (const p of PASS_LANGS) if (raw.xp >= p.xp && !unlocked.includes(p.code)) unlocked.push(p.code);
+    if (isChinaActive()) {
+      for (const c of CHINA_LANGS)
+        if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);
+    }
     const next: SaveData = { ...raw, unlocked };
     setData(next);
     try {
