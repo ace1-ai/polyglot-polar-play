@@ -20,6 +20,10 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  yue: ["你好|néih hóu","多謝|dō jeh","係|haih","唔係|m̀h haih","唔該|m̀h gōi","對唔住|deui m̀h jyuh","幾多錢？|géi dō chín?","洗手間喺邊度？|sái sáu gāan hái bīn douh?","救命！|gau mehng!","再見|joi gin","水|séui","好味|hóu meih"],
+  ug: ["ياخشىمۇسىز|yaxshimusiz","رەھمەت|rehmet","ھەئە|he'e","ياق|yaq","مەرھەمەت|merhemet","كەچۈرۈڭ|kechürüng","قانچە پۇل؟|qanche pul?","ھاجەتخانا نەدە؟|hajetxana nede?","ياردەم!|yardem!","خەير خوش|xeyr xosh","سۇ|su","مەززىلىك|mezzilik"],
+  bo: ["བཀྲ་ཤིས་བདེ་ལེགས།|tashi delek","ཐུགས་རྗེ་ཆེ།|thuk je che","རེད།|red","མ་རེད།|ma red","གནང་རོགས།|nang rok","དགོངས་དག|gong da","ག་ཚོད་རེད།|ga tsö re?","གསང་སྤྱོད་ག་པར་ཡོད།|sang chö kapar yö?","རོགས་རམ།|rok ram!","བཞུགས་གནང་།|shu nang","ཆུ|chu","ཞིམ་པོ|shimpo"],
+  nan: ["你好|lí-hó","多謝|to-siā","是|sī","毋是|m̄-sī","拜託|pài-thok","歹勢|pháinn-sè","偌濟錢？|guā-tsē tsînn?","便所佇佗位？|piān-sóo tī tó-uī?","救人喔！|kiù-lâng ooh!","再會|tsài-huē","水|tsuí","好食|hó-tsia̍h"],
   ar: ["مرحبا|marhaban","شكرا|shukran","نعم|na'am","لا|laa","من فضلك|min fadlik","عفوا|afwan","بكم هذا؟|bikam hadha?","أين الحمام؟|ayna al-hammam?","النجدة!|an-najda!","مع السلامة|ma'a as-salama","ماء|maa'","لذيذ|ladheedh"],
   en: ["Hello","Thank you","Yes","No","Please","Excuse me","How much is it?","Where is the toilet?","Help!","Goodbye","Water","Delicious"],
   es: ["Hola","Gracias","Sí","No","Por favor","Perdón","¿Cuánto cuesta?","¿Dónde está el baño?","¡Ayuda!","Adiós","Agua","Delicioso"],
@@ -87,6 +91,10 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  yue: ["機場|gēi chèuhng","車站|chē jaahm","飛|fēi","的士|dīk sí","酒店|jáu dim","無線網絡|mòuh sin móhng lok","餐牌|chāan páai","埋單|màaih dāan","醫生|yī sāng","警察|gíng chaat","左|jó","右|yauh"],
+  ug: ["ئايرودروم|ayrodrom","بېكەت|béket","بېلەت|bélet","تاكسى|taksi","مېھمانخانا|méhmanxana","سىمسىز تور|simsiz tor","تىزىملىك|tizimlik","ھېساب|hésab","دوختۇر|doxtur","ساقچى|saqchi","سول|sol","ئوڭ|ong"],
+  bo: ["གནམ་ཐང་།|nam thang","འབབ་ཚུགས།|bap tsuk","འགྲོ་བྱང་།|dro jang","རླངས་འཁོར།|lang khor","མགྲོན་ཁང་།|drön khang","ཝའི་ཧྥའི།|wai fai","ཟས་ཐོ།|se to","རྩིས་ཐོ།|tsi to","སྨན་པ།|men pa","ཉེན་རྟོག་པ།|nyen tok pa","གཡོན།|yön","གཡས།|yä"],
+  nan: ["飛行場|hui-hîng-tiûnn","車頭|tshia-thâu","車票|tshia-phiò","計程車|kè-tîng-tshia","旅社|lú-siā","無線網路|bô-suànn bāng-lōo","菜單|tshài-tuann","數單|siàu-tuann","醫生|i-sing","警察|kíng-tshat","倒手爿|tò-tshiú-pîng","正手爿|tsiànn-tshiú-pîng"],
   ar: ["مطار|matar","محطة|mahatta","تذكرة|tathkara","تاكسي|taksi","فندق|funduq","واي فاي|wai fai","قائمة الطعام|qa'imat at-ta'am","الفاتورة|al-fatura","طبيب|tabib","شرطة|shurta","يسار|yasar","يمين|yamin"],
   en: ["Airport","Station","Ticket","Taxi","Hotel","Wi-Fi","Menu","The bill","Doctor","Police","Left","Right"],
   es: ["Aeropuerto","Estación","Billete","Taxi","Hotel","Wifi","Menú","La cuenta","Médico","Policía","Izquierda","Derecha"],
@@ -151,6 +159,10 @@ const RAW2: Record<string, string[]> = {
 };
 
 const META: Record<string, Meta> = {
+  yue: { flag: "🇭🇰", native: "廣東話", ko: "광둥어", en: "Cantonese", zh: "粤语", ja: "広東語", speech: "zh-HK" },
+  ug: { flag: "🏵️", native: "ئۇيغۇرچە", ko: "신장 위구르어", en: "Uyghur", zh: "维吾尔语", ja: "ウイグル語", rtl: true },
+  bo: { flag: "🏔️", native: "བོད་སྐད།", ko: "티베트어", en: "Tibetan", zh: "藏语", ja: "チベット語" },
+  nan: { flag: "🇹🇼", native: "臺灣話", ko: "대만어", en: "Taiwanese Hokkien", zh: "台语", ja: "台湾語", speech: "zh-TW" },
   ar: { flag: "🇸🇦", native: "العربية", ko: "아랍어", en: "Arabic", zh: "阿拉伯语", ja: "アラビア語", speech: "ar-SA", rtl: true },
   en: { flag: "🇺🇸", native: "English", ko: "영어", en: "English", zh: "英语", ja: "英語", speech: "en-US" },
   es: { flag: "🇪🇸", native: "Español", ko: "스페인어", en: "Spanish", zh: "西班牙语", ja: "スペイン語", speech: "es-ES" },
@@ -263,6 +275,13 @@ export const PASS_LANGS: { code: string; level: number; xp: number }[] = [
   { code: "ca", level: 20, xp: 2000 },
 ];
 
-export const LIMITED_CODES: string[] = [...EVENT_DAY_LANGS, ...PASS_LANGS.map((p) => p.code)];
+/** 🇨🇳 중국 이벤트 한정판 언어 (레슨 완료 수로 해금) */
+export const CHINA_EVENT_LANGS = ["yue", "ug", "bo", "nan"] as const;
+
+export const LIMITED_CODES: string[] = [
+  ...EVENT_DAY_LANGS,
+  ...PASS_LANGS.map((p) => p.code),
+  ...CHINA_EVENT_LANGS,
+];
 
 export const isLimited = (code: string) => LIMITED_CODES.includes(code);
