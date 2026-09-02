@@ -1,8 +1,8 @@
 import { EVENT_DAY_LANGS, PASS_LANGS } from "./languages";
 
-/** 가을 이벤트: 총 7일간 진행, 그 안에 5일 출석 체크 (하루 1회, 중복 제외) */
+/** 가을 이벤트: 총 12일간 진행, 그 안에 5일 출석 체크 (하루 1회, 중복 제외) */
 export const EVENT_START = "2026-09-01";
-export const EVENT_DAYS = 7;
+export const EVENT_DAYS = 12;
 export const EVENT_CHECKIN_GOAL = 5;
 
 export const CHECKIN_XP = 200;
