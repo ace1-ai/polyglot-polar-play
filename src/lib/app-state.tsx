@@ -3,9 +3,11 @@ import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS } from "./languages";
 import {
   CHECKIN_XP,
+  CHINA_LANGS,
   EVENT_CHECKIN_GOAL,
   LESSON_MISSION_XP,
   dayStr,
+  isChinaActive,
   isEventActive,
   rewardFor,
 } from "./event";
