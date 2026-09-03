@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlphabetRouteImport } from './routes/alphabet'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CreatorRouteImport } from './routes/creator'
 import { Route as EventRouteImport } from './routes/event'
 import { Route as GrammarRouteImport } from './routes/grammar'
 import { Route as LanguagesRouteImport } from './routes/languages'
@@ -39,6 +40,11 @@ const ChatRoute = ChatRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreatorRoute = CreatorRouteImport.update({
+  id: '/creator',
+  path: '/creator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventRoute = EventRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/alphabet': typeof AlphabetRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
+  '/creator': typeof CreatorRoute
   '/event': typeof EventRoute
   '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/alphabet': typeof AlphabetRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
+  '/creator': typeof CreatorRoute
   '/event': typeof EventRoute
   '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/alphabet': typeof AlphabetRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
+  '/creator': typeof CreatorRoute
   '/event': typeof EventRoute
   '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/alphabet'
     | '/chat'
     | '/contact'
+    | '/creator'
     | '/event'
     | '/grammar'
     | '/languages'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/alphabet'
     | '/chat'
     | '/contact'
+    | '/creator'
     | '/event'
     | '/grammar'
     | '/languages'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/alphabet'
     | '/chat'
     | '/contact'
+    | '/creator'
     | '/event'
     | '/grammar'
     | '/languages'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AlphabetRoute: typeof AlphabetRoute
   ChatRoute: typeof ChatRoute
   ContactRoute: typeof ContactRoute
+  CreatorRoute: typeof CreatorRoute
   EventRoute: typeof EventRoute
   GrammarRoute: typeof GrammarRoute
   LanguagesRoute: typeof LanguagesRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creator': {
+      id: '/creator'
+      path: '/creator'
+      fullPath: '/creator'
+      preLoaderRoute: typeof CreatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/event': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlphabetRoute: AlphabetRoute,
   ChatRoute: ChatRoute,
   ContactRoute: ContactRoute,
+  CreatorRoute: CreatorRoute,
   EventRoute: EventRoute,
   GrammarRoute: GrammarRoute,
   LanguagesRoute: LanguagesRoute,
