@@ -75,3 +75,17 @@ export const CHINA_LANGS: { code: string; lessons: number }[] = [
   { code: "bo", lessons: 7 },
   { code: "nan", lessons: 9 },
 ];
+
+/** 🇪🇪🇱🇻🇱🇹 트리오 발트 이벤트: 15일 기간 안에 연속 3일 출석하면 3개 언어 순서대로 해금
+ *  연속이 끊기면 그날부터 다시 1일차로 리셋(기간 내라면 몇 번이든 재도전 가능) */
+export const BALTIC_START = "2026-09-01";
+export const BALTIC_DAYS = 15;
+export const BALTIC_GOAL = 3;
+export const BALTIC_END = addDays(BALTIC_START, BALTIC_DAYS - 1);
+export const isBalticActive = (today = dayStr()) => today >= BALTIC_START && today <= BALTIC_END;
+export const balticDaysLeft = (today = dayStr()) => {
+  const ms = new Date(BALTIC_END + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime();
+  return Math.max(0, Math.round(ms / 86400000) + 1);
+};
+export const BALTIC_REWARDS = ["et", "lv", "lt"] as const;
+export const balticRewardFor = (dayIndex: number) => BALTIC_REWARDS[dayIndex];

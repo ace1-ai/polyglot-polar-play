@@ -19,6 +19,12 @@ import {
   isEventActive,
   passProgress,
   xpForLevel,
+  BALTIC_START,
+  BALTIC_END,
+  BALTIC_GOAL,
+  BALTIC_REWARDS,
+  balticDaysLeft,
+  isBalticActive,
 } from "@/lib/event";
 
 export const Route = createFileRoute("/event")({
@@ -36,13 +42,26 @@ export const Route = createFileRoute("/event")({
 });
 
 function EventPage() {
-  const { data, t, claimCheckIn, checkedToday, missionDoneToday, isUnlocked, setActive } = useApp();
+  const { data, t, claimCheckIn, checkedToday, missionDoneToday, isUnlocked, setActive, claimBaltic, balticCheckedToday } = useApp();
   const [toast, setToast] = useState<string | null>(null);
   const active = isEventActive();
   const done = data.checkIns.length;
   const pass = passProgress(data.xp);
   const chinaOn = isChinaActive();
   const lessonsDone = data.done.length;
+  const balticOn = isBalticActive();
+  const balticStreak = data.balticDays.length;
+
+  const claimBalt = () => {
+    const r = claimBaltic();
+    if (!r.ok) return;
+    const l = r.reward ? getLanguage(r.reward) : undefined;
+    setToast(
+      (r.reset ? `${t("balticReset")} ` : "") +
+        (l ? `${l.flag} ${langName(l, data.ui)} 획득!` : `${t("balticStreak")} +1`),
+    );
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const claim = () => {
     const r = claimCheckIn();
@@ -143,6 +162,46 @@ function EventPage() {
             );
           })}
         </div>
+      </div>
+
+      <h2 className="mt-10 font-display text-2xl font-extrabold">🇪🇪🇱🇻🇱🇹 {t("baltic")}</h2>
+      <div className="mt-3 card-pop p-5">
+        <p className="font-bold text-muted-foreground">
+          {BALTIC_START} ~ {BALTIC_END} · {balticOn ? `D-${balticDaysLeft()}` : t("eventEnded")}
+        </p>
+        <p className="mt-1 text-sm font-bold">{t("balticRule")}</p>
+        <p className="mt-2 text-sm font-extrabold">🔥 {t("balticStreak")}: {Math.min(balticStreak, BALTIC_GOAL)}/{BALTIC_GOAL}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {BALTIC_REWARDS.map((code, i) => {
+            const l = getLanguage(code)!;
+            const got = isUnlocked(code);
+            return (
+              <div key={code} className={`card-pop p-4 text-center ${got ? "border-success bg-success/15" : ""}`}>
+                <p className="text-xs font-extrabold text-muted-foreground">{i + 1}{t("dayNth")}</p>
+                <p className={`mt-1 text-3xl ${got ? "" : "opacity-40 grayscale"}`}>{l.flag}</p>
+                <p className="font-display text-lg font-extrabold">{langName(l, data.ui)}</p>
+                {got ? (
+                  <Link
+                    to="/learn"
+                    onClick={() => setActive(code)}
+                    className="btn-pop mt-2 inline-block bg-primary px-3 py-2 text-sm text-primary-foreground shadow-[0_4px_0_0_oklch(0.5_0.14_240)]"
+                  >
+                    {t("start")}
+                  </Link>
+                ) : (
+                  <p className="mt-2 text-xs font-bold text-muted-foreground">🔒 {i + 1}{t("dayNth")}</p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <button
+          onClick={claimBalt}
+          disabled={!balticOn || balticCheckedToday}
+          className="btn-pop mt-4 w-full bg-gold px-5 py-3 font-extrabold text-foreground disabled:opacity-40"
+        >
+          {!balticOn ? t("eventEnded") : balticCheckedToday ? t("comeTomorrow") : `🔥 ${t("balticBtn")}`}
+        </button>
       </div>
 
       <h2 className="mt-10 font-display text-2xl font-extrabold">🎫 {t("passTitle")}</h2>

@@ -100,6 +100,33 @@ export type Database = {
           },
         ]
       }
+      inquiries: {
+        Row: {
+          body: string
+          contact: string
+          created_at: string
+          handled: boolean
+          id: string
+          name: string
+        }
+        Insert: {
+          body: string
+          contact?: string
+          created_at?: string
+          handled?: boolean
+          id?: string
+          name?: string
+        }
+        Update: {
+          body?: string
+          contact?: string
+          created_at?: string
+          handled?: boolean
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       notices: {
         Row: {
           body: string

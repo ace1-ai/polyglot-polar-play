@@ -10,6 +10,9 @@ import {
   isChinaActive,
   isEventActive,
   rewardFor,
+  BALTIC_GOAL,
+  balticRewardFor,
+  isBalticActive,
 } from "./event";
 
 const KEY = "polalingo.v1";
@@ -27,6 +30,8 @@ export type SaveData = {
   checkIns: string[]; // 출석한 날짜(YYYY-MM-DD), 중복 제외
   missionDay: string; // 레슨 미션 보상을 받은 날짜
   unlocked: string[]; // 해금된 한정판 언어
+  balticDays: string[]; // 트리오 발트 이벤트 연속 출석 날짜(끊기면 리셋)
+  creator: boolean; // 제작자 모드 (모든 한정판 해금)
 };
 
 const DEFAULTS: SaveData = {
@@ -42,6 +47,8 @@ const DEFAULTS: SaveData = {
   checkIns: [],
   missionDay: "",
   unlocked: [],
+  balticDays: [],
+  creator: false,
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -71,6 +78,9 @@ type Ctx = {
   isDone: (lang: string, unitId: string) => boolean;
   isUnlocked: (code: string) => boolean;
   claimCheckIn: () => { ok: boolean; reward?: string };
+  claimBaltic: () => { ok: boolean; reward?: string; reset?: boolean };
+  balticCheckedToday: boolean;
+  setCreator: (on: boolean) => void;
   checkedToday: boolean;
   missionDoneToday: boolean;
 };
@@ -187,6 +197,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return reward ? { ok: true, reward } : { ok: true };
   }, [data, persist]);
 
+  const claimBaltic = useCallback(() => {
+    const td = dayStr();
+    if (!isBalticActive(td)) return { ok: false };
+    if (data.balticDays.includes(td)) return { ok: false };
+    // 연속이 끊겼으면 오늘부터 1일차로 리셋
+    const last = data.balticDays[data.balticDays.length - 1];
+    const broken = !!last && dayDiff(last, td) !== 1;
+    const base = broken || data.balticDays.length >= BALTIC_GOAL ? [] : data.balticDays;
+    const days = [...base, td];
+    const reward = balticRewardFor(days.length - 1);
+    const unlocked = reward && !data.unlocked.includes(reward) ? [...data.unlocked, reward] : data.unlocked;
+    persist({ ...data, balticDays: days, unlocked });
+    return { ok: true, ...(reward ? { reward } : {}), ...(broken ? { reset: true } : {}) };
+  }, [data, persist]);
+
+  const setCreator = useCallback((on: boolean) => persist({ ...data, creator: on }), [data, persist]);
+
   const value = useMemo<Ctx>(
     () => ({
       data,
@@ -200,12 +227,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleLang,
       completeUnit,
       isDone: (lang, unitId) => data.done.includes(`${lang}:${unitId}`),
-      isUnlocked: (code) => !isLimited(code) || data.unlocked.includes(code),
+      isUnlocked: (code) => data.creator || !isLimited(code) || data.unlocked.includes(code),
       claimCheckIn,
+      claimBaltic,
+      setCreator,
+      balticCheckedToday: data.balticDays.includes(dayStr()),
       checkedToday: data.checkIns.includes(dayStr()),
       missionDoneToday: data.missionDay === dayStr(),
     }),
-    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn],
+    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

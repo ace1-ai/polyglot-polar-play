@@ -28,6 +28,8 @@ function Home() {
     { to: "/ranking" as const, icon: "🏆", title: t("chRank"), desc: t("rankDesc"), tone: "bg-gold/25" },
     { to: "/chat" as const, icon: "💬", title: t("chat"), desc: t("chatDesc"), tone: "bg-primary/15" },
     { to: "/event" as const, icon: "🍂", title: t("eventTitle"), desc: t("eventDesc"), tone: "bg-gold/25" },
+    { to: "/contact" as const, icon: "✉️", title: t("contactTitle"), desc: t("contactDesc"), tone: "bg-secondary" },
+    { to: "/creator" as const, icon: "🛠️", title: t("creatorTitle"), desc: t("creatorDesc"), tone: "bg-accent/25" },
   ];
 
   return (

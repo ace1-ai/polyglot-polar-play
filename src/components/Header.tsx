@@ -71,6 +71,12 @@ export function Header() {
           <Link to="/event" className="rounded-lg px-2.5 py-1.5 text-accent-foreground hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🍂 {t("event")}
           </Link>
+          <Link to="/contact" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            ✉️ {t("contact")}
+          </Link>
+          <Link to="/creator" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            🛠️ {t("creator")}
+          </Link>
           <Link to="/notice" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             📢
           </Link>
