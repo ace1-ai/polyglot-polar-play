@@ -17,12 +17,12 @@ export type Language = {
   speech?: string;
   rtl?: boolean;
   phrases: Phrase[];
-  et: ["Tere","Aitäh","Jah","Ei","Palun","Vabandust","Kui palju see maksab?","Kus on tualett?","Appi!","Head aega","Vesi","Maitsev"],
-  lv: ["Sveiki","Paldies","Jā","Nē","Lūdzu","Atvainojiet","Cik tas maksā?","Kur ir tualete?","Palīgā!","Uz redzēšanos","Ūdens","Garšīgi"],
-  lt: ["Labas","Ačiū","Taip","Ne","Prašau","Atsiprašau","Kiek tai kainuoja?","Kur yra tualetas?","Padėkite!","Viso gero","Vanduo","Skanu"],
 };
 
 const RAW: Record<string, string[]> = {
+  et: ["Tere","Aitäh","Jah","Ei","Palun","Vabandust","Kui palju see maksab?","Kus on tualett?","Appi!","Head aega","Vesi","Maitsev"],
+  lv: ["Sveiki","Paldies","Jā","Nē","Lūdzu","Atvainojiet","Cik tas maksā?","Kur ir tualete?","Palīgā!","Uz redzēšanos","Ūdens","Garšīgi"],
+  lt: ["Labas","Ačiū","Taip","Ne","Prašau","Atsiprašau","Kiek tai kainuoja?","Kur yra tualetas?","Padėkite!","Viso gero","Vanduo","Skanu"],
   yue: ["你好|néih hóu","多謝|dō jeh","係|haih","唔係|m̀h haih","唔該|m̀h gōi","對唔住|deui m̀h jyuh","幾多錢？|géi dō chín?","洗手間喺邊度？|sái sáu gāan hái bīn douh?","救命！|gau mehng!","再見|joi gin","水|séui","好味|hóu meih"],
   ug: ["ياخشىمۇسىز|yaxshimusiz","رەھمەت|rehmet","ھەئە|he'e","ياق|yaq","مەرھەمەت|merhemet","كەچۈرۈڭ|kechürüng","قانچە پۇل؟|qanche pul?","ھاجەتخانا نەدە؟|hajetxana nede?","ياردەم!|yardem!","خەير خوش|xeyr xosh","سۇ|su","مەززىلىك|mezzilik"],
   bo: ["བཀྲ་ཤིས་བདེ་ལེགས།|tashi delek","ཐུགས་རྗེ་ཆེ།|thuk je che","རེད།|red","མ་རེད།|ma red","གནང་རོགས།|nang rok","དགོངས་དག|gong da","ག་ཚོད་རེད།|ga tsö re?","གསང་སྤྱོད་ག་པར་ཡོད།|sang chö kapar yö?","རོགས་རམ།|rok ram!","བཞུགས་གནང་།|shu nang","ཆུ|chu","ཞིམ་པོ|shimpo"],
@@ -162,12 +162,12 @@ const RAW2: Record<string, string[]> = {
   mt: ["Ajruport","Stazzjon","Biljett","Taxi","Lukanda","Wi-Fi","Menu","Il-kont","Tabib","Pulizija","Xellug","Lemin"],
   sr: ["Аеродром|aerodrom","Станица|stanica","Карта|karta","Такси|taksi","Хотел|hotel","Вај-фај|vaj-faj","Јеловник|jelovnik","Рачун|račun","Лекар|lekar","Полиција|policija","Лево|levo","Десно|desno"],
   ca: ["Aeroport","Estació","Bitllet","Taxi","Hotel","Wi-Fi","Menú","El compte","Metge","Policia","Esquerra","Dreta"],
-  et: { flag: "🇪🇪", native: "Eesti", ko: "에스토니아어", en: "Estonian", zh: "爱沙尼亚语", ja: "エストニア語", speech: "et-EE" },
-  lv: { flag: "🇱🇻", native: "Latviešu", ko: "라트비아어", en: "Latvian", zh: "拉脱维亚语", ja: "ラトビア語", speech: "lv-LV" },
-  lt: { flag: "🇱🇹", native: "Lietuvių", ko: "리투아니아어", en: "Lithuanian", zh: "立陶宛语", ja: "リトアニア語", speech: "lt-LT" },
 };
 
 const META: Record<string, Meta> = {
+  et: { flag: "🇪🇪", native: "Eesti", ko: "에스토니아어", en: "Estonian", zh: "爱沙尼亚语", ja: "エストニア語", speech: "et-EE" },
+  lv: { flag: "🇱🇻", native: "Latviešu", ko: "라트비아어", en: "Latvian", zh: "拉脱维亚语", ja: "ラトビア語", speech: "lv-LV" },
+  lt: { flag: "🇱🇹", native: "Lietuvių", ko: "리투아니아어", en: "Lithuanian", zh: "立陶宛语", ja: "リトアニア語", speech: "lt-LT" },
   yue: { flag: "🇭🇰", native: "廣東話", ko: "광둥어", en: "Cantonese", zh: "粤语", ja: "広東語", speech: "zh-HK" },
   ug: { flag: "🏵️", native: "ئۇيغۇرچە", ko: "신장 위구르어", en: "Uyghur", zh: "维吾尔语", ja: "ウイグル語", rtl: true },
   bo: { flag: "🏔️", native: "བོད་སྐད།", ko: "티베트어", en: "Tibetan", zh: "藏语", ja: "チベット語" },
