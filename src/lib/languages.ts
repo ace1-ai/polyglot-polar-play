@@ -88,15 +88,15 @@ const RAW: Record<string, string[]> = {
   mt: ["Bonġu","Grazzi","Iva","Le","Jekk jogħġbok","Skużani","Kemm jiswa?","Fejn hu t-tojlit?","Ajjut!","Saħħa","Ilma","Tajjeb"],
   sr: ["Здраво|zdravo","Хвала|hvala","Да|da","Не|ne","Молим|molim","Извините|izvinite","Колико кошта?|koliko košta?","Где је тоалет?|gde je toalet?","Упомоћ!|upomoć!","Довиђења|doviđenja","Вода|voda","Укусно|ukusno"],
   ca: ["Hola","Gràcies","Sí","No","Si us plau","Perdoni","Quant costa?","On és el lavabo?","Ajuda!","Adéu","Aigua","Deliciós"],
-  et: ["Lennujaam","Jaam","Pilet","Takso","Hotell","Wi-Fi","Menüü","Arve","Arst","Politsei","Vasak","Parem"],
-  lv: ["Lidosta","Stacija","Biļete","Taksometrs","Viesnīca","Wi-Fi","Ēdienkarte","Rēķins","Ārsts","Policija","Pa kreisi","Pa labi"],
-  lt: ["Oro uostas","Stotis","Bilietas","Taksi","Viešbutis","Wi-Fi","Meniu","Sąskaita","Gydytojas","Policija","Kairė","Dešinė"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  et: ["Lennujaam","Jaam","Pilet","Takso","Hotell","Wi-Fi","Menüü","Arve","Arst","Politsei","Vasak","Parem"],
+  lv: ["Lidosta","Stacija","Biļete","Taksometrs","Viesnīca","Wi-Fi","Ēdienkarte","Rēķins","Ārsts","Policija","Pa kreisi","Pa labi"],
+  lt: ["Oro uostas","Stotis","Bilietas","Taksi","Viešbutis","Wi-Fi","Meniu","Sąskaita","Gydytojas","Policija","Kairė","Dešinė"],
   yue: ["機場|gēi chèuhng","車站|chē jaahm","飛|fēi","的士|dīk sí","酒店|jáu dim","無線網絡|mòuh sin móhng lok","餐牌|chāan páai","埋單|màaih dāan","醫生|yī sāng","警察|gíng chaat","左|jó","右|yauh"],
   ug: ["ئايرودروم|ayrodrom","بېكەت|béket","بېلەت|bélet","تاكسى|taksi","مېھمانخانا|méhmanxana","سىمسىز تور|simsiz tor","تىزىملىك|tizimlik","ھېساب|hésab","دوختۇر|doxtur","ساقچى|saqchi","سول|sol","ئوڭ|ong"],
   bo: ["གནམ་ཐང་།|nam thang","འབབ་ཚུགས།|bap tsuk","འགྲོ་བྱང་།|dro jang","རླངས་འཁོར།|lang khor","མགྲོན་ཁང་།|drön khang","ཝའི་ཧྥའི།|wai fai","ཟས་ཐོ།|se to","རྩིས་ཐོ།|tsi to","སྨན་པ།|men pa","ཉེན་རྟོག་པ།|nyen tok pa","གཡོན།|yön","གཡས།|yä"],
