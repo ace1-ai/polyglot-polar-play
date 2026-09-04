@@ -90,6 +90,20 @@ const RAW: Record<string, string[]> = {
   ca: ["Hola","Gràcies","Sí","No","Si us plau","Perdoni","Quant costa?","On és el lavabo?","Ajuda!","Adéu","Aigua","Deliciós"],
   mk: ["Здраво|zdravo","Благодарам|blagodaram","Да|da","Не|ne","Ве молам|ve molam","Извинете|izvinete","Колку чини?|kolku chini?","Каде е тоалетот?|kade e toaletot?","Помош!|pomosh!","Довидување|doviduvanje","Вода|voda","Вкусно|vkusno"],
   my: ["မင်္ဂလာပါ|mingalaba","ကျေးဇူးတင်ပါတယ်|kyay zu tin ba deh","ဟုတ်ကဲ့|hoke keh","မဟုတ်ဘူး|ma hoke bu","ကျေးဇူးပြု၍|kyay zu pyu ywe","တောင်းပန်ပါတယ်|taung pan ba deh","ဘယ်လောက်လဲ|bae lauk leh?","အိမ်သာ ဘယ်မှာလဲ|ein tha bae hma leh?","ကူညီပါ!|ku nyi ba!","သွားတော့မယ်|thwa daw meh","ရေ|ye","အရသာရှိတယ်|a ya tha shi deh"],
+  afb: ["السلام عليكم|is-salaam alaykum","مشكور|mashkoor","إي|ee","لا|la","لو سمحت|law samaht","العفو|il-afu","بكم هذا؟|bicham hadha?","وين الحمام؟|wain il-hammam?","النجدة!|in-najda!","في أمان الله|fi aman illah","ماي|may","زين واجد|zain wayid"],
+  arz: ["إزيك|izzayyak","شكرا|shukran","أيوه|aywa","لأ|la","من فضلك|min fadlak","آسف|aasif","بكام ده؟|bikam da?","الحمام فين؟|il-hammam fein?","إلحقوني!|ilhaquni!","سلام|salaam","مية|mayya","حلو أوي|helw awi"],
+  apc: ["مرحبا|marhaba","شكرا|shukran","إيه|eh","لا|la","لو سمحت|law samaht","بعتذر|ba'tizir","قديش حقو؟|addesh ha'o?","وين الحمام؟|wein il-hammam?","إلحقوني!|ilha'uni!","بخاطرك|bikhatrak","مي|may","طيب كتير|tayyeb ktir"],
+  bn: ["নমস্কার|nomoskar","ধন্যবাদ|dhonnobad","হ্যাঁ|hyan","না|na","দয়া করে|doya kore","দুঃখিত|dukkhito","এটার দাম কত?|etar dam koto?","টয়লেট কোথায়?|toilet kothay?","সাহায্য করুন!|shahajjo korun!","বিদায়|biday","পানি|pani","সুস্বাদু|shushadu"],
+  dz: ["ཀུ་ཟུ་ཟང་པོ་ལ།|kuzu zangpo la","བཀའ་དྲིན་ཆེ།|kadrin chhe","ཨིན།|in","མེན།|men","ཞུ།|zhu","དགོངས་མ་ཚོམ།|gongma tshom","འདི་ག་དེམ་ཅིག་མོ།|di gadem chi mo?","ཆབ་གསང་ག་ཏེ་མོ།|chabsang gate mo?","གྲོགས་རམ།|drogram!","ལོག་འཛོམས།|log jam","ཆུ|chhu","ཞིམ་ཏོང་ཏོ།|zhimtongto"],
+  prs: ["سلام|salaam","تشکر|tashakor","بلی|bale","نی|ne","لطفاً|lotfan","ببخشید|bebakhshed","قیمتش چند است؟|qeematash chand ast?","تشناب کجاست؟|tashnab kojast?","کمک!|komak!","خدا حافظ|khoda hafez","آب|aab","مزه‌دار|maza-dar"],
+  ps: ["سلام|salaam","مننه|manana","هو|ho","نه|na","مهرباني وکړئ|mehrabani wukrey","بخښنه غواړم|bakhkhena ghwaram","دا څو دی؟|da tso di?","تشناب چیرته دی؟|tashnab cherta di?","مرسته!|marasta!","خدای پامان|khoday paman","اوبه|obe","خوندور|khwandawar"],
+  hwc: ["Howzit","Mahalo","Yeah","Nah","Please","Sorry ah","How much dis?","Wea da bathroom?","Help!","Shoots, laters","Wata","Broke da mout"],
+  ht: ["Bonjou","Mèsi","Wi","Non","Souple","Eskize m","Konbyen sa ye?","Kote twalèt la?","Anmwe!","Orevwa","Dlo","Bon gou"],
+  gcl: ["Wah gwaan","Tanks","Yes","No","Pleez","Sorry","How much dis?","Weh di toilet deh?","Help!","Later","Wata","Sweet bad"],
+  gyn: ["Hello bai","Tanks","Yes","No","Pleez","Sorry","How much dis cost?","Way de toilet deh?","Help!","Latah","Wata","Sweet fuh so"],
+  ga: ["Dia duit","Go raibh maith agat","Tá","Níl","Le do thoil","Gabh mo leithscéal","Cé mhéad atá air?","Cá bhfuil an leithreas?","Cabhair!","Slán","Uisce","Blasta"],
+  yi: ["שלום עליכם|sholem aleykhem","אַ דאַנק|a dank","יאָ|yo","ניין|neyn","זײַט אַזוי גוט|zayt azoy gut","אַנטשולדיקט|antshuldikt","וויפֿל קאָסט דאָס?|vifl kost dos?","וווּ איז דער קלאָזעט?|vu iz der klozet?","העלפֿט!|helft!","זײַ געזונט|zay gezunt","וואַסער|vaser","געשמאַק|geshmak"],
+  jv: ["Sugeng rawuh","Matur nuwun","Inggih","Boten","Mangga","Nyuwun sewu","Pinten regine?","Kamar cilik wonten pundi?","Tulung!","Sugeng tindak","Banyu","Eca"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
@@ -166,6 +180,20 @@ const RAW2: Record<string, string[]> = {
   ca: ["Aeroport","Estació","Bitllet","Taxi","Hotel","Wi-Fi","Menú","El compte","Metge","Policia","Esquerra","Dreta"],
   mk: ["Аеродром|aerodrom","Станица|stanica","Билет|bilet","Такси|taksi","Хотел|hotel","Вај-фај|vaj-faj","Мени|meni","Сметка|smetka","Лекар|lekar","Полиција|policija","Лево|levo","Десно|desno"],
   my: ["လေဆိပ်|lay seik","ဘူတာ|bu ta","လက်မှတ်|let hmat","တက္ကစီ|te ka si","ဟိုတယ်|ho te","ဝိုင်ဖိုင်|wai fai","မီနူး|mi nu","ငွေစာရင်း|ngwe sa yin","ဆရာဝန်|sa ya wun","ရဲ|yeh","ဘယ်|bae","ညာ|nya"],
+  afb: ["مطار|mataar","محطة|mahatta","تذكرة|tathkara","تاكسي|taksi","فندق|funduq","واي فاي|wai fai","منيو|menu","الحساب|il-hisaab","دكتور|daktor","شرطة|shurta","يسار|yasaar","يمين|yameen"],
+  arz: ["مطار|mataar","محطة|mahatta","تذكرة|tazkara","تاكسي|taksi","فندق|fondo'","واي فاي|wai fai","المنيو|il-menu","الحساب|il-hesab","دكتور|doktor","بوليس|bolis","شمال|shemal","يمين|yemeen"],
+  apc: ["مطار|mataar","محطة|mahatta","تذكرة|tazkara","تكسي|taksi","فندق|funduq","واي فاي|wai fai","منيو|menu","الحساب|il-hsab","دكتور|doktor","شرطة|shurta","شمال|shmal","يمين|yameen"],
+  bn: ["বিমানবন্দর|bimanbondor","স্টেশন|station","টিকিট|tikit","ট্যাক্সি|taxi","হোটেল|hotel","ওয়াই-ফাই|wifi","মেনু|menu","বিল|bil","ডাক্তার|daktar","পুলিশ|pulish","বাম|bam","ডান|dan"],
+  dz: ["གནམ་ཐང་།|namthang","འབབ་ཚུགས།|babtshug","འཛུལ་ཤོག|dzulshog","བརླ་འཁོར།|lakhor","མགྲོན་ཁང་།|dronkhang","ཝའི་ཕའི།|wai fai","ཟས་ཐོ།|zatho","རྩིས་ཐོ།|tsitho","སྨན་པ།|menpa","འགག་སྡོད།|gagdoe","གཡོན།|yoen","གཡས།|yae"],
+  prs: ["میدان هوایی|maidan-e hawayi","ایستگاه|istgah","تکت|tikit","تکسی|taksi","هوتل|hotel","وای‌فای|wai-fai","منو|menu","بل|bil","داکتر|daktar","پولیس|polis","چپ|chap","راست|raast"],
+  ps: ["هوايي ډګر|hawayi dagar","دریځ|dariz","ټکټ|tikit","ټکسي|taksi","هوټل|hotal","وای فای|wai fai","مینو|menu","بل|bil","ډاکټر|daktar","پولیس|polis","کیڼ|kin","ښي|khi"],
+  hwc: ["Erpot","Steshan","Tikit","Taxi","Hotel","Wi-Fi","Menu","Da bill","Docta","Police","Left","Right"],
+  ht: ["Ayewopò","Estasyon","Tikè","Taksi","Otèl","Wi-Fi","Meni","Fakti a","Doktè","Lapolis","Agoch","Adwat"],
+  gcl: ["Erport","Stashan","Tikit","Taxi","Hotel","Wi-Fi","Menu","Di bill","Dacta","Police","Lef","Right"],
+  gyn: ["Erport","Stashan","Tikit","Taxi","Hotel","Wi-Fi","Menu","De bill","Dacta","Police","Lef","Right"],
+  ga: ["Aerfort","Stáisiún","Ticéad","Tacsaí","Óstán","Wi-Fi","Biachlár","An bille","Dochtúir","Na Gardaí","Ar chlé","Ar dheis"],
+  yi: ["פֿליפּלאַץ|flifplats","סטאַנציע|stantsye","בילעט|bilet","טאַקסי|taksi","האָטעל|hotel","וויי-פֿיי|wai-fai","מעניו|menyu","דער חשבון|der kheshbn","דאָקטער|dokter","פּאָליציי|politsey","לינקס|links","רעכטס|rekhts"],
+  jv: ["Bandara","Stasiun","Karcis","Taksi","Hotel","Wi-Fi","Daftar dhaharan","Bon","Dhokter","Pulisi","Kiwa","Tengen"],
 };
 
 const META: Record<string, Meta> = {
@@ -239,6 +267,20 @@ const META: Record<string, Meta> = {
   ca: { flag: "🎗️", native: "Català", ko: "카탈루냐어", en: "Catalan", zh: "加泰罗尼亚语", ja: "カタルーニャ語", speech: "ca-ES" },
   mk: { flag: "🇲🇰", native: "Македонски", ko: "북마케도니아어", en: "Macedonian", zh: "马其顿语", ja: "マケドニア語", speech: "mk-MK" },
   my: { flag: "🇲🇲", native: "မြန်မာဘာသာ", ko: "미얀마어", en: "Burmese", zh: "缅甸语", ja: "ミャンマー語", speech: "my-MM" },
+  afb: { flag: "🇦🇪", native: "خليجي", ko: "걸프 아랍어", en: "Gulf Arabic", zh: "海湾阿拉伯语", ja: "湾岸アラビア語", rtl: true },
+  arz: { flag: "🇪🇬", native: "مصري", ko: "이집트 아랍어", en: "Egyptian Arabic", zh: "埃及阿拉伯语", ja: "エジプトアラビア語", rtl: true },
+  apc: { flag: "🇱🇧", native: "شامي", ko: "레반틴 아랍어", en: "Levantine Arabic", zh: "黎凡特阿拉伯语", ja: "レバント・アラビア語", rtl: true },
+  bn: { flag: "🇧🇩", native: "বাংলা", ko: "벵골어", en: "Bengali", zh: "孟加拉语", ja: "ベンガル語", speech: "bn-BD" },
+  dz: { flag: "🇧🇹", native: "རྫོང་ཁ", ko: "종카어", en: "Dzongkha", zh: "宗卡语", ja: "ゾンカ語" },
+  prs: { flag: "🇦🇫", native: "دری", ko: "다리어", en: "Dari", zh: "达里语", ja: "ダリー語", rtl: true },
+  ps: { flag: "🇦🇫", native: "پښتو", ko: "파슈토어", en: "Pashto", zh: "普什图语", ja: "パシュトー語", rtl: true },
+  hwc: { flag: "🇺🇸", native: "Pidgin", ko: "하와이 크리올어", en: "Hawaiian Creole", zh: "夏威夷克里奥尔语", ja: "ハワイ・クレオール語" },
+  ht: { flag: "🇭🇹", native: "Kreyòl", ko: "아이티 크리올어", en: "Haitian Creole", zh: "海地克里奥尔语", ja: "ハイチ・クレオール語" },
+  gcl: { flag: "🇬🇩", native: "Grenadian Creole", ko: "그레나다 크리올어", en: "Grenadian Creole", zh: "格林纳达克里奥尔语", ja: "グレナダ・クレオール語" },
+  gyn: { flag: "🇬🇾", native: "Creolese", ko: "가이아나 크리올어", en: "Guyanese Creole", zh: "圭亚那克里奥尔语", ja: "ガイアナ・クレオール語" },
+  ga: { flag: "🇮🇪", native: "Gaeilge", ko: "아일랜드어", en: "Irish", zh: "爱尔兰语", ja: "アイルランド語", speech: "ga-IE" },
+  yi: { flag: "🕎", native: "ייִדיש", ko: "이디시어", en: "Yiddish", zh: "意第绪语", ja: "イディッシュ語", rtl: true },
+  jv: { flag: "🇮🇩", native: "Basa Jawa", ko: "자바어", en: "Javanese", zh: "爪哇语", ja: "ジャワ語", speech: "jv-ID" },
 };
 
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
@@ -305,6 +347,10 @@ export const LIMITED_CODES: string[] = [
   ...PASS_LANGS.map((p) => p.code),
   ...CHINA_EVENT_LANGS,
   ...AUTUMN_LESSON_LANGS,
+  ...SHOP_LANGS,
 ];
+
+/** 🛒 상점 언어: 레슨 7개 완료마다 1개씩 교환 가능 */
+export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv"] as const;
 
 export const isLimited = (code: string) => LIMITED_CODES.includes(code);
