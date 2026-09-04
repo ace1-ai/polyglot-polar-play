@@ -9,6 +9,7 @@ import {
   dayStr,
   isChinaActive,
   isEventActive,
+  AUTUMN_LESSON_REWARDS,
   rewardFor,
   BALTIC_GOAL,
   balticRewardFor,
@@ -119,6 +120,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const persist = useCallback((raw: SaveData) => {
     const unlocked = [...raw.unlocked];
     for (const p of PASS_LANGS) if (raw.xp >= p.xp && !unlocked.includes(p.code)) unlocked.push(p.code);
+    if (isEventActive()) {
+      for (const a of AUTUMN_LESSON_REWARDS)
+        if (raw.done.length >= a.lessons && !unlocked.includes(a.code)) unlocked.push(a.code);
+    }
     if (isChinaActive()) {
       for (const c of CHINA_LANGS)
         if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);

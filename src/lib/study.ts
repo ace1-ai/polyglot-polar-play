@@ -95,6 +95,8 @@ export const ALPHABETS: Record<string, Alphabet> = {
   km: L("Khmer អក្សរខ្មែរ", "ក/ka ខ/kha គ/ko ឃ/kho ង/ngo ច/cha ឆ/chha ជ/cho ញ/nyo ដ/da ឋ/tha ឌ/do ណ/na ត/ta ថ/tha ទ/to ធ/tho ន/no ប/ba ផ/pha ព/po ភ/pho ម/mo យ/yo រ/ro ល/lo វ/vo ស/sa ហ/ha ឡ/la អ/a"),
   tg: L("Cyrillic Тоҷикӣ", "А/a Б/b В/v Г/g Ғ/gh Д/d Е/e Ё/yo Ж/zh З/z И/i Ӣ/ī Й/y К/k Қ/q Л/l М/m Н/n О/o П/p Р/r С/s Т/t У/u Ӯ/ū Ф/f Х/kh Ҳ/h Ч/ch Ҷ/j Ш/sh Э/e Ю/yu Я/ya"),
   si: L("Sinhala සිංහල", "අ/a ආ/aa ඇ/ae ඉ/i ඊ/ii උ/u ඌ/uu එ/e ඒ/ee ඔ/o ඕ/oo ක/ka ග/ga ච/cha ජ/ja ට/ta ඩ/da ණ/na ත/tha ද/dha න/na ප/pa බ/ba ම/ma ය/ya ර/ra ල/la ව/va ස/sa හ/ha ළ/la"),
+  mk: L("Cyrillic Македонски", "А/a Б/b В/v Г/g Д/d Ѓ/gj Е/e Ж/zh З/z Ѕ/dz И/i Ј/j К/k Л/l Љ/lj М/m Н/n Њ/nj О/o П/p Р/r С/s Т/t Ќ/kj У/u Ф/f Х/h Ц/ts Ч/ch Џ/dj Ш/sh"),
+  my: L("Burmese မြန်မာအက္ခရာ", "က/ka ခ/kha ဂ/ga ဃ/gha င/nga စ/sa ဆ/hsa ဇ/za ဈ/zha ည/nya ဋ/ta ဌ/hta ဍ/da ဎ/dha ဏ/na တ/ta ထ/hta ဒ/da ဓ/dha န/na ပ/pa ဖ/pha ဗ/ba ဘ/bha မ/ma ယ/ya ရ/ya လ/la ဝ/wa သ/tha ဟ/ha ဠ/la အ/a"),
   ky: L("Cyrillic Кыргызча", "А/a Б/b В/v Г/g Д/d Е/e Ё/yo Ж/j З/z И/i Й/y К/k Л/l М/m Н/n Ң/ng О/o Ө/ö П/p Р/r С/s Т/t У/u Ү/ü Ф/f Х/kh Ц/ts Ч/ch Ш/sh Ы/ı Э/e Ю/yu Я/ya"),
   ta: L("Tamil தமிழ்", "அ/a ஆ/aa இ/i ஈ/ii உ/u ஊ/uu எ/e ஏ/ee ஐ/ai ஒ/o ஓ/oo ஔ/au க/ka ங/nga ச/cha ஞ/nya ட/ta ண/na த/tha ந/na ப/pa ம/ma ய/ya ர/ra ல/la வ/va ழ/zha ள/la ற/ra ன/na"),
   tr: L("Latin (Türk alfabesi)", "A/a B/be C/ce Ç/çe D/de E/e F/fe G/ge Ğ/yumuşak g H/he I/ı İ/i J/je K/ke L/le M/me N/ne O/o Ö/ö P/pe R/re S/se Ş/şe T/te U/u Ü/ü V/ve Y/ye Z/ze"),
