@@ -29,6 +29,13 @@ export const daysLeft = (today = dayStr()) => {
 };
 
 /** 출석 n일차 보상 언어 */
+/** 🍂 가을 이벤트 레슨 보상: 레슨 완료 수로 한정판 언어 해금 (이벤트 기간 내에만) */
+export const AUTUMN_LESSON_REWARDS: { code: string; lessons: number }[] = [
+  { code: "mk", lessons: 1 },
+  { code: "my", lessons: 3 },
+  { code: "ky", lessons: 5 },
+];
+
 export const rewardFor = (dayIndex: number) => EVENT_DAY_LANGS[dayIndex];
 
 /** 폴라링고 패스: 1레벨 0xp, 10레벨 1000xp, 20레벨 2000xp */
