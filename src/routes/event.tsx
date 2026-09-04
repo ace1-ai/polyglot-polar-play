@@ -17,6 +17,7 @@ import {
   MAX_LEVEL,
   daysLeft,
   isEventActive,
+  AUTUMN_LESSON_REWARDS,
   passProgress,
   xpForLevel,
   BALTIC_START,
@@ -126,6 +127,42 @@ function EventPage() {
           <p className="font-display text-lg font-extrabold">🎮 {t("lessonMission")}</p>
           <p className="text-sm font-bold text-muted-foreground">+{LESSON_MISSION_XP} XP · {t("oncePerDay")}</p>
           <p className="mt-2 text-sm font-extrabold">{missionDoneToday ? `✅ ${t("claimed")}` : `⏳ ${t("notYet")}`}</p>
+        </div>
+      </div>
+
+      <h2 className="mt-10 font-display text-2xl font-extrabold">🍂 {t("autumnLesson")}</h2>
+      <div className="mt-3 card-pop p-5">
+        <p className="font-bold text-muted-foreground">
+          {EVENT_START} ~ {EVENT_END} · {active ? `D-${daysLeft()}` : t("eventEnded")}
+        </p>
+        <p className="mt-1 text-sm font-bold">{t("autumnLessonRule")}</p>
+        <p className="mt-2 text-sm font-extrabold">🎮 {t("lessonsDone")}: {lessonsDone}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {AUTUMN_LESSON_REWARDS.map((a) => {
+            const l = getLanguage(a.code)!;
+            const got = isUnlocked(a.code);
+            return (
+              <div key={a.code} className={`card-pop p-4 ${got ? "border-success bg-success/15" : ""}`}>
+                <p className="text-xs font-extrabold text-muted-foreground">🎮 {a.lessons} {t("lessonMission")}</p>
+                <p className={`mt-1 text-3xl ${got ? "" : "opacity-40 grayscale"}`}>{l.flag}</p>
+                <p className="font-display text-lg font-extrabold">{langName(l, data.ui)}</p>
+                <p className="text-xs font-bold text-muted-foreground">{l.native}</p>
+                {got ? (
+                  <Link
+                    to="/learn"
+                    onClick={() => setActive(a.code)}
+                    className="btn-pop mt-2 inline-block bg-primary px-3 py-2 text-sm text-primary-foreground shadow-[0_4px_0_0_oklch(0.5_0.14_240)]"
+                  >
+                    {t("start")}
+                  </Link>
+                ) : (
+                  <p className="mt-2 text-sm font-bold text-muted-foreground">
+                    🔒 {Math.max(0, a.lessons - lessonsDone)} {t("lessonsNeed")}
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
