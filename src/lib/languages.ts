@@ -88,6 +88,8 @@ const RAW: Record<string, string[]> = {
   mt: ["Bonġu","Grazzi","Iva","Le","Jekk jogħġbok","Skużani","Kemm jiswa?","Fejn hu t-tojlit?","Ajjut!","Saħħa","Ilma","Tajjeb"],
   sr: ["Здраво|zdravo","Хвала|hvala","Да|da","Не|ne","Молим|molim","Извините|izvinite","Колико кошта?|koliko košta?","Где је тоалет?|gde je toalet?","Упомоћ!|upomoć!","Довиђења|doviđenja","Вода|voda","Укусно|ukusno"],
   ca: ["Hola","Gràcies","Sí","No","Si us plau","Perdoni","Quant costa?","On és el lavabo?","Ajuda!","Adéu","Aigua","Deliciós"],
+  mk: ["Здраво|zdravo","Благодарам|blagodaram","Да|da","Не|ne","Ве молам|ve molam","Извинете|izvinete","Колку чини?|kolku chini?","Каде е тоалетот?|kade e toaletot?","Помош!|pomosh!","Довидување|doviduvanje","Вода|voda","Вкусно|vkusno"],
+  my: ["မင်္ဂလာပါ|mingalaba","ကျေးဇူးတင်ပါတယ်|kyay zu tin ba deh","ဟုတ်ကဲ့|hoke keh","မဟုတ်ဘူး|ma hoke bu","ကျေးဇူးပြု၍|kyay zu pyu ywe","တောင်းပန်ပါတယ်|taung pan ba deh","ဘယ်လောက်လဲ|bae lauk leh?","အိမ်သာ ဘယ်မှာလဲ|ein tha bae hma leh?","ကူညီပါ!|ku nyi ba!","သွားတော့မယ်|thwa daw meh","ရေ|ye","အရသာရှိတယ်|a ya tha shi deh"],
 };
 
 type Meta = { flag: string; native: string; ko: string; en: string; zh: string; ja: string; speech?: string; rtl?: boolean };
@@ -162,6 +164,8 @@ const RAW2: Record<string, string[]> = {
   mt: ["Ajruport","Stazzjon","Biljett","Taxi","Lukanda","Wi-Fi","Menu","Il-kont","Tabib","Pulizija","Xellug","Lemin"],
   sr: ["Аеродром|aerodrom","Станица|stanica","Карта|karta","Такси|taksi","Хотел|hotel","Вај-фај|vaj-faj","Јеловник|jelovnik","Рачун|račun","Лекар|lekar","Полиција|policija","Лево|levo","Десно|desno"],
   ca: ["Aeroport","Estació","Bitllet","Taxi","Hotel","Wi-Fi","Menú","El compte","Metge","Policia","Esquerra","Dreta"],
+  mk: ["Аеродром|aerodrom","Станица|stanica","Билет|bilet","Такси|taksi","Хотел|hotel","Вај-фај|vaj-faj","Мени|meni","Сметка|smetka","Лекар|lekar","Полиција|policija","Лево|levo","Десно|desno"],
+  my: ["လေဆိပ်|lay seik","ဘူတာ|bu ta","လက်မှတ်|let hmat","တက္ကစီ|te ka si","ဟိုတယ်|ho te","ဝိုင်ဖိုင်|wai fai","မီနူး|mi nu","ငွေစာရင်း|ngwe sa yin","ဆရာဝန်|sa ya wun","ရဲ|yeh","ဘယ်|bae","ညာ|nya"],
 };
 
 const META: Record<string, Meta> = {
@@ -233,6 +237,8 @@ const META: Record<string, Meta> = {
   mt: { flag: "🇲🇹", native: "Malti", ko: "몰타어", en: "Maltese", zh: "马耳他语", ja: "マルタ語" },
   sr: { flag: "🇷🇸", native: "Српски", ko: "세르비아어", en: "Serbian", zh: "塞尔维亚语", ja: "セルビア語", speech: "sr-RS" },
   ca: { flag: "🎗️", native: "Català", ko: "카탈루냐어", en: "Catalan", zh: "加泰罗尼亚语", ja: "カタルーニャ語", speech: "ca-ES" },
+  mk: { flag: "🇲🇰", native: "Македонски", ko: "북마케도니아어", en: "Macedonian", zh: "马其顿语", ja: "マケドニア語", speech: "mk-MK" },
+  my: { flag: "🇲🇲", native: "မြန်မာဘာသာ", ko: "미얀마어", en: "Burmese", zh: "缅甸语", ja: "ミャンマー語", speech: "my-MM" },
 };
 
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
@@ -288,6 +294,9 @@ export const PASS_LANGS: { code: string; level: number; xp: number }[] = [
 export const CHINA_EVENT_LANGS = ["yue", "ug", "bo", "nan"] as const;
 
 /** 🇪🇪🇱🇻🇱🇹 트리오 발트 이벤트 한정판 언어 (연속 3일 출석) */
+/** 🍂 가을 이벤트 레슨 보상 한정판 언어 */
+export const AUTUMN_LESSON_LANGS = ["mk", "my", "ky"] as const;
+
 export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
 
 export const LIMITED_CODES: string[] = [
@@ -295,6 +304,7 @@ export const LIMITED_CODES: string[] = [
   ...EVENT_DAY_LANGS,
   ...PASS_LANGS.map((p) => p.code),
   ...CHINA_EVENT_LANGS,
+  ...AUTUMN_LESSON_LANGS,
 ];
 
 export const isLimited = (code: string) => LIMITED_CODES.includes(code);
