@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
-import { isLimited, PASS_LANGS, SHOP_LANGS } from "./languages";
+import { isLimited, PASS_LANGS, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
   CHECKIN_XP,
   CHINA_LANGS,
