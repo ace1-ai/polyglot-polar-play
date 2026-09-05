@@ -341,6 +341,9 @@ export const AUTUMN_LESSON_LANGS = ["mk", "my", "ky"] as const;
 
 export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
 
+/** 🛒 상점 언어: 레슨 7개 완료마다 1개씩 교환 가능 */
+export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv"] as const;
+
 export const LIMITED_CODES: string[] = [
   ...BALTIC_LANGS,
   ...EVENT_DAY_LANGS,
@@ -350,7 +353,5 @@ export const LIMITED_CODES: string[] = [
   ...SHOP_LANGS,
 ];
 
-/** 🛒 상점 언어: 레슨 7개 완료마다 1개씩 교환 가능 */
-export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv"] as const;
 
 export const isLimited = (code: string) => LIMITED_CODES.includes(code);
