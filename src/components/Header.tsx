@@ -46,7 +46,7 @@ export function Header() {
           <span className="font-display text-xl font-extrabold text-primary">{t("app")}</span>
         </Link>
 
-        <nav className="ml-2 flex items-center gap-1 text-xs font-bold">
+        <nav className="ml-1 flex flex-wrap items-center gap-0.5 text-xs font-bold">
           <Link to="/" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🏠 {t("chHome")}
           </Link>
