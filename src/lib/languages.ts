@@ -354,4 +354,6 @@ export const LIMITED_CODES: string[] = [
 ];
 
 
+export const SHOP_LESSONS_PER_TOKEN = 7;
+
 export const isLimited = (code: string) => LIMITED_CODES.includes(code);

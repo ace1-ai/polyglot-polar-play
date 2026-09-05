@@ -40,6 +40,8 @@ export const STRINGS: Record<UiLang, Dict> = {
     contactName: "이름", contactWay: "연락처(선택)", contactBody: "문의 내용", send: "보내기", sent: "문의가 전송되었어요. 감사합니다!",
     creator: "제작자", creatorTitle: "제작자 모드", creatorDesc: "제작자 비밀번호를 입력하면 모든 한정판 언어와 문의함이 열립니다.",
     creatorCode: "제작자 비밀번호", login: "입장", logout: "나가기", wrongCode: "비밀번호가 올바르지 않아요.",
+    shop: "상점", shopTitle: "언어 상점", shopDesc: "레슨 7개를 완료할 때마다 교환권 1장! 원하는 한정판 언어와 바꾸세요.",
+    shopTokens: "교환권", shopExchange: "교환하기", shopOwned: "보유 중", shopNeed: "레슨 더 필요",
     creatorOn: "제작자 모드 ON · 모든 언어 해금됨", inbox: "문의함", noInquiries: "아직 문의가 없어요.", resolve: "처리 완료",
   },
   en: {
@@ -68,6 +70,8 @@ export const STRINGS: Record<UiLang, Dict> = {
     contactName: "Name", contactWay: "Contact (optional)", contactBody: "Message", send: "Send", sent: "Your message was sent. Thank you!",
     creator: "Creator", creatorTitle: "Creator mode", creatorDesc: "Enter the creator passcode to open every limited language and the inbox.",
     creatorCode: "Creator passcode", login: "Enter", logout: "Leave", wrongCode: "Wrong passcode.",
+    shop: "Shop", shopTitle: "Language shop", shopDesc: "Every 7 lessons you finish earns 1 token. Trade it for a limited language.",
+    shopTokens: "Tokens", shopExchange: "Exchange", shopOwned: "Owned", shopNeed: "more lessons",
     creatorOn: "Creator mode ON — all languages unlocked", inbox: "Inbox", noInquiries: "No inquiries yet.", resolve: "Mark handled",
   },
   zh: {

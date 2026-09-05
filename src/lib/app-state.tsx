@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
-import { isLimited, PASS_LANGS } from "./languages";
+import { isLimited, PASS_LANGS, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
   CHECKIN_XP,
   CHINA_LANGS,
@@ -33,6 +33,7 @@ export type SaveData = {
   unlocked: string[]; // 해금된 한정판 언어
   balticDays: string[]; // 트리오 발트 이벤트 연속 출석 날짜(끊기면 리셋)
   creator: boolean; // 제작자 모드 (모든 한정판 해금)
+  shop: string[]; // 상점에서 교환한 언어
 };
 
 const DEFAULTS: SaveData = {
@@ -50,6 +51,7 @@ const DEFAULTS: SaveData = {
   unlocked: [],
   balticDays: [],
   creator: false,
+  shop: [],
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -82,6 +84,8 @@ type Ctx = {
   claimBaltic: () => { ok: boolean; reward?: string; reset?: boolean };
   balticCheckedToday: boolean;
   setCreator: (on: boolean) => void;
+  shopTokens: number;
+  buyShopLang: (code: string) => boolean;
   checkedToday: boolean;
   missionDoneToday: boolean;
 };
@@ -219,6 +223,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const setCreator = useCallback((on: boolean) => persist({ ...data, creator: on }), [data, persist]);
 
+  const shopTokens = Math.floor(data.done.length / SHOP_LESSONS_PER_TOKEN) - data.shop.length;
+
+  const buyShopLang = useCallback(
+    (code: string) => {
+      if (!SHOP_LANGS.includes(code as (typeof SHOP_LANGS)[number])) return false;
+      if (data.shop.includes(code)) return false;
+      if (Math.floor(data.done.length / SHOP_LESSONS_PER_TOKEN) - data.shop.length <= 0) return false;
+      persist({
+        ...data,
+        shop: [...data.shop, code],
+        unlocked: data.unlocked.includes(code) ? data.unlocked : [...data.unlocked, code],
+      });
+      return true;
+    },
+    [data, persist],
+  );
+
   const value = useMemo<Ctx>(
     () => ({
       data,
@@ -236,11 +257,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       claimCheckIn,
       claimBaltic,
       setCreator,
+      shopTokens,
+      buyShopLang,
       balticCheckedToday: data.balticDays.includes(dayStr()),
       checkedToday: data.checkIns.includes(dayStr()),
       missionDoneToday: data.missionDay === dayStr(),
     }),
-    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator],
+    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

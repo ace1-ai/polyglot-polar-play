@@ -40,44 +40,47 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-border bg-card/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-2.5">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-1 px-3 py-2">
         <Link to="/" className="flex items-center gap-2">
           <img src={bear} alt="폴라링고 북극곰 마스코트 로" width={1024} height={1024} className="h-10 w-10" />
           <span className="font-display text-xl font-extrabold text-primary">{t("app")}</span>
         </Link>
 
-        <nav className="ml-2 flex items-center gap-1 text-sm font-bold">
-          <Link to="/" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+        <nav className="ml-1 flex flex-wrap items-center gap-0.5 text-xs font-bold">
+          <Link to="/" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🏠 {t("chHome")}
           </Link>
-          <Link to="/languages" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/languages" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🌍 {t("chSelect")}
           </Link>
-          <Link to="/learn" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/learn" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🎮 {t("chLearn")}
           </Link>
-          <Link to="/grammar" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/grammar" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             📚 {t("grammar")}
           </Link>
-          <Link to="/alphabet" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/alphabet" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🔤 {t("alphabet")}
           </Link>
-          <Link to="/ranking" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/ranking" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🏆 {t("chRank")}
           </Link>
-          <Link to="/chat" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/chat" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             💬 {t("chat")}
           </Link>
-          <Link to="/event" className="rounded-lg px-2.5 py-1.5 text-accent-foreground hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/event" className="rounded-lg px-2 py-1 text-accent-foreground hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🍂 {t("event")}
           </Link>
-          <Link to="/contact" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/shop" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            🛒 {t("shop")}
+          </Link>
+          <Link to="/contact" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             ✉️ {t("contact")}
           </Link>
-          <Link to="/creator" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/creator" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🛠️ {t("creator")}
           </Link>
-          <Link to="/notice" className="rounded-lg px-2.5 py-1.5 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/notice" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             📢
           </Link>
         </nav>
