@@ -74,6 +74,8 @@ const L = (script: string, pairs: string): Alphabet => ({
 });
 
 export const ALPHABETS: Record<string, Alphabet> = {
+  tk: L("Latin (Türkmen)", "A/a B/b Ç/ç D/d E/e Ä/ä F/f G/g H/h I/i J/j Ž/ž K/k L/l M/m N/n Ň/ň O/o Ö/ö P/p R/r S/s Ş/ş T/t U/u Ü/ü W/w Y/y Ý/ý Z/z"),
+  be: L("Cyrillic (Беларуская)", "А/a Б/b В/v Г/h Д/d Е/je Ё/jo Ж/ž З/z І/i Й/j К/k Л/l М/m Н/n О/o П/p Р/r С/s Т/t У/u Ў/ŭ Ф/f Х/ch Ц/c Ч/č Ш/š Ы/y Ь/’ Э/e Ю/ju Я/ja"),
   ko: L("Hangul 한글", "ㄱ/g ㄴ/n ㄷ/d ㄹ/r,l ㅁ/m ㅂ/b ㅅ/s ㅇ/ng ㅈ/j ㅊ/ch ㅋ/k ㅌ/t ㅍ/p ㅎ/h ㅏ/a ㅑ/ya ㅓ/eo ㅕ/yeo ㅗ/o ㅛ/yo ㅜ/u ㅠ/yu ㅡ/eu ㅣ/i"),
   ja: L("Hiragana ひらがな", "あ/a い/i う/u え/e お/o か/ka き/ki く/ku け/ke こ/ko さ/sa し/shi す/su せ/se そ/so た/ta ち/chi つ/tsu て/te と/to な/na に/ni ぬ/nu ね/ne の/no"),
   zh: L("Pinyin 拼音", "b/bo p/po m/mo f/fo d/de t/te n/ne l/le g/ge k/ke h/he j/ji q/qi x/xi zh/zhi ch/chi sh/shi r/ri z/zi c/ci s/si"),
