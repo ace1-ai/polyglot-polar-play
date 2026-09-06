@@ -20,6 +20,8 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  tk: ["Salam","Sag boluň","Hawa","Ýok","Haýyş","Bagyşlaň","Näçe manat?","Hajathana nirede?","Kömek ediň!","Hoş galyň","Suw","Tagamly"],
+  be: ["Вітаю|vitaju","Дзякуй|dziakuj","Так|tak","Не|nie","Калі ласка|kali laska","Прабачце|prabačcie","Колькі каштуе?|kolki kaštuje?","Дзе туалет?|dzie tualiet?","Дапамажыце!|dapamažycie!","Да пабачэння|da pabačennia","Вада|vada","Смачна|smačna"],
   et: ["Tere","Aitäh","Jah","Ei","Palun","Vabandust","Kui palju see maksab?","Kus on tualett?","Appi!","Head aega","Vesi","Maitsev"],
   lv: ["Sveiki","Paldies","Jā","Nē","Lūdzu","Atvainojiet","Cik tas maksā?","Kur ir tualete?","Palīgā!","Uz redzēšanos","Ūdens","Garšīgi"],
   lt: ["Labas","Ačiū","Taip","Ne","Prašau","Atsiprašau","Kiek tai kainuoja?","Kur yra tualetas?","Padėkite!","Viso gero","Vanduo","Skanu"],
@@ -110,6 +112,8 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  tk: ["Howa menzili","Menzil","Bilet","Taksi","Myhmanhana","Wi-Fi","Nahar sanawy","Hasap","Lukman","Polisiýa","Çep","Sag"],
+  be: ["Аэрапорт|aeraport","Станцыя|stancyja","Білет|bilet","Таксі|taksi","Гасцініца|hascinica","Wi-Fi|wai-fai","Меню|meniu","Рахунак|rachunak","Доктар|doktar","Міліцыя|milicyja","Улева|ulieva","Управа|uprava"],
   et: ["Lennujaam","Jaam","Pilet","Takso","Hotell","Wi-Fi","Menüü","Arve","Arst","Politsei","Vasak","Parem"],
   lv: ["Lidosta","Stacija","Biļete","Taksometrs","Viesnīca","Wi-Fi","Ēdienkarte","Rēķins","Ārsts","Policija","Pa kreisi","Pa labi"],
   lt: ["Oro uostas","Stotis","Bilietas","Taksi","Viešbutis","Wi-Fi","Meniu","Sąskaita","Gydytojas","Policija","Kairė","Dešinė"],
@@ -197,6 +201,8 @@ const RAW2: Record<string, string[]> = {
 };
 
 const META: Record<string, Meta> = {
+  tk: { flag: "🇹🇲", native: "Türkmençe", ko: "투르크멘어", en: "Turkmen", zh: "土库曼语", ja: "トルクメン語" },
+  be: { flag: "🇧🇾", native: "Беларуская", ko: "벨라루스어", en: "Belarusian", zh: "白俄罗斯语", ja: "ベラルーシ語", speech: "be-BY" },
   et: { flag: "🇪🇪", native: "Eesti", ko: "에스토니아어", en: "Estonian", zh: "爱沙尼亚语", ja: "エストニア語", speech: "et-EE" },
   lv: { flag: "🇱🇻", native: "Latviešu", ko: "라트비아어", en: "Latvian", zh: "拉脱维亚语", ja: "ラトビア語", speech: "lv-LV" },
   lt: { flag: "🇱🇹", native: "Lietuvių", ko: "리투아니아어", en: "Lithuanian", zh: "立陶宛语", ja: "リトアニア語", speech: "lt-LT" },
@@ -344,7 +350,13 @@ export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
 /** 🛒 상점 언어: 레슨 7개 완료마다 1개씩 교환 가능 */
 export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv"] as const;
 
+/** 🔗 공유 보상 한정판 언어: 공유하면 투르크멘어, 공유 링크로 들어오면 벨라루스어 */
+export const SHARE_LANG = "tk";
+export const REFERRAL_LANG = "be";
+
 export const LIMITED_CODES: string[] = [
+  SHARE_LANG,
+  REFERRAL_LANG,
   ...BALTIC_LANGS,
   ...EVENT_DAY_LANGS,
   ...PASS_LANGS.map((p) => p.code),
