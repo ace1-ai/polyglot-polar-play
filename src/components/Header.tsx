@@ -56,6 +56,9 @@ export function Header() {
           <Link to="/learn" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🎮 {t("chLearn")}
           </Link>
+          <Link to="/save" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            💾 {t("shareSave")}
+          </Link>
           <Link to="/grammar" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             📚 {t("grammar")}
           </Link>
