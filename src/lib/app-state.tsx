@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
-import { isLimited, PASS_LANGS, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
+import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
   CHECKIN_XP,
   CHINA_LANGS,
@@ -34,6 +34,8 @@ export type SaveData = {
   balticDays: string[]; // 트리오 발트 이벤트 연속 출석 날짜(끊기면 리셋)
   creator: boolean; // 제작자 모드 (모든 한정판 해금)
   shop: string[]; // 상점에서 교환한 언어
+  shared: boolean; // 공유 보상(투르크멘어) 수령
+  referred: boolean; // 공유 링크로 입장(벨라루스어) 수령
 };
 
 const DEFAULTS: SaveData = {
@@ -52,6 +54,8 @@ const DEFAULTS: SaveData = {
   balticDays: [],
   creator: false,
   shop: [],
+  shared: false,
+  referred: false,
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -85,6 +89,9 @@ type Ctx = {
   balticCheckedToday: boolean;
   setCreator: (on: boolean) => void;
   shopTokens: number;
+  claimShare: () => void;
+  exportSave: () => string;
+  importSave: (code: string) => boolean;
   buyShopLang: (code: string) => boolean;
   checkedToday: boolean;
   missionDoneToday: boolean;
@@ -113,6 +120,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
         } catch {
           /* ignore */
         }
+      }
+      try {
+        const ref = new URLSearchParams(window.location.search).get("ref");
+        if (ref && !loaded.referred) {
+          loaded.referred = true;
+          if (!loaded.unlocked.includes(REFERRAL_LANG)) loaded.unlocked = [...loaded.unlocked, REFERRAL_LANG];
+          localStorage.setItem(KEY, JSON.stringify(loaded));
+        }
+      } catch {
+        /* ignore */
       }
       setData(loaded);
     } catch {
@@ -221,6 +238,36 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return { ok: true, ...(reward ? { reward } : {}), ...(broken ? { reset: true } : {}) };
   }, [data, persist]);
 
+  const claimShare = useCallback(() => {
+    persist({
+      ...data,
+      shared: true,
+      unlocked: data.unlocked.includes(SHARE_LANG) ? data.unlocked : [...data.unlocked, SHARE_LANG],
+    });
+  }, [data, persist]);
+
+  const exportSave = useCallback(() => {
+    try {
+      return btoa(encodeURIComponent(JSON.stringify(data)));
+    } catch {
+      return "";
+    }
+  }, [data]);
+
+  const importSave = useCallback(
+    (code: string) => {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(atob(code.trim())));
+        if (!parsed || typeof parsed !== "object") return false;
+        persist({ ...DEFAULTS, ...(parsed as Partial<SaveData>) } as SaveData);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [persist],
+  );
+
   const setCreator = useCallback((on: boolean) => persist({ ...data, creator: on }), [data, persist]);
 
   const shopTokens = Math.floor(data.done.length / SHOP_LESSONS_PER_TOKEN) - data.shop.length;
@@ -259,11 +306,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setCreator,
       shopTokens,
       buyShopLang,
+      claimShare,
+      exportSave,
+      importSave,
       balticCheckedToday: data.balticDays.includes(dayStr()),
       checkedToday: data.checkIns.includes(dayStr()),
       missionDoneToday: data.missionDay === dayStr(),
     }),
-    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang],
+    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
