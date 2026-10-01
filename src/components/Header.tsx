@@ -6,13 +6,20 @@ import { useApp } from "@/lib/app-state";
 import { UI_LANGS, type UiLang } from "@/lib/i18n";
 import { LANGUAGES, getLanguage, langName } from "@/lib/languages";
 import { heartbeat } from "@/lib/players.functions";
+import { registerVisit } from "@/lib/visitors.functions";
 
 export function Header() {
-  const { data, ready, t, setUi, setActive } = useApp();
+  const { data, ready, t, setUi, setActive, setViews } = useApp();
   const [openUi, setOpenUi] = useState(false);
   const [openLang, setOpenLang] = useState(false);
   const active = getLanguage(data.active);
   const beat = useServerFn(heartbeat);
+  const visit = useServerFn(registerVisit);
+  useEffect(() => {
+    if (!ready || !data.playerId) return;
+    void visit({ data: { id: data.playerId } }).then((r) => setViews(r.views)).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, data.playerId]);
 
   // Announce this visitor so the live ranking reflects real participants.
   useEffect(() => {

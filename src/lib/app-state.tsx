@@ -14,6 +14,8 @@ import {
   BALTIC_GOAL,
   balticRewardFor,
   isBalticActive,
+  isViewsActive,
+  VIEW_REWARDS,
 } from "./event";
 
 const KEY = "polalingo.v1";
@@ -95,6 +97,8 @@ type Ctx = {
   buyShopLang: (code: string) => boolean;
   checkedToday: boolean;
   missionDoneToday: boolean;
+  views: number;
+  setViews: (n: number) => void;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -102,6 +106,7 @@ const AppCtx = createContext<Ctx | null>(null);
 export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SaveData>(DEFAULTS);
   const [ready, setReady] = useState(false);
+  const [views, setViews] = useState(0);
 
   useEffect(() => {
     try {
@@ -157,6 +162,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
   }, []);
+
+  useEffect(() => {
+    if (!ready || !views || !isViewsActive()) return;
+    const add = VIEW_REWARDS.filter((r) => views >= r.views && !data.unlocked.includes(r.code)).map((r) => r.code);
+    if (add.length) persist({ ...data, unlocked: [...data.unlocked, ...add] });
+  }, [ready, views, data, persist]);
 
   const setUi = useCallback((ui: UiLang) => persist({ ...data, ui }), [data, persist]);
   const setActive = useCallback(
@@ -312,8 +323,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       balticCheckedToday: data.balticDays.includes(dayStr()),
       checkedToday: data.checkIns.includes(dayStr()),
       missionDoneToday: data.missionDay === dayStr(),
+      views,
+      setViews,
     }),
-    [data, ready, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
+    [data, ready, views, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
