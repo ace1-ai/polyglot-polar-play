@@ -96,3 +96,19 @@ export const balticDaysLeft = (today = dayStr()) => {
 };
 export const BALTIC_REWARDS = ["et", "lv", "lt"] as const;
 export const balticRewardFor = (dayIndex: number) => BALTIC_REWARDS[dayIndex];
+
+/** 👀 조회수 이벤트: 40일, 전 세계 순 방문자(중복 제외) 기준 */
+export const VIEWS_START = "2026-10-01";
+export const VIEWS_DAYS = 40;
+export const VIEWS_END = addDays(VIEWS_START, VIEWS_DAYS - 1);
+export const isViewsActive = (today = dayStr()) => today >= VIEWS_START && today <= VIEWS_END;
+export const viewsDaysLeft = (today = dayStr()) => {
+  const ms = new Date(VIEWS_END + "T00:00:00").getTime() - new Date(today + "T00:00:00").getTime();
+  return Math.max(0, Math.round(ms / 86400000) + 1);
+};
+export const VIEW_REWARDS: { code: string; views: number }[] = [
+  { code: "es419", views: 100 },
+  { code: "ptbr", views: 200 },
+  { code: "ht", views: 300 },
+  { code: "ga", views: 400 },
+];

@@ -26,7 +26,7 @@ function SavePage() {
   const tkLang = getLanguage(SHARE_LANG);
   const beLang = getLanguage(REFERRAL_LANG);
 
-  const shareLink = typeof window === "undefined" ? "" : `${window.location.origin}/?ref=${data.playerId.slice(0, 8)}`;
+  const shareLink = `https://polyglot-polar-play.lovable.app/?ref=${data.playerId.slice(0, 8)}`;
 
   const doShare = async () => {
     try {

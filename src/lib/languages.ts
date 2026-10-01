@@ -20,6 +20,8 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  es419: ["¡Hola!","¡Gracias!","Sí","No","Por favor","Disculpe","¿Cuánto cuesta?","¿Dónde está el baño?","¡Ayuda!","¡Chao!","Agua","¡Qué rico!"],
+  ptbr: ["Oi!","Valeu!","Sim","Não","Por favor","Desculpa","Quanto custa?","Cadê o banheiro?","Socorro!","Tchau!","Água","Que delícia!"],
   tk: ["Salam","Sag boluň","Hawa","Ýok","Haýyş","Bagyşlaň","Näçe manat?","Hajathana nirede?","Kömek ediň!","Hoş galyň","Suw","Tagamly"],
   be: ["Вітаю|vitaju","Дзякуй|dziakuj","Так|tak","Не|nie","Калі ласка|kali laska","Прабачце|prabačcie","Колькі каштуе?|kolki kaštuje?","Дзе туалет?|dzie tualiet?","Дапамажыце!|dapamažycie!","Да пабачэння|da pabačennia","Вада|vada","Смачна|smačna"],
   et: ["Tere","Aitäh","Jah","Ei","Palun","Vabandust","Kui palju see maksab?","Kus on tualett?","Appi!","Head aega","Vesi","Maitsev"],
@@ -112,6 +114,8 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  es419: ["Aeropuerto","Estación","Boleto","Taxi","Hotel","Wifi","Almuerzo","La cuenta","Farmacia","Policía","Izquierda","Derecha"],
+  ptbr: ["Aeroporto","Rodoviária","Passagem","Táxi","Hotel","Wi-Fi","Almoço","A conta","Farmácia","Polícia","Esquerda","Direita"],
   tk: ["Howa menzili","Menzil","Bilet","Taksi","Myhmanhana","Wi-Fi","Nahar sanawy","Hasap","Lukman","Polisiýa","Çep","Sag"],
   be: ["Аэрапорт|aeraport","Станцыя|stancyja","Білет|bilet","Таксі|taksi","Гасцініца|hascinica","Wi-Fi|wai-fai","Меню|meniu","Рахунак|rachunak","Доктар|doktar","Міліцыя|milicyja","Улева|ulieva","Управа|uprava"],
   et: ["Lennujaam","Jaam","Pilet","Takso","Hotell","Wi-Fi","Menüü","Arve","Arst","Politsei","Vasak","Parem"],
@@ -201,6 +205,8 @@ const RAW2: Record<string, string[]> = {
 };
 
 const META: Record<string, Meta> = {
+  es419: { flag: "🇲🇽", native: "Español latinoamericano", ko: "중남미 스페인어", en: "Latin American Spanish", zh: "拉美西班牙语", ja: "中南米スペイン語", speech: "es-MX" },
+  ptbr: { flag: "🇧🇷", native: "Português brasileiro", ko: "브라질 포르투갈어", en: "Brazilian Portuguese", zh: "巴西葡萄牙语", ja: "ブラジルポルトガル語", speech: "pt-BR" },
   tk: { flag: "🇹🇲", native: "Türkmençe", ko: "투르크멘어", en: "Turkmen", zh: "土库曼语", ja: "トルクメン語" },
   be: { flag: "🇧🇾", native: "Беларуская", ko: "벨라루스어", en: "Belarusian", zh: "白俄罗斯语", ja: "ベラルーシ語", speech: "be-BY" },
   et: { flag: "🇪🇪", native: "Eesti", ko: "에스토니아어", en: "Estonian", zh: "爱沙尼亚语", ja: "エストニア語", speech: "et-EE" },
@@ -351,11 +357,14 @@ export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
 export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv"] as const;
 
 /** 🔗 공유 보상 한정판 언어: 공유하면 투르크멘어, 공유 링크로 들어오면 벨라루스어 */
+export const VIEW_LANGS = ["es419", "ptbr", "ht", "ga"] as const;
 export const SHARE_LANG = "tk";
 export const REFERRAL_LANG = "be";
 
 export const LIMITED_CODES: string[] = [
   SHARE_LANG,
+  "es419",
+  "ptbr",
   REFERRAL_LANG,
   ...BALTIC_LANGS,
   ...EVENT_DAY_LANGS,

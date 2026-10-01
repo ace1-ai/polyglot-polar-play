@@ -1,5 +1,26 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+
+function beep(ok: boolean) {
+  try {
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new AC();
+    const notes = ok ? [660, 880] : [220, 160];
+    notes.forEach((f, k) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.frequency.value = f;
+      o.type = ok ? "triangle" : "sawtooth";
+      g.gain.setValueAtTime(0.12, ctx.currentTime + k * 0.12);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + k * 0.12 + 0.15);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime + k * 0.12);
+      o.stop(ctx.currentTime + k * 0.12 + 0.16);
+    });
+  } catch { /* ignore */ }
+}
+
+const CONFETTI = ["🎉", "⭐", "❄️", "🐻‍❄️", "✨", "🏆"];
 import bear from "@/assets/bear.png";
 import { useApp, speak } from "@/lib/app-state";
 import { getLanguage, UNITS, langName } from "@/lib/languages";
@@ -31,6 +52,11 @@ function LessonPage() {
   const [state, setState] = useState<"idle" | "right" | "wrong">("idle");
   const [xp, setXp] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [combo, setCombo] = useState(0);
+  const [best, setBest] = useState(0);
+  const [mistakes, setMistakes] = useState(0);
+  const [pop, setPop] = useState<string | null>(null);
+  const [fx, setFx] = useState(0);
 
   if (!lang || !unitDef || questions.length === 0) {
     return (
@@ -52,7 +78,20 @@ function LessonPage() {
           (!!q.phrase.roman && normalize(typed) === normalize(q.phrase.roman))
         : picked === q.phrase.key;
     setState(ok ? "right" : "wrong");
-    if (ok) setXp((v) => v + 10);
+    setFx((v) => v + 1);
+    beep(ok);
+    if (ok) {
+      const c = combo + 1;
+      const gain = 10 + Math.min(c - 1, 5) * 2;
+      setCombo(c);
+      setBest((b) => Math.max(b, c));
+      setXp((v) => v + gain);
+      setPop(`+${gain} XP${c >= 3 ? ` · 🔥x${c}` : ""}`);
+    } else {
+      setCombo(0);
+      setMistakes((m) => m + 1);
+      setPop(null);
+    }
     if (ok && q.kind !== "type") speak(q.phrase.text, lang.speech);
   };
 
@@ -75,8 +114,23 @@ function LessonPage() {
   };
 
   if (finished) {
+    const acc = Math.round((questions.length / (questions.length + mistakes)) * 100);
+    const stars = mistakes === 0 ? 3 : acc >= 70 ? 2 : 1;
     return (
-      <main className="mx-auto max-w-xl px-4 py-14 text-center">
+      <main className="relative mx-auto max-w-xl overflow-hidden px-4 py-14 text-center">
+        <div className="pointer-events-none fixed inset-0 z-50">
+          {Array.from({ length: 28 }).map((_, k) => (
+            <span key={k} className="animate-confetti absolute text-2xl" style={{ left: `${(k * 37) % 100}%`, top: 0, animationDelay: `${(k % 7) * 0.15}s` }}>
+              {CONFETTI[k % CONFETTI.length]}
+            </span>
+          ))}
+        </div>
+        <p className="text-5xl tracking-widest">{"⭐".repeat(stars)}{"☆".repeat(3 - stars)}</p>
+        <div className="mt-3 grid grid-cols-3 gap-2 text-sm font-extrabold">
+          <div className="card-pop p-2">🎯 {acc}%</div>
+          <div className="card-pop p-2">🔥 x{best}</div>
+          <div className="card-pop p-2">⭐ {xp}</div>
+        </div>
         <img src={bear} alt="" width={768} height={768} className="mx-auto h-40 w-40 animate-float" />
         <h1 className="mt-4 font-display text-3xl font-extrabold text-primary">{t("finish")}</h1>
         <p className="mt-2 text-lg font-bold">
@@ -87,7 +141,7 @@ function LessonPage() {
             {t("backHome")}
           </Link>
           <button
-            onClick={() => { setI(0); setXp(0); setFinished(false); setState("idle"); setPicked(null); setTyped(""); }}
+            onClick={() => { setI(0); setXp(0); setCombo(0); setBest(0); setMistakes(0); setFinished(false); setState("idle"); setPicked(null); setTyped(""); }}
             className="btn-pop border-2 border-border bg-card px-5 py-3"
           >
             {t("replay")}
@@ -110,6 +164,7 @@ function LessonPage() {
         <div className="h-4 flex-1 overflow-hidden rounded-full bg-secondary">
           <div className="h-full rounded-full bg-success transition-all" style={{ width: `${progress}%` }} />
         </div>
+        {combo >= 2 && <span key={combo} className="animate-cheer rounded-full bg-gold/30 px-2 py-0.5 text-sm font-extrabold">🔥x{combo}</span>}
         <span className="text-sm font-extrabold text-accent-foreground">⭐{xp}</span>
       </div>
       <p className="mt-2 text-center text-xs font-bold text-muted-foreground">
@@ -119,7 +174,10 @@ function LessonPage() {
       <h1 className="mt-6 font-display text-2xl font-extrabold">{prompt}</h1>
 
       <div className="mt-4 card-pop flex items-center gap-4 p-5">
-        <img src={bear} alt="" width={768} height={768} loading="lazy" className="h-16 w-16 shrink-0" />
+        <div className="relative shrink-0">
+          <img key={fx} src={bear} alt="" width={768} height={768} loading="lazy" className={`h-16 w-16 ${state === "right" ? "animate-cheer" : state === "wrong" ? "animate-shake" : "animate-float"}`} />
+          {state === "right" && pop && <span className="animate-pop-in absolute -top-4 left-0 whitespace-nowrap rounded-full bg-success px-2 py-0.5 text-xs font-extrabold text-success-foreground">{pop}</span>}
+        </div>
         <div className="flex-1">
           {q.kind === "meaning" || q.kind === "type" ? (
             <div dir={lang.rtl ? "rtl" : "ltr"}>
@@ -177,7 +235,8 @@ function LessonPage() {
       )}
 
       <div
-        className={`mt-6 rounded-2xl p-4 ${state === "right" ? "bg-success/25" : state === "wrong" ? "bg-destructive/15" : ""}`}
+        key={`fb${fx}`}
+        className={`mt-6 rounded-2xl p-4 ${state === "wrong" ? "animate-shake " : ""}${state === "right" ? "bg-success/25" : state === "wrong" ? "bg-destructive/15" : ""}`}
       >
         {state !== "idle" && (
           <p className="mb-3 font-display text-lg font-extrabold">
