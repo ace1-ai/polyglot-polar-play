@@ -20,6 +20,8 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  zu: ["Sawubona","Ngiyabonga","Yebo","Cha","Ngicela","Uxolo","Kubiza malini?","Iphi indlu yangasese?","Ngisizeni!","Sala kahle","Amanzi","Kumnandi"],
+  af: ["Hallo","Dankie","Ja","Nee","Asseblief","Jammer","Hoeveel kos dit?","Waar is die toilet?","Help!","Totsiens","Water","Heerlik"],
   es419: ["¡Hola!","¡Gracias!","Sí","No","Por favor","Disculpe","¿Cuánto cuesta?","¿Dónde está el baño?","¡Ayuda!","¡Chao!","Agua","¡Qué rico!"],
   ptbr: ["Oi!","Valeu!","Sim","Não","Por favor","Desculpa","Quanto custa?","Cadê o banheiro?","Socorro!","Tchau!","Água","Que delícia!"],
   tk: ["Salam","Sag boluň","Hawa","Ýok","Haýyş","Bagyşlaň","Näçe manat?","Hajathana nirede?","Kömek ediň!","Hoş galyň","Suw","Tagamly"],
@@ -114,6 +116,8 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  zu: ["Isikhumulo sezindiza","Isiteshi","Ithikithi","Itekisi","Ihhotela","I-Wi-Fi","Ukudla kwasemini","Isikweletu","Udokotela","Amaphoyisa","Kwesobunxele","Kwesokudla"],
+  af: ["Lughawe","Stasie","Kaartjie","Taxi","Hotel","Wi-Fi","Middagete","Die rekening","Dokter","Polisie","Links","Regs"],
   es419: ["Aeropuerto","Estación","Boleto","Taxi","Hotel","Wifi","Almuerzo","La cuenta","Farmacia","Policía","Izquierda","Derecha"],
   ptbr: ["Aeroporto","Rodoviária","Passagem","Táxi","Hotel","Wi-Fi","Almoço","A conta","Farmácia","Polícia","Esquerda","Direita"],
   tk: ["Howa menzili","Menzil","Bilet","Taksi","Myhmanhana","Wi-Fi","Nahar sanawy","Hasap","Lukman","Polisiýa","Çep","Sag"],
@@ -205,6 +209,8 @@ const RAW2: Record<string, string[]> = {
 };
 
 const META: Record<string, Meta> = {
+  zu: { flag: "🇿🇦", native: "isiZulu", ko: "줄루어", en: "Zulu", zh: "祖鲁语", ja: "ズールー語", speech: "zu-ZA" },
+  af: { flag: "🇿🇦", native: "Afrikaans", ko: "아프리칸스어", en: "Afrikaans", zh: "南非荷兰语", ja: "アフリカーンス語", speech: "af-ZA" },
   es419: { flag: "🇲🇽", native: "Español latinoamericano", ko: "중남미 스페인어", en: "Latin American Spanish", zh: "拉美西班牙语", ja: "中南米スペイン語", speech: "es-MX" },
   ptbr: { flag: "🇧🇷", native: "Português brasileiro", ko: "브라질 포르투갈어", en: "Brazilian Portuguese", zh: "巴西葡萄牙语", ja: "ブラジルポルトガル語", speech: "pt-BR" },
   tk: { flag: "🇹🇲", native: "Türkmençe", ko: "투르크멘어", en: "Turkmen", zh: "土库曼语", ja: "トルクメン語" },
@@ -364,6 +370,8 @@ export const REFERRAL_LANG = "be";
 export const LIMITED_CODES: string[] = [
   SHARE_LANG,
   "es419",
+  "zu",
+  "af",
   "ptbr",
   REFERRAL_LANG,
   ...BALTIC_LANGS,

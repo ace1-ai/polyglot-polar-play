@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AfricaRouteImport } from './routes/africa'
 import { Route as AlphabetRouteImport } from './routes/alphabet'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -21,12 +22,18 @@ import { Route as NoticeRouteImport } from './routes/notice'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as SaveRouteImport } from './routes/save'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ViewsRouteImport } from './routes/views'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnCodeUnitRouteImport } from './routes/learn.$code.$unit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AfricaRoute = AfricaRouteImport.update({
+  id: '/africa',
+  path: '/africa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlphabetRoute = AlphabetRouteImport.update({
@@ -84,6 +91,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ViewsRoute = ViewsRouteImport.update({
+  id: '/views',
+  path: '/views',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -97,6 +109,7 @@ const LearnCodeUnitRoute = LearnCodeUnitRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
@@ -108,11 +121,13 @@ export interface FileRoutesByFullPath {
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
+  '/views': typeof ViewsRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
@@ -124,12 +139,14 @@ export interface FileRoutesByTo {
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
+  '/views': typeof ViewsRoute
   '/learn': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
@@ -141,6 +158,7 @@ export interface FileRoutesById {
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
+  '/views': typeof ViewsRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
@@ -148,6 +166,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/africa'
     | '/alphabet'
     | '/chat'
     | '/contact'
@@ -159,11 +178,13 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/save'
     | '/shop'
+    | '/views'
     | '/learn/'
     | '/learn/$code/$unit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/africa'
     | '/alphabet'
     | '/chat'
     | '/contact'
@@ -175,11 +196,13 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/save'
     | '/shop'
+    | '/views'
     | '/learn'
     | '/learn/$code/$unit'
   id:
     | '__root__'
     | '/'
+    | '/africa'
     | '/alphabet'
     | '/chat'
     | '/contact'
@@ -191,12 +214,14 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/save'
     | '/shop'
+    | '/views'
     | '/learn/'
     | '/learn/$code/$unit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AfricaRoute: typeof AfricaRoute
   AlphabetRoute: typeof AlphabetRoute
   ChatRoute: typeof ChatRoute
   ContactRoute: typeof ContactRoute
@@ -208,6 +233,7 @@ export interface RootRouteChildren {
   RankingRoute: typeof RankingRoute
   SaveRoute: typeof SaveRoute
   ShopRoute: typeof ShopRoute
+  ViewsRoute: typeof ViewsRoute
   LearnIndexRoute: typeof LearnIndexRoute
   LearnCodeUnitRoute: typeof LearnCodeUnitRoute
 }
@@ -219,6 +245,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/africa': {
+      id: '/africa'
+      path: '/africa'
+      fullPath: '/africa'
+      preLoaderRoute: typeof AfricaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/alphabet': {
@@ -298,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/views': {
+      id: '/views'
+      path: '/views'
+      fullPath: '/views'
+      preLoaderRoute: typeof ViewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -317,6 +357,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AfricaRoute: AfricaRoute,
   AlphabetRoute: AlphabetRoute,
   ChatRoute: ChatRoute,
   ContactRoute: ContactRoute,
@@ -328,6 +369,7 @@ const rootRouteChildren: RootRouteChildren = {
   RankingRoute: RankingRoute,
   SaveRoute: SaveRoute,
   ShopRoute: ShopRoute,
+  ViewsRoute: ViewsRoute,
   LearnIndexRoute: LearnIndexRoute,
   LearnCodeUnitRoute: LearnCodeUnitRoute,
 }
