@@ -207,38 +207,6 @@ function EventPage() {
         </div>
       </div>
 
-      <h2 className="mt-10 font-display text-2xl font-extrabold">👀 조회수 이벤트 · Views Event</h2>
-      <div className="mt-3 card-pop p-5">
-        <p className="font-bold text-muted-foreground">
-          {VIEWS_START} ~ {VIEWS_END} · {viewsOn ? `D-${viewsDaysLeft()}` : t("eventEnded")}
-        </p>
-        <p className="mt-1 text-sm font-bold">🌍 전 세계 방문자(중복 제외) 100·200·300·400명 달성 시 한정판 언어 지급!</p>
-        <p className="mt-3 font-display text-3xl font-extrabold text-primary">👥 {views || "…"}</p>
-        <div className="mt-2 h-4 overflow-hidden rounded-full bg-secondary">
-          <div className="h-full rounded-full bg-success transition-all" style={{ width: `${Math.min(100, (views / 400) * 100)}%` }} />
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {VIEW_REWARDS.map((r) => {
-            const l = getLanguage(r.code)!;
-            const got = isUnlocked(r.code);
-            return (
-              <div key={r.code} className={`card-pop p-3 text-center ${got ? "border-success bg-success/15" : ""}`}>
-                <p className="text-xs font-extrabold text-muted-foreground">👥 {r.views}</p>
-                <p className={`mt-1 text-3xl ${got ? "" : "opacity-40 grayscale"}`}>{l.flag}</p>
-                <p className="font-display text-sm font-extrabold">{langName(l, data.ui)}</p>
-                {got ? (
-                  <Link to="/learn" onClick={() => setActive(r.code)} className="btn-pop mt-2 inline-block bg-primary px-3 py-1.5 text-xs text-primary-foreground">
-                    {t("start")}
-                  </Link>
-                ) : (
-                  <p className="mt-2 text-xs font-bold text-muted-foreground">🔒 {Math.max(0, r.views - views)}</p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
       <h2 className="mt-10 font-display text-2xl font-extrabold">🇪🇪🇱🇻🇱🇹 {t("baltic")}</h2>
       <div className="mt-3 card-pop p-5">
         <p className="font-bold text-muted-foreground">

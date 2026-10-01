@@ -76,6 +76,8 @@ const L = (script: string, pairs: string): Alphabet => ({
 export const ALPHABETS: Record<string, Alphabet> = {
   es419: L("Latin (Español)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n Ñ/ñ O/o P/p Q/q R/r S/s T/t U/u V/v W/w X/x Y/y Z/z á é í ó ú ü ¿ ¡"),
   ptbr: L("Latin (Português)", "A/a B/b C/c Ç/ç D/d E/e F/f G/g H/h I/i J/j L/l M/m N/n O/o P/p Q/q R/r S/s T/t U/u V/v X/x Z/z á â ã à é ê í ó ô õ ú"),
+  zu: L("Latin (isiZulu)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p Q/q S/s T/t U/u V/v W/w X/x Y/y Z/z hl dl"),
+  af: L("Latin (Afrikaans)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p R/r S/s T/t U/u V/v W/w Y/y Z/z ê ë é è ô û î ï ʼn"),
   tk: L("Latin (Türkmen)", "A/a B/b Ç/ç D/d E/e Ä/ä F/f G/g H/h I/i J/j Ž/ž K/k L/l M/m N/n Ň/ň O/o Ö/ö P/p R/r S/s Ş/ş T/t U/u Ü/ü W/w Y/y Ý/ý Z/z"),
   be: L("Cyrillic (Беларуская)", "А/a Б/b В/v Г/h Д/d Е/je Ё/jo Ж/ž З/z І/i Й/j К/k Л/l М/m Н/n О/o П/p Р/r С/s Т/t У/u Ў/ŭ Ф/f Х/ch Ц/c Ч/č Ш/š Ы/y Ь/’ Э/e Ю/ju Я/ja"),
   ko: L("Hangul 한글", "ㄱ/g ㄴ/n ㄷ/d ㄹ/r,l ㅁ/m ㅂ/b ㅅ/s ㅇ/ng ㅈ/j ㅊ/ch ㅋ/k ㅌ/t ㅍ/p ㅎ/h ㅏ/a ㅑ/ya ㅓ/eo ㅕ/yeo ㅗ/o ㅛ/yo ㅜ/u ㅠ/yu ㅡ/eu ㅣ/i"),

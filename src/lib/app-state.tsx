@@ -16,6 +16,10 @@ import {
   isBalticActive,
   isViewsActive,
   VIEW_REWARDS,
+  AFRICA_CHECKIN_GOAL,
+  AFRICA_LESSON_GOAL,
+  AFRICA_CHECKIN_LANG,
+  AFRICA_LESSON_LANG,
 } from "./event";
 
 const KEY = "polalingo.v1";
@@ -37,6 +41,7 @@ export type SaveData = {
   creator: boolean; // 제작자 모드 (모든 한정판 해금)
   shop: string[]; // 상점에서 교환한 언어
   shared: boolean; // 공유 보상(투르크멘어) 수령
+  africaDays: string[];
   referred: boolean; // 공유 링크로 입장(벨라루스어) 수령
 };
 
@@ -58,6 +63,7 @@ const DEFAULTS: SaveData = {
   shop: [],
   shared: false,
   referred: false,
+  africaDays: [],
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -98,6 +104,7 @@ type Ctx = {
   checkedToday: boolean;
   missionDoneToday: boolean;
   views: number;
+  claimAfrica: () => boolean;
   setViews: (n: number) => void;
 };
 
@@ -154,6 +161,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       for (const c of CHINA_LANGS)
         if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);
     }
+    if (raw.done.length >= AFRICA_LESSON_GOAL && !unlocked.includes(AFRICA_LESSON_LANG)) unlocked.push(AFRICA_LESSON_LANG);
     const next: SaveData = { ...raw, unlocked };
     setData(next);
     try {
@@ -249,6 +257,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return { ok: true, ...(reward ? { reward } : {}), ...(broken ? { reset: true } : {}) };
   }, [data, persist]);
 
+  const claimAfrica = useCallback(() => {
+    const td = dayStr();
+    const days = data.africaDays ?? [];
+    if (days.includes(td) || days.length >= AFRICA_CHECKIN_GOAL) return false;
+    const next = [...days, td];
+    const unlocked = next.length >= AFRICA_CHECKIN_GOAL && !data.unlocked.includes(AFRICA_CHECKIN_LANG) ? [...data.unlocked, AFRICA_CHECKIN_LANG] : data.unlocked;
+    persist({ ...data, africaDays: next, unlocked });
+    return true;
+  }, [data, persist]);
+
   const claimShare = useCallback(() => {
     persist({
       ...data,
@@ -325,8 +343,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       missionDoneToday: data.missionDay === dayStr(),
       views,
       setViews,
+      claimAfrica,
     }),
-    [data, ready, views, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
+    [data, ready, views, claimAfrica, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

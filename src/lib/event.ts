@@ -112,3 +112,9 @@ export const VIEW_REWARDS: { code: string; views: number }[] = [
   { code: "ht", views: 300 },
   { code: "ga", views: 400 },
 ];
+
+/** 🌍 아프리카 이벤트: 출석 3회 → 줄루어, 레슨 3회 → 아프리칸스어 */
+export const AFRICA_CHECKIN_GOAL = 3;
+export const AFRICA_LESSON_GOAL = 3;
+export const AFRICA_CHECKIN_LANG = "zu";
+export const AFRICA_LESSON_LANG = "af";
