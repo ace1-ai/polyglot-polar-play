@@ -1,3 +1,4 @@
+import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { STRINGS, MEANINGS, RTL_UI, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
@@ -109,7 +110,9 @@ type Ctx = {
   setViews: (n: number) => void;
 };
 
-const AppCtx = createContext<Ctx | null>(null);
+// Keep one context instance across hot reloads so Provider and consumers always match.
+const g = globalThis as unknown as { __polalingoCtx?: React.Context<Ctx | null> };
+const AppCtx = g.__polalingoCtx ?? (g.__polalingoCtx = createContext<Ctx | null>(null));
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SaveData>(DEFAULTS);
