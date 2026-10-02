@@ -20,6 +20,7 @@ import {
   AFRICA_LESSON_GOAL,
   AFRICA_CHECKIN_LANG,
   AFRICA_LESSON_LANG,
+  AFRICA_COLLECT_REWARDS,
 } from "./event";
 
 const KEY = "polalingo.v1";
@@ -162,6 +163,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);
     }
     if (raw.done.length >= AFRICA_LESSON_GOAL && !unlocked.includes(AFRICA_LESSON_LANG)) unlocked.push(AFRICA_LESSON_LANG);
+    const bonus = AFRICA_COLLECT_REWARDS.map((r) => r.code);
+    for (const r of AFRICA_COLLECT_REWARDS) {
+      const owned = unlocked.filter((c) => isLimited(c) && !bonus.includes(c)).length;
+      if (owned >= r.count && !unlocked.includes(r.code)) unlocked.push(r.code);
+    }
     const next: SaveData = { ...raw, unlocked };
     setData(next);
     try {
@@ -362,7 +368,13 @@ export function speak(text: string, lang?: string) {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    if (lang) u.lang = lang;
+    if (lang) {
+      u.lang = lang;
+      const pre = lang.toLowerCase().split("-")[0]!;
+      const vs = window.speechSynthesis.getVoices();
+      const v = vs.find((x) => x.lang.toLowerCase() === lang.toLowerCase()) ?? vs.find((x) => x.lang.toLowerCase().startsWith(pre));
+      if (v) u.voice = v;
+    }
     u.rate = 0.85;
     window.speechSynthesis.speak(u);
   } catch {

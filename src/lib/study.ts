@@ -76,6 +76,9 @@ const L = (script: string, pairs: string): Alphabet => ({
 export const ALPHABETS: Record<string, Alphabet> = {
   es419: L("Latin (Español)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n Ñ/ñ O/o P/p Q/q R/r S/s T/t U/u V/v W/w X/x Y/y Z/z á é í ó ú ü ¿ ¡"),
   ptbr: L("Latin (Português)", "A/a B/b C/c Ç/ç D/d E/e F/f G/g H/h I/i J/j L/l M/m N/n O/o P/p Q/q R/r S/s T/t U/u V/v X/x Z/z á â ã à é ê í ó ô õ ú"),
+  am: L("Ge'ez (ፊደል)", "ሀ ለ ሐ መ ሠ ረ ሰ ሸ ቀ በ ተ ቸ ኀ ነ ኘ አ ከ ኸ ወ ዐ ዘ ዠ የ ደ ጀ ገ ጠ ጨ ጰ ጸ ፀ ፈ ፐ"),
+  ti: L("Ge'ez (ፊደል)", "ሀ ለ ሐ መ ረ ሰ ሸ ቀ ቐ በ ተ ቸ ነ ኘ አ ከ ኸ ወ ዐ ዘ ዠ የ ደ ጀ ገ ጠ ጨ ጰ ጸ ፈ ፐ"),
+  so: L("Latin (Soomaali)", "B/b T/t J/j X/x KH/kh D/d R/r S/s SH/sh DH/dh C/c G/g F/f Q/q K/k L/l M/m N/n W/w H/h Y/y A/a E/e I/i O/o U/u"),
   zu: L("Latin (isiZulu)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p Q/q S/s T/t U/u V/v W/w X/x Y/y Z/z hl dl"),
   af: L("Latin (Afrikaans)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p R/r S/s T/t U/u V/v W/w Y/y Z/z ê ë é è ô û î ï ʼn"),
   tk: L("Latin (Türkmen)", "A/a B/b Ç/ç D/d E/e Ä/ä F/f G/g H/h I/i J/j Ž/ž K/k L/l M/m N/n Ň/ň O/o Ö/ö P/p R/r S/s Ş/ş T/t U/u Ü/ü W/w Y/y Ý/ý Z/z"),

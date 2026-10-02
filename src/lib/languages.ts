@@ -20,6 +20,9 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  am: ["ሰላም|Selam","አመሰግናለሁ|Ameseginalehu","አዎ|Awo","አይ|Ay","እባክህ|Ebakih","ይቅርታ|Yikirta","ስንት ነው?|Sint new?","መጸዳጃ ቤት የት ነው?|Mets'edaja bet yet new?","እርዳታ!|Erdata!","ደህና ሁን|Dehna hun","ውሃ|Wiha","ጣፋጭ ነው|T'afach' new"],
+  so: ["Salaan","Mahadsanid","Haa","Maya","Fadlan","Iga raali noqo","Waa imisa?","Musqushu xaggee ayay ku taal?","I caawi!","Nabadgelyo","Biyo","Waa macaan"],
+  ti: ["ሰላም|Selam","የቐንየለይ|Yeqenyeley","እወ|Iwe","ኣይፋል|Ayfal","በጃኻ|Bejaxa","ይቕሬታ|Yiqreta","ክንደይ እዩ?|Kindey iyu?","ሽቓቕ ኣበይ ኣሎ?|Shiqaq abey alo?","ሓገዝ!|Hagez!","ደሓን ኩን|Dehan kun","ማይ|May","ጥዑም እዩ|T'i'um iyu"],
   zu: ["Sawubona","Ngiyabonga","Yebo","Cha","Ngicela","Uxolo","Kubiza malini?","Iphi indlu yangasese?","Ngisizeni!","Sala kahle","Amanzi","Kumnandi"],
   af: ["Hallo","Dankie","Ja","Nee","Asseblief","Jammer","Hoeveel kos dit?","Waar is die toilet?","Help!","Totsiens","Water","Heerlik"],
   es419: ["¡Hola!","¡Gracias!","Sí","No","Por favor","Disculpe","¿Cuánto cuesta?","¿Dónde está el baño?","¡Ayuda!","¡Chao!","Agua","¡Qué rico!"],
@@ -116,6 +119,9 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  am: ["አውሮፕላን ማረፊያ|Awroplan marefiya","ጣቢያ|T'abiya","ትኬት|Tiket","ታክሲ|Taksi","ሆቴል|Hotel","ዋይፋይ|Wayfay","ምሳ|Misa","ሂሳብ|Hisab","ሐኪም|Hakim","ፖሊስ|Polis","ግራ|Gira","ቀኝ|Qeny"],
+  so: ["Garoonka diyaaradaha","Saldhig","Tigidh","Tagsi","Hudheel","Wi-Fi","Qado","Biilka","Dhakhtar","Booliis","Bidix","Midig"],
+  ti: ["መዕርፎ ነፈርቲ|Me'rfo neferti","መደበር|Medeber","ትኬት|Tiket","ታክሲ|Taksi","ሆቴል|Hotel","ዋይፋይ|Wayfay","ምሳሕ|Misah","ሕሳብ|Hisab","ሓኪም|Hakim","ፖሊስ|Polis","ጸጋም|Tsegam","የማን|Yeman"],
   zu: ["Isikhumulo sezindiza","Isiteshi","Ithikithi","Itekisi","Ihhotela","I-Wi-Fi","Ukudla kwasemini","Isikweletu","Udokotela","Amaphoyisa","Kwesobunxele","Kwesokudla"],
   af: ["Lughawe","Stasie","Kaartjie","Taxi","Hotel","Wi-Fi","Middagete","Die rekening","Dokter","Polisie","Links","Regs"],
   es419: ["Aeropuerto","Estación","Boleto","Taxi","Hotel","Wifi","Almuerzo","La cuenta","Farmacia","Policía","Izquierda","Derecha"],
@@ -209,6 +215,9 @@ const RAW2: Record<string, string[]> = {
 };
 
 const META: Record<string, Meta> = {
+  am: { flag: "🇪🇹", native: "አማርኛ", ko: "암하라어", en: "Amharic", zh: "阿姆哈拉语", ja: "アムハラ語" },
+  so: { flag: "🇸🇴", native: "Soomaali", ko: "소말리어", en: "Somali", zh: "索马里语", ja: "ソマリ語" },
+  ti: { flag: "🇪🇷", native: "ትግርኛ", ko: "티그리냐어", en: "Tigrinya", zh: "提格利尼亚语", ja: "ティグリニャ語" },
   zu: { flag: "🇿🇦", native: "isiZulu", ko: "줄루어", en: "Zulu", zh: "祖鲁语", ja: "ズールー語", speech: "zu-ZA" },
   af: { flag: "🇿🇦", native: "Afrikaans", ko: "아프리칸스어", en: "Afrikaans", zh: "南非荷兰语", ja: "アフリカーンス語", speech: "af-ZA" },
   es419: { flag: "🇲🇽", native: "Español latinoamericano", ko: "중남미 스페인어", en: "Latin American Spanish", zh: "拉美西班牙语", ja: "中南米スペイン語", speech: "es-MX" },
@@ -301,8 +310,12 @@ const META: Record<string, Meta> = {
   jv: { flag: "🇮🇩", native: "Basa Jawa", ko: "자바어", en: "Javanese", zh: "爪哇语", ja: "ジャワ語", speech: "jv-ID" },
 };
 
+const SPEECH: Record<string, string> = {
+  en:"en-US",ja:"ja-JP",es:"es-ES",fr:"fr-FR",de:"de-DE",zh:"zh-CN",ru:"ru-RU",ko:"ko-KR",ar:"ar-SA",hi:"hi-IN",pt:"pt-PT",nl:"nl-NL",it:"it-IT",no:"nb-NO",nb:"nb-NO",tr:"tr-TR",fa:"fa-IR",sw:"sw-KE",pl:"pl-PL",hu:"hu-HU",hr:"hr-HR",uz:"uz-UZ",cs:"cs-CZ",uk:"uk-UA",el:"el-GR",mn:"mn-MN",bg:"bg-BG",sk:"sk-SK",vi:"vi-VN",th:"th-TH",lo:"lo-LA",ur:"ur-PK",sq:"sq-AL",hy:"hy-AM",ka:"ka-GE",ha:"ha-NG",sv:"sv-SE",az:"az-AZ",id:"id-ID",tl:"fil-PH",fil:"fil-PH",he:"he-IL",km:"km-KH",tg:"tg-TJ",si:"si-LK",ky:"ky-KG",ku:"ku-TR",sl:"sl-SI",ta:"ta-IN",ig:"ig-NG",fo:"fo-FO",is:"is-IS",la:"la",eu:"eu-ES",mt:"mt-MT",sr:"sr-RS",ca:"ca-ES",yue:"zh-HK",nan:"zh-TW",ug:"ug-CN",bo:"bo-CN",et:"et-EE",lv:"lv-LV",lt:"lt-LT",mk:"mk-MK",my:"my-MM",bn:"bn-BD",ps:"ps-AF",prs:"fa-AF",arz:"ar-EG",afb:"ar-KW",apc:"ar-LB",ga:"ga-IE",yi:"yi",jv:"jv-ID",tk:"tk-TM",be:"be-BY",ht:"ht-HT",am:"am-ET",so:"so-SO",ti:"ti-ER",zu:"zu-ZA",af:"af-ZA",
+};
+
 export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
-  const m = META[code]!;
+  const m = { ...META[code]!, speech: META[code]!.speech ?? SPEECH[code] ?? code };
   return {
     code,
     flag: m.flag,
@@ -372,6 +385,9 @@ export const LIMITED_CODES: string[] = [
   "es419",
   "zu",
   "af",
+  "am",
+  "so",
+  "ti",
   "ptbr",
   REFERRAL_LANG,
   ...BALTIC_LANGS,

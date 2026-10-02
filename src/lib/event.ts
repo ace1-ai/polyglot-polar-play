@@ -118,3 +118,8 @@ export const AFRICA_CHECKIN_GOAL = 3;
 export const AFRICA_LESSON_GOAL = 3;
 export const AFRICA_CHECKIN_LANG = "zu";
 export const AFRICA_LESSON_LANG = "af";
+export const AFRICA_COLLECT_REWARDS: { code: string; count: number }[] = [
+  { code: "am", count: 2 },
+  { code: "so", count: 3 },
+  { code: "ti", count: 5 },
+];
