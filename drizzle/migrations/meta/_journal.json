@@ -15,6 +15,13 @@
       "when": 1790818241173,
       "tag": "0001_create_visitors",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790918025892,
+      "tag": "0002_create_lesson_cache",
+      "breakpoints": true
     }
   ]
 }

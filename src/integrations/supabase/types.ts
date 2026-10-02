@@ -127,6 +127,24 @@ export type Database = {
         }
         Relationships: []
       }
+      lesson_cache: {
+        Row: {
+          cache_key: string
+          created_at: string
+          sentences: Json
+        }
+        Insert: {
+          cache_key: string
+          created_at?: string
+          sentences: Json
+        }
+        Update: {
+          cache_key?: string
+          created_at?: string
+          sentences?: Json
+        }
+        Relationships: []
+      }
       notices: {
         Row: {
           body: string
