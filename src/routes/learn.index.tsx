@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import bear from "@/assets/bear.png";
-import { useApp, speak } from "@/lib/app-state";
-import { getLanguage, langName, UNITS } from "@/lib/languages";
+import { useState } from "react";
+import { useApp } from "@/lib/app-state";
+import { getLanguage, langName } from "@/lib/languages";
+import { CHAPTERS, LEVELS, chapterTitle, SENTENCES_PER_CHAPTER, QUESTIONS_PER_LESSON, type Level } from "@/lib/cefr";
 
 export const Route = createFileRoute("/learn/")({
   head: () => ({
     meta: [
       { title: "언어 학습 — 폴라링고 여행 회화 커리큘럼" },
-      { name: "description", content: "12개 단원, 단원마다 12개 표현으로 구성된 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
+      { name: "description", content: "CEFR A1·A2·B1·B2 각 10챕터, 챕터마다 13문장 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
       { property: "og:title", content: "언어 학습 — 폴라링고" },
-      { property: "og:description", content: "12개 단원의 여행 회화 커리큘럼을 게임처럼 학습하세요." },
+      { property: "og:description", content: "CEFR A1~B2 40챕터 여행 회화 커리큘럼을 게임처럼 학습하세요." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -18,9 +20,11 @@ export const Route = createFileRoute("/learn/")({
 });
 
 function LearnHub() {
-  const { t, data, meaning, isDone } = useApp();
+  const { t, data, isDone } = useApp();
+  const [level, setLevel] = useState<Level>("a1");
   const lang = getLanguage(data.active);
-  const doneCount = lang ? UNITS.filter((u) => isDone(lang.code, u.id)).length : 0;
+  const doneCount = lang ? CHAPTERS.filter((u) => isDone(lang.code, u.id)).length : 0;
+  const list = CHAPTERS.filter((c) => c.level === level);
 
   if (!lang) {
     return (
@@ -43,7 +47,7 @@ function LearnHub() {
           {lang.flag} {langName(lang, data.ui)} · {t("travel")}
         </h1>
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-extrabold">
-          {t("progress")} {doneCount}/{UNITS.length}
+          {t("progress")} {doneCount}/{CHAPTERS.length}
         </span>
         <Link to="/languages" className="ml-auto btn-pop border-2 border-border bg-card px-4 py-2 text-sm">
           🔁 {t("switchLang")}
@@ -51,7 +55,7 @@ function LearnHub() {
       </div>
 
       <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-muted">
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / UNITS.length) * 100}%` }} />
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneCount / CHAPTERS.length) * 100}%` }} />
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -71,42 +75,32 @@ function LearnHub() {
         </Link>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        {UNITS.map((u, idx) => {
+      <div className="mt-5 flex gap-2">
+        {LEVELS.map((lv) => (
+          <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop flex-1 border-2 px-3 py-2 font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+            {lv.toUpperCase()}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs font-bold text-muted-foreground">CEFR {level.toUpperCase()} · 10 챕터 · {SENTENCES_PER_CHAPTER} 문장 · {QUESTIONS_PER_LESSON} 문제</p>
+
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {list.map((u) => {
           const done = isDone(lang.code, u.id);
           return (
-            <div key={u.id} className="card-pop animate-pop-in p-5">
-              <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-2xl">{u.icon}</span>
-                <div>
-                  <p className="text-xs font-extrabold text-muted-foreground">{t("lessons")} {idx + 1}</p>
-                  <h2 className="font-display text-lg font-extrabold">{t(u.id)}</h2>
-                </div>
-                {done && <span className="ml-auto text-sm font-extrabold text-success-foreground">✅ {t("complete")}</span>}
+            <Link
+              key={u.id}
+              to="/learn/$code/$unit"
+              params={{ code: lang.code, unit: u.id }}
+              className={`card-pop animate-pop-in flex items-center gap-3 p-4 ${done ? "border-success bg-success/10" : ""}`}
+            >
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-2xl">{u.icon}</span>
+              <div>
+                <p className="text-xs font-extrabold text-muted-foreground">{u.level.toUpperCase()} · {t("lessons")} {u.n}</p>
+                <h2 className="font-display text-base font-extrabold">{chapterTitle(u, data.ui)}</h2>
               </div>
-
-              <ul className="mt-3 space-y-1.5">
-                {u.phraseIdx.map((pi) => {
-                  const p = lang.phrases[pi];
-                  if (!p) return null;
-                  return (
-                    <li key={p.key} className="flex items-center gap-2 rounded-xl bg-muted/60 px-3 py-2">
-                      <button onClick={() => speak(p.text, lang.speech)} aria-label={t("speak")} className="text-lg">🔊</button>
-                      <span dir={lang.rtl ? "rtl" : "ltr"} className="font-display font-extrabold">{p.text}</span>
-                      <span className="ml-auto text-xs font-bold text-muted-foreground">{meaning(p.key)}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <Link
-                to="/learn/$code/$unit"
-                params={{ code: lang.code, unit: u.id }}
-                className="btn-pop mt-4 block bg-primary px-4 py-3 text-center text-primary-foreground shadow-[0_4px_0_0_oklch(0.5_0.14_240)]"
-              >
-                {done ? t("replay") : t("start")}
-              </Link>
-            </div>
+              <span className="ml-auto text-sm font-extrabold">{done ? "✅" : "▶"}</span>
+            </Link>
           );
         })}
       </div>
