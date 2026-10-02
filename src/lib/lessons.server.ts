@@ -22,33 +22,34 @@ Use the language's own native script and correct diacritics. A1 = very short, B2
 For each sentence give: "text" (in ${l.names["en"]}), "roman" (Latin romanization only if the script is not Latin, otherwise empty string), "meaning" (translation in ${UI_NAMES[ui] ?? "English"}).
 All 13 sentences must be different.`;
 
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+  const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "google/gemini-2.5-flash",
-      messages: [{ role: "user", content: prompt }],
+      model: "openai/gpt-6-astra",
+      input: prompt,
       tools: [{
         type: "function",
-        function: {
-          name: "save_sentences",
-          parameters: {
-            type: "object",
-            properties: {
-              sentences: {
-                type: "array",
-                items: {
-                  type: "object",
-                  properties: { text: { type: "string" }, roman: { type: "string" }, meaning: { type: "string" } },
-                  required: ["text", "roman", "meaning"],
-                },
+        name: "save_sentences",
+        parameters: {
+          type: "object",
+          properties: {
+            sentences: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: { text: { type: "string" }, roman: { type: "string" }, meaning: { type: "string" } },
+                required: ["text", "roman", "meaning"],
+                additionalProperties: false,
               },
             },
-            required: ["sentences"],
           },
+          required: ["sentences"],
+          additionalProperties: false,
         },
+        strict: true,
       }],
-      tool_choice: { type: "function", function: { name: "save_sentences" } },
+      tool_choice: { type: "function", name: "save_sentences" },
     }),
   });
   if (!res.ok) {
@@ -56,7 +57,8 @@ All 13 sentences must be different.`;
     throw new Error(res.status === 429 ? "busy" : "AI failed");
   }
   const json = await res.json();
-  const args = json.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments;
+  const call = (json.output ?? []).find((o: { type?: string }) => o.type === "function_call") as { arguments?: string } | undefined;
+  const args = call?.arguments;
   const parsed = JSON.parse(args ?? "{}") as { sentences?: Sentence[] };
   const sentences = (parsed.sentences ?? [])
     .filter((s) => s.text && s.meaning)
