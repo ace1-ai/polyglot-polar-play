@@ -7,6 +7,8 @@ export const UI_LANGS = [
   { code: "es", label: "Español", flag: "🇪🇸" },
   { code: "de", label: "Deutsch", flag: "🇩🇪" },
   { code: "fr", label: "Français", flag: "🇫🇷" },
+  { code: "ru", label: "Русский", flag: "🇷🇺" },
+  { code: "id", label: "Indonesia", flag: "🇮🇩" },
 ] as const;
 
 export type UiLang = (typeof UI_LANGS)[number]["code"];
@@ -168,6 +170,40 @@ export const STRINGS: Record<UiLang, Dict> = {
     search: "Rechercher une langue", added: "Ajoutée", add: "Ajouter", remove: "Retirer", selectFirst: "Ajoute une langue pour commencer",
     speak: "Écouter", totalLangs: "langues", travel: "Phrases de voyage",
   },
+  ru: {
+    app: "Polalingo", tagline: "Языки для путешествий с белым медведем Ро",
+    home: "Главная", ranking: "Рейтинг онлайн", languages: "Языки", start: "Начать", continue: "Продолжить",
+    myLangs: "Мои языки", addLang: "Добавить язык", switchLang: "Сменить язык", uiLang: "Перевод", noHearts: "Без сердец · без ограничений",
+    streak: "Серия", days: "дн.", xp: "XP", lessons: "Уроки", progress: "Прогресс", complete: "Готово",
+    check: "Проверить", next: "Дальше", correct: "Правильно!", wrong: "Попробуй ещё!", answerIs: "Ответ",
+    qTranslate: "Какая фраза это означает?", qMeaning: "Что значит эта фраза?", qListen: "Выбери услышанное", qType: "Напиши сам",
+    finish: "Урок пройден!", earned: "Получено", backHome: "На главную", replay: "Ещё раз",
+    rank: "Место", learner: "Ученик", you: "Вы", liveNote: "Рейтинг обновляется каждые 5 секунд",
+    search: "Поиск языка", added: "Добавлен", add: "Добавить", remove: "Убрать", selectFirst: "Сначала добавьте язык",
+    speak: "Слушать", totalLangs: "языков", travel: "Фразы для поездок",
+    event: "Событие", contact: "Связь", creator: "Автор", shop: "Магазин", shareSave: "Поделиться/Сохранить",
+    chapters: "Главы", chHome: "Главная", chSelect: "Выбор языка", chLearn: "Учить", chRank: "Рейтинг",
+    go: "Открыть", heroCta: "Начать сейчас", online: "Онлайн", nowLearning: "Учит",
+    grammar: "Грамматика", alphabet: "Алфавит", chat: "Чат", chatSend: "Отправить",
+    lessonsDone: "Пройдено уроков", comeTomorrow: "Возвращайтесь завтра", claimed: "Получено", dayNth: "-й день",
+  },
+  id: {
+    app: "Polalingo", tagline: "Belajar bahasa perjalanan bersama beruang kutub Ro",
+    home: "Beranda", ranking: "Peringkat langsung", languages: "Bahasa", start: "Mulai belajar", continue: "Lanjutkan",
+    myLangs: "Bahasaku", addLang: "Tambah bahasa", switchLang: "Ganti bahasa", uiLang: "Terjemahan", noHearts: "Tanpa hati · coba tanpa batas",
+    streak: "Beruntun", days: "hari", xp: "XP", lessons: "Pelajaran", progress: "Kemajuan", complete: "Selesai",
+    check: "Periksa", next: "Lanjut", correct: "Benar!", wrong: "Coba lagi!", answerIs: "Jawaban",
+    qTranslate: "Frasa mana yang berarti ini?", qMeaning: "Apa arti frasa ini?", qListen: "Pilih yang kamu dengar", qType: "Ketik sendiri",
+    finish: "Pelajaran selesai!", earned: "Didapat", backHome: "Ke beranda", replay: "Ulangi",
+    rank: "Peringkat", learner: "Pelajar", you: "Kamu", liveNote: "Peringkat diperbarui setiap 5 detik",
+    search: "Cari bahasa", added: "Ditambahkan", add: "Tambah", remove: "Hapus", selectFirst: "Tambahkan bahasa dulu",
+    speak: "Dengarkan", totalLangs: "bahasa", travel: "Frasa perjalanan",
+    event: "Acara", contact: "Kontak", creator: "Pembuat", shop: "Toko", shareSave: "Bagikan/Simpan",
+    chapters: "Bab", chHome: "Beranda", chSelect: "Pilih bahasa", chLearn: "Belajar", chRank: "Peringkat",
+    go: "Buka", heroCta: "Mulai sekarang", online: "Online", nowLearning: "Belajar",
+    grammar: "Tata bahasa", alphabet: "Alfabet", chat: "Obrolan", chatSend: "Kirim",
+    lessonsDone: "Pelajaran selesai", comeTomorrow: "Kembali besok", claimed: "Didapat", dayNth: " hari",
+  },
 };
 
 // Meaning of each travel phrase, per UI language
@@ -180,12 +216,14 @@ export const MEANINGS: Record<UiLang, Record<string, string>> = {
   es: { hello: "Hola", thanks: "Gracias", yes: "Sí", no: "No", please: "Por favor", sorry: "Perdón", howmuch: "¿Cuánto cuesta?", toilet: "¿Dónde está el baño?", help: "¡Ayuda!", bye: "Adiós", water: "Agua", delicious: "Delicioso" },
   de: { hello: "Hallo", thanks: "Danke", yes: "Ja", no: "Nein", please: "Bitte", sorry: "Entschuldigung", howmuch: "Wie viel kostet das?", toilet: "Wo ist die Toilette?", help: "Hilfe!", bye: "Auf Wiedersehen", water: "Wasser", delicious: "Lecker" },
   fr: { hello: "Bonjour", thanks: "Merci", yes: "Oui", no: "Non", please: "S'il vous plaît", sorry: "Excusez-moi", howmuch: "C'est combien ?", toilet: "Où sont les toilettes ?", help: "Au secours !", bye: "Au revoir", water: "Eau", delicious: "Délicieux" },
+  ru: { hello: "Здравствуйте", thanks: "Спасибо", yes: "Да", no: "Нет", please: "Пожалуйста", sorry: "Извините", howmuch: "Сколько стоит?", toilet: "Где туалет?", help: "Помогите!", bye: "До свидания", water: "Вода", delicious: "Вкусно", airport: "Аэропорт", station: "Вокзал", ticket: "Билет", taxi: "Такси", hotel: "Отель", wifi: "Wi-Fi", menu: "Меню", bill: "Счёт", doctor: "Врач", police: "Полиция", left: "Налево", right: "Направо" },
+  id: { hello: "Halo", thanks: "Terima kasih", yes: "Ya", no: "Tidak", please: "Tolong", sorry: "Permisi", howmuch: "Berapa harganya?", toilet: "Di mana toilet?", help: "Tolong!", bye: "Sampai jumpa", water: "Air", delicious: "Enak", airport: "Bandara", station: "Stasiun", ticket: "Tiket", taxi: "Taksi", hotel: "Hotel", wifi: "Wi-Fi", menu: "Menu", bill: "Tagihan", doctor: "Dokter", police: "Polisi", left: "Kiri", right: "Kanan" },
 };
 
 export const RTL_UI: UiLang[] = ["ar"];
 
 // ---- Extra strings for the new chapters and expanded curriculum ----
-const EXTRA_STRINGS: Record<UiLang, Dict> = {
+const EXTRA_STRINGS: Partial<Record<UiLang, Dict>> = {
   ko: {
     chapters: "챕터", chHome: "홈", chSelect: "언어 선택", chLearn: "언어 학습", chRank: "실시간 랭킹",
     homeDesc: "폴라링고 소개와 나의 학습 현황", selectDesc: "40개 언어 중 배울 언어를 고르고 교체하세요",
@@ -260,7 +298,7 @@ const EXTRA_STRINGS: Record<UiLang, Dict> = {
   },
 };
 
-const EXTRA_MEANINGS: Record<UiLang, Dict> = {
+const EXTRA_MEANINGS: Partial<Record<UiLang, Dict>> = {
   ko: { airport: "공항", station: "역", ticket: "표", taxi: "택시", hotel: "호텔", wifi: "와이파이", menu: "메뉴", bill: "계산서", doctor: "의사", police: "경찰", left: "왼쪽", right: "오른쪽" },
   en: { airport: "Airport", station: "Station", ticket: "Ticket", taxi: "Taxi", hotel: "Hotel", wifi: "Wi-Fi", menu: "Menu", bill: "The bill", doctor: "Doctor", police: "Police", left: "Left", right: "Right" },
   zh: { airport: "机场", station: "车站", ticket: "车票", taxi: "出租车", hotel: "酒店", wifi: "无线网", menu: "菜单", bill: "账单", doctor: "医生", police: "警察", left: "左边", right: "右边" },
@@ -277,7 +315,7 @@ for (const lang of UI_LANGS) {
 }
 
 // ---- Chapters 10-12, grammar & alphabet ----
-const EXTRA_STRINGS2: Record<UiLang, Dict> = {
+const EXTRA_STRINGS2: Partial<Record<UiLang, Dict>> = {
   ko: { unit_shopping: "쇼핑과 흥정", unit_culture: "문화와 예절", unit_review: "종합 복습",
     grammar: "문법 배우기", alphabet: "알파벳 배우기", grammarDesc: "어순과 기본 규칙을 익혀요", alphabetDesc: "글자와 발음을 익혀요",
     wordOrder: "어순", letters: "글자", sound: "소리", tips: "핵심 규칙", perUnit: "단원당 표현",
@@ -331,7 +369,7 @@ const EXTRA_STRINGS2: Record<UiLang, Dict> = {
 for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EXTRA_STRINGS2[lang.code]);
 
 // ---- Chapters 13-15 & community chat ----
-const EXTRA_STRINGS3: Record<UiLang, Dict> = {
+const EXTRA_STRINGS3: Partial<Record<UiLang, Dict>> = {
   ko: { unit_money: "돈과 결제", unit_friends: "친구 사귀기", unit_health: "건강과 약국",
     chat: "채팅방", chatDesc: "모든 학습자와 실시간으로 이야기해요", chatSend: "보내기",
     chatPlaceholder: "메시지를 입력하세요", chatLike: "좋아요", chatReport: "신고",
@@ -383,3 +421,18 @@ const EXTRA_STRINGS3: Record<UiLang, Dict> = {
 };
 
 for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EXTRA_STRINGS3[lang.code]);
+
+// Event button labels
+const EVENT_LABELS: Record<UiLang, Dict> = {
+  ko: { views: "조회수", africa: "아프리카" },
+  en: { views: "Views", africa: "Africa" },
+  zh: { views: "浏览量", africa: "非洲" },
+  ja: { views: "閲覧数", africa: "アフリカ" },
+  ar: { views: "المشاهدات", africa: "أفريقيا" },
+  es: { views: "Visitas", africa: "África" },
+  de: { views: "Aufrufe", africa: "Afrika" },
+  fr: { views: "Vues", africa: "Afrique" },
+  ru: { views: "Просмотры", africa: "Африка" },
+  id: { views: "Kunjungan", africa: "Afrika" },
+};
+for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EVENT_LABELS[lang.code]);

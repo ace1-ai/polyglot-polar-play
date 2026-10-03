@@ -1,7 +1,7 @@
-export const LEVELS = ["a1", "a2", "b1", "b2"] as const;
+export const LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"] as const;
 export type Level = (typeof LEVELS)[number];
-export const SENTENCES_PER_CHAPTER = 13;
-export const QUESTIONS_PER_LESSON = 7;
+export const SENTENCES_PER_CHAPTER = 10;
+export const QUESTIONS_PER_LESSON = 10;
 
 export type Chapter = { id: string; level: Level; n: number; icon: string; ko: string; en: string };
 
@@ -53,6 +53,30 @@ const TOPICS: Record<Level, [string, string, string][]> = {
     ["🍲", "요리 문화 토론", "Discussing cuisine"],
     ["🤔", "가정과 조언", "Hypotheticals & advice"],
     ["🏅", "종합 복습", "Final review"],
+  ],
+  c1: [
+    ["🎤", "프레젠테이션", "Giving presentations"],
+    ["🏛️", "정치와 사회", "Politics & society"],
+    ["🔬", "과학과 기술", "Science & technology"],
+    ["🎨", "예술 비평", "Art criticism"],
+    ["💹", "경제와 금융", "Economy & finance"],
+    ["🩺", "의료 상담 심화", "In-depth medical talk"],
+    ["📜", "법과 계약", "Law & contracts"],
+    ["🧠", "심리와 감정", "Psychology & emotions"],
+    ["🌐", "세계화와 이민", "Globalization & migration"],
+    ["✍️", "격식 있는 글쓰기", "Formal writing"],
+  ],
+  c2: [
+    ["🎭", "관용구와 속담", "Idioms & proverbs"],
+    ["📚", "문학 토론", "Discussing literature"],
+    ["🧩", "철학적 논쟁", "Philosophical debate"],
+    ["😂", "유머와 풍자", "Humor & satire"],
+    ["🎙️", "즉흥 연설", "Impromptu speeches"],
+    ["🕊️", "외교와 협상", "Diplomacy & negotiation"],
+    ["🧬", "전문 연구", "Specialist research"],
+    ["🗞️", "사설과 논평", "Editorials & commentary"],
+    ["🌌", "추상적 주제", "Abstract topics"],
+    ["👑", "마스터 복습", "Master review"],
   ],
 };
 
