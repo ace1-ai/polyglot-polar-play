@@ -20,6 +20,11 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  fi: ["Hei","Kiitos","Kyllä","Ei","Ole hyvä","Anteeksi","Paljonko se maksaa?","Missä on vessa?","Apua!","Näkemiin","Vesi","Herkullista"],
+  da: ["Hej","Tak","Ja","Nej","Vær så venlig","Undskyld","Hvor meget koster det?","Hvor er toilettet?","Hjælp!","Farvel","Vand","Lækkert"],
+  aa: ["Asalaamu aleekum","Gadda haysu","Yeey","Maleey","Isin kee","Dambi","Ikkah limo?","Haanu garab aytu?","Yoo catay!","Nagay","Lee","Meqe"],
+  rw: ["Muraho","Murakoze","Yego","Oya","Mbabarira","Mumbabarire","Ni angahe?","Ubwiherero buri he?","Mfasha!","Murabeho","Amazi","Biraryoshye"],
+  ber: ["ⴰⵣⵓⵍ|Azul","ⵜⴰⵏⵎⵎⵉⵔⵜ|Tanmmirt","ⵢⴰⵀ|Yah","ⵓⵀⵓ|Uhu","ⵎⴰ ⵜⵔⵉⴷ|Ma trid","ⵙⵙⵓⵔⴼ ⵢⵉ|Ssurf yi","ⵎⵏⵏⴰⵡ ⴰⵢⴰ?|Mennaw aya?","ⵎⴰⵏⵉ ⵜⵍⵍⴰ ⵜⴰⵙⵉⵍⴰ?|Mani tella tasila?","ⵄⴰⵡⵏ ⵢⵉ!|Ɛawn yi!","ⴰⵔ ⵜⵉⵎⵍⵉⵍⵜ|Ar timlilt","ⴰⵎⴰⵏ|Aman","ⵉⵥⵉⴹ|Iẓiḍ"],
   am: ["ሰላም|Selam","አመሰግናለሁ|Ameseginalehu","አዎ|Awo","አይ|Ay","እባክህ|Ebakih","ይቅርታ|Yikirta","ስንት ነው?|Sint new?","መጸዳጃ ቤት የት ነው?|Mets'edaja bet yet new?","እርዳታ!|Erdata!","ደህና ሁን|Dehna hun","ውሃ|Wiha","ጣፋጭ ነው|T'afach' new"],
   so: ["Salaan","Mahadsanid","Haa","Maya","Fadlan","Iga raali noqo","Waa imisa?","Musqushu xaggee ayay ku taal?","I caawi!","Nabadgelyo","Biyo","Waa macaan"],
   ti: ["ሰላም|Selam","የቐንየለይ|Yeqenyeley","እወ|Iwe","ኣይፋል|Ayfal","በጃኻ|Bejaxa","ይቕሬታ|Yiqreta","ክንደይ እዩ?|Kindey iyu?","ሽቓቕ ኣበይ ኣሎ?|Shiqaq abey alo?","ሓገዝ!|Hagez!","ደሓን ኩን|Dehan kun","ማይ|May","ጥዑም እዩ|T'i'um iyu"],
@@ -119,6 +124,11 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  fi: ["Lentokenttä","Asema","Lippu","Taksi","Hotelli","Wi-Fi","Ruokalista","Lasku","Lääkäri","Poliisi","Vasen","Oikea"],
+  da: ["Lufthavn","Station","Billet","Taxa","Hotel","Wi-Fi","Menukort","Regningen","Læge","Politi","Venstre","Højre"],
+  aa: ["Xayyaara buxa","Istaashin","Tikeet","Taksi","Hoteel","Wi-Fi","Menu","Hisaab","Dakaatar","Poolis","Gura","Midga"],
+  rw: ["Ikibuga cy'indege","Sitasiyo","Itike","Tagisi","Hoteli","Wi-Fi","Urutonde rw'ibiryo","Inyemezabuguzi","Muganga","Polisi","Ibumoso","Iburyo"],
+  ber: ["ⴰⵏⵙⴰ ⵏ ⵜⵙⵏⵓⴼⵍⵉⵡⵉⵏ|Ansa n tsnuflawin","ⴰⵡⵜⵓⵔ|Awtur","ⵜⴰⵜⵉⴽⵉⵜ|Tatikit","ⵜⴰⴽⵙⵉ|Taksi","ⴰⵙⵏⵙ|Asens","Wi-Fi|Wi-Fi","ⵜⴰⵍⴳⴰⵎⵜ|Talgamt","ⵜⴰⴼⴰⵜⵓⵔⵜ|Tafaturt","ⴰⵎⵙⴳⵏⴰⴼ|Amsegnaf","ⵜⵉⵏⴹⴰⵡⵜ|Tinḍawt","ⵥⵥⵍⴰⵎ|Ẓẓelam","ⴰⴼⴰⵙⵉ|Afasi"],
   am: ["አውሮፕላን ማረፊያ|Awroplan marefiya","ጣቢያ|T'abiya","ትኬት|Tiket","ታክሲ|Taksi","ሆቴል|Hotel","ዋይፋይ|Wayfay","ምሳ|Misa","ሂሳብ|Hisab","ሐኪም|Hakim","ፖሊስ|Polis","ግራ|Gira","ቀኝ|Qeny"],
   so: ["Garoonka diyaaradaha","Saldhig","Tigidh","Tagsi","Hudheel","Wi-Fi","Qado","Biilka","Dhakhtar","Booliis","Bidix","Midig"],
   ti: ["መዕርፎ ነፈርቲ|Me'rfo neferti","መደበር|Medeber","ትኬት|Tiket","ታክሲ|Taksi","ሆቴል|Hotel","ዋይፋይ|Wayfay","ምሳሕ|Misah","ሕሳብ|Hisab","ሓኪም|Hakim","ፖሊስ|Polis","ጸጋም|Tsegam","የማን|Yeman"],
@@ -218,6 +228,11 @@ const META: Record<string, Meta> = {
   am: { flag: "🇪🇹", native: "አማርኛ", ko: "암하라어", en: "Amharic", zh: "阿姆哈拉语", ja: "アムハラ語" },
   so: { flag: "🇸🇴", native: "Soomaali", ko: "소말리어", en: "Somali", zh: "索马里语", ja: "ソマリ語" },
   ti: { flag: "🇪🇷", native: "ትግርኛ", ko: "티그리냐어", en: "Tigrinya", zh: "提格利尼亚语", ja: "ティグリニャ語" },
+  fi: { flag: "🇫🇮", native: "Suomi", ko: "핀란드어", en: "Finnish", zh: "芬兰语", ja: "フィンランド語", speech: "fi-FI" },
+  da: { flag: "🇩🇰", native: "Dansk", ko: "덴마크어", en: "Danish", zh: "丹麦语", ja: "デンマーク語", speech: "da-DK" },
+  aa: { flag: "🇩🇯", native: "Qafaraf", ko: "아파르어", en: "Afar", zh: "阿法尔语", ja: "アファル語", speech: "aa-ET" },
+  rw: { flag: "🇷🇼", native: "Ikinyarwanda", ko: "르완다어", en: "Kinyarwanda", zh: "卢旺达语", ja: "ルワンダ語", speech: "rw-RW" },
+  ber: { flag: "ⵣ", native: "ⵜⴰⵎⴰⵣⵉⵖⵜ", ko: "베르베르어", en: "Berber (Tamazight)", zh: "柏柏尔语", ja: "ベルベル語", speech: "zgh-MA" },
   zu: { flag: "🇿🇦", native: "isiZulu", ko: "줄루어", en: "Zulu", zh: "祖鲁语", ja: "ズールー語", speech: "zu-ZA" },
   af: { flag: "🇿🇦", native: "Afrikaans", ko: "아프리칸스어", en: "Afrikaans", zh: "南非荷兰语", ja: "アフリカーンス語", speech: "af-ZA" },
   es419: { flag: "🇲🇽", native: "Español latinoamericano", ko: "중남미 스페인어", en: "Latin American Spanish", zh: "拉美西班牙语", ja: "中南米スペイン語", speech: "es-MX" },
@@ -322,7 +337,7 @@ export const LANGUAGES: Language[] = Object.keys(META).map((code) => {
     native: m.native,
     ...(m.speech ? { speech: m.speech } : {}),
     ...(m.rtl ? { rtl: m.rtl } : {}),
-    names: { ko: m.ko, en: m.en, zh: m.zh, ja: m.ja, es: m.en, de: m.en, fr: m.en, ar: m.en },
+    names: { ko: m.ko, en: m.en, zh: m.zh, ja: m.ja, es: m.en, de: m.en, fr: m.en, ar: m.en, ru: m.en, id: m.en },
     phrases: [...RAW[code]!, ...(RAW2[code] ?? [])].map((raw, i) => {
       const [text, roman] = raw.split("|");
       return { key: PHRASE_KEYS[i]!, text: text!, ...(roman ? { roman } : {}) };
@@ -373,7 +388,7 @@ export const AUTUMN_LESSON_LANGS = ["mk", "my", "ky"] as const;
 export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
 
 /** 🛒 상점 언어: 레슨 7개 완료마다 1개씩 교환 가능 */
-export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv"] as const;
+export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv","fi","da"] as const;
 
 /** 🔗 공유 보상 한정판 언어: 공유하면 투르크멘어, 공유 링크로 들어오면 벨라루스어 */
 export const VIEW_LANGS = ["es419", "ptbr", "ht", "ga"] as const;
@@ -388,6 +403,9 @@ export const LIMITED_CODES: string[] = [
   "am",
   "so",
   "ti",
+  "aa",
+  "rw",
+  "ber",
   "ptbr",
   REFERRAL_LANG,
   ...BALTIC_LANGS,

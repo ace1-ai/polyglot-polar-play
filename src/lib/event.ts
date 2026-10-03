@@ -123,3 +123,11 @@ export const AFRICA_COLLECT_REWARDS: { code: string; count: number }[] = [
   { code: "so", count: 3 },
   { code: "ti", count: 5 },
 ];
+
+/** 아프리카 레슨 보상: 3 → 아프리칸스어, 6 → 아파르어, 8 → 르완다어, 10 → 베르베르어 */
+export const AFRICA_LESSON_REWARDS: { code: string; lessons: number }[] = [
+  { code: "af", lessons: 3 },
+  { code: "aa", lessons: 6 },
+  { code: "rw", lessons: 8 },
+  { code: "ber", lessons: 10 },
+];

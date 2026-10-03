@@ -53,47 +53,47 @@ export function Header() {
           <span className="font-display text-xl font-extrabold text-primary">{t("app")}</span>
         </Link>
 
-        <nav className="ml-1 flex flex-wrap items-center gap-0.5 text-xs font-bold">
-          <Link to="/" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+        <nav className="order-last flex w-full flex-wrap items-center gap-1.5 pt-2 text-sm font-extrabold">
+          <Link to="/" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🏠 {t("chHome")}
           </Link>
-          <Link to="/languages" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/languages" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🌍 {t("chSelect")}
           </Link>
-          <Link to="/learn" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/learn" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🎮 {t("chLearn")}
           </Link>
-          <Link to="/save" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/save" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             💾 {t("shareSave")}
           </Link>
-          <Link to="/grammar" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/grammar" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             📚 {t("grammar")}
           </Link>
-          <Link to="/alphabet" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/alphabet" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🔤 {t("alphabet")}
           </Link>
-          <Link to="/ranking" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/ranking" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🏆 {t("chRank")}
           </Link>
-          <Link to="/chat" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/chat" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             💬 {t("chat")}
           </Link>
-          <Link to="/views" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
-            👀 조회수
+          <Link to="/views" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            👀 {t("views")}
           </Link>
-          <Link to="/africa" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
-            🌍 아프리카
+          <Link to="/africa" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            🌍 {t("africa")}
           </Link>
-          <Link to="/shop" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/shop" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🛒 {t("shop")}
           </Link>
-          <Link to="/contact" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/contact" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             ✉️ {t("contact")}
           </Link>
-          <Link to="/creator" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/creator" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🛠️ {t("creator")}
           </Link>
-          <Link to="/notice" className="rounded-lg px-2 py-1 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+          <Link to="/notice" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             📢
           </Link>
         </nav>
@@ -110,7 +110,7 @@ export function Header() {
           <div className="relative">
             <button
               onClick={() => { setOpenLang((v) => !v); setOpenUi(false); }}
-              className="btn-pop border-2 border-border bg-secondary px-2.5 py-1.5 text-sm"
+              className="btn-pop border-2 border-border bg-secondary px-3.5 py-2.5 text-base"
               aria-label={t("switchLang")}
             >
               {active ? `${active.flag} ${active.native}` : t("switchLang")} ▾
@@ -146,7 +146,7 @@ export function Header() {
           <div className="relative">
             <button
               onClick={() => { setOpenUi((v) => !v); setOpenLang(false); }}
-              className="btn-pop border-2 border-border bg-card px-2.5 py-1.5 text-sm"
+              className="btn-pop border-2 border-border bg-card px-3.5 py-2.5 text-base"
               aria-label={t("uiLang")}
             >
               🌐 {UI_LANGS.find((u) => u.code === data.ui)?.label} ▾

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
 import { getLanguage, langName, isLimited } from "@/lib/languages";
-import { AFRICA_CHECKIN_GOAL, AFRICA_LESSON_GOAL, AFRICA_CHECKIN_LANG, AFRICA_LESSON_LANG, AFRICA_COLLECT_REWARDS, dayStr } from "@/lib/event";
+import { AFRICA_CHECKIN_GOAL, AFRICA_CHECKIN_LANG, AFRICA_COLLECT_REWARDS, AFRICA_LESSON_REWARDS, dayStr } from "@/lib/event";
 
 export const Route = createFileRoute("/africa")({
   head: () => ({
@@ -26,13 +26,13 @@ function AfricaPage() {
   const owned = data.unlocked.filter((c) => isLimited(c) && !AFRICA_COLLECT_REWARDS.some((r) => r.code === c)).length;
   const items = [
     { code: AFRICA_CHECKIN_LANG, label: "📅 출석", cur: days.length, goal: AFRICA_CHECKIN_GOAL },
-    { code: AFRICA_LESSON_LANG, label: "📘 레슨", cur: data.done.length, goal: AFRICA_LESSON_GOAL },
+    ...AFRICA_LESSON_REWARDS.map((r) => ({ code: r.code, label: "📘 레슨", cur: data.done.length, goal: r.lessons })),
     ...AFRICA_COLLECT_REWARDS.map((r) => ({ code: r.code, label: "💎 한정판", cur: owned, goal: r.count })),
   ];
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="font-display text-3xl font-extrabold">🌍 아프리카 이벤트</h1>
-      <p className="mt-1 text-sm font-bold text-muted-foreground">출석 3회 → 줄루어 · 레슨 3회 완료 → 아프리칸스어 · 한정판 2개 → 암하라어 · 3개 → 소말리어 · 5개 → 티그리냐어</p>
+      <p className="mt-1 text-sm font-bold text-muted-foreground">출석 3회 → 줄루어 · 레슨 3/6/8/10회 → 아프리칸스어/아파르어/르완다어/베르베르어 · 한정판 2개 → 암하라어 · 3개 → 소말리어 · 5개 → 티그리냐어</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {items.map((it) => {
           const l = getLanguage(it.code)!;

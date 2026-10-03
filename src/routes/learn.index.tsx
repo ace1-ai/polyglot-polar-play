@@ -9,7 +9,7 @@ export const Route = createFileRoute("/learn/")({
   head: () => ({
     meta: [
       { title: "언어 학습 — 폴라링고 여행 회화 커리큘럼" },
-      { name: "description", content: "CEFR A1·A2·B1·B2 각 10챕터, 챕터마다 13문장 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
+      { name: "description", content: "CEFR A1~C2 각 10챕터, 챕터마다 10문장·10문제 커리큘럼을 게임처럼 학습하세요. 하트 없이 무제한 도전." },
       { property: "og:title", content: "언어 학습 — 폴라링고" },
       { property: "og:description", content: "CEFR A1~B2 40챕터 여행 회화 커리큘럼을 게임처럼 학습하세요." },
       { property: "og:type", content: "website" },
@@ -75,9 +75,9 @@ function LearnHub() {
         </Link>
       </div>
 
-      <div className="mt-5 flex gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         {LEVELS.map((lv) => (
-          <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop flex-1 border-2 px-3 py-2 font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+          <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop min-w-[3.5rem] flex-1 border-2 px-3 py-3 text-lg font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
             {lv.toUpperCase()}
           </button>
         ))}

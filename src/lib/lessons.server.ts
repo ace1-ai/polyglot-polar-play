@@ -4,23 +4,23 @@ import { getLanguage } from "./languages";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese",
-  ar: "Arabic", es: "Spanish", de: "German", fr: "French",
+  ar: "Arabic", es: "Spanish", de: "German", fr: "French", ru: "Russian", id: "Indonesian",
 };
 
 export async function loadChapter(lang: string, chapterId: string, ui: string): Promise<Sentence[]> {
   const l = getLanguage(lang);
   const ch = getChapter(chapterId);
   if (!l || !ch) throw new Error("Not found");
-  const key = `v1:${lang}:${chapterId}:${ui}`;
+  const key = `v2:${lang}:${chapterId}:${ui}`;
   const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
   if (hit?.sentences) return hit.sentences as Sentence[];
 
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI unavailable");
   const prompt = `Write exactly ${SENTENCES_PER_CHAPTER} natural travel sentences in ${l.names["en"]} (native name: ${l.native}) at CEFR ${ch.level.toUpperCase()} level for the topic "${ch.en}".
-Use the language's own native script and correct diacritics. A1 = very short, B2 = longer and complex.
+Use the language's own native script and correct diacritics. A1 = very short, B2 = longer, C1 = advanced and nuanced, C2 = near-native, idiomatic and sophisticated.
 For each sentence give: "text" (in ${l.names["en"]}), "roman" (Latin romanization only if the script is not Latin, otherwise empty string), "meaning" (translation in ${UI_NAMES[ui] ?? "English"}).
-All 13 sentences must be different.`;
+All sentences must be different.`;
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
     method: "POST",
