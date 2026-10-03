@@ -22,6 +22,7 @@ import {
   AFRICA_CHECKIN_LANG,
   AFRICA_LESSON_LANG,
   AFRICA_COLLECT_REWARDS,
+  AFRICA_LESSON_REWARDS,
 } from "./event";
 
 const KEY = "polalingo.v1";
@@ -123,6 +124,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       const loaded: SaveData = raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+      if (!raw) {
+        // First visit: switch subtitles to the visitor's own language when supported.
+        const supported = UI_LANGS.map((u) => u.code as string);
+        const pick = (navigator.languages ?? [navigator.language])
+          .map((l) => (l || "").toLowerCase().split("-")[0]!)
+          .find((c) => supported.includes(c));
+        loaded.ui = (pick ?? "en") as UiLang;
+      }
       // streak bookkeeping
       if (loaded.lastDay) {
         const d = dayDiff(loaded.lastDay, today());
@@ -166,6 +175,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);
     }
     if (raw.done.length >= AFRICA_LESSON_GOAL && !unlocked.includes(AFRICA_LESSON_LANG)) unlocked.push(AFRICA_LESSON_LANG);
+    for (const r of AFRICA_LESSON_REWARDS)
+      if (raw.done.length >= r.lessons && !unlocked.includes(r.code)) unlocked.push(r.code);
     const bonus = AFRICA_COLLECT_REWARDS.map((r) => r.code);
     for (const r of AFRICA_COLLECT_REWARDS) {
       const owned = unlocked.filter((c) => isLimited(c) && !bonus.includes(c)).length;
