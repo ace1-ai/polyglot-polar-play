@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
 import { getLanguage, langName, isLimited } from "@/lib/languages";
-import { AFRICA_CHECKIN_GOAL, AFRICA_LESSON_GOAL, AFRICA_CHECKIN_LANG, AFRICA_LESSON_LANG, AFRICA_COLLECT_REWARDS, AFRICA_LESSON_REWARDS, dayStr } from "@/lib/event";
+import { AFRICA_CHECKIN_GOAL, AFRICA_CHECKIN_LANG, AFRICA_COLLECT_REWARDS, AFRICA_LESSON_REWARDS, dayStr } from "@/lib/event";
 
 export const Route = createFileRoute("/africa")({
   head: () => ({

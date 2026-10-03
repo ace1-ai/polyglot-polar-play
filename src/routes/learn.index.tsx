@@ -75,9 +75,9 @@ function LearnHub() {
         </Link>
       </div>
 
-      <div className="mt-5 flex gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         {LEVELS.map((lv) => (
-          <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop flex-1 border-2 px-3 py-2 font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+          <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop min-w-[3.5rem] flex-1 border-2 px-3 py-3 text-lg font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
             {lv.toUpperCase()}
           </button>
         ))}
