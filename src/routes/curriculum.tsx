@@ -19,7 +19,6 @@ const ITEMS = [
   { to: "/grammar", icon: "📚", title: "문법", desc: "레벨별 문법 레슨 10개 + 퀴즈" },
   { to: "/vocab", icon: "🃏", title: "단어장", desc: "플래시카드로 A1~C2 단어 암기" },
   { to: "/alphabet", icon: "🔤", title: "알파벳", desc: "문자와 발음" },
-  { to: "/gomoku", icon: "⚫", title: "오목", desc: "오목 레슨과 AI 대국" },
   { to: "/math", icon: "➗", title: "수학", desc: "중1~고3 전 단원 개념과 문제" },
   { to: "/music", icon: "🎤", title: "음악 (힙합)", desc: "한국·해외 힙합과 작곡" },
 ] as const;
