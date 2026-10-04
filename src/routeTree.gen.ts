@@ -16,13 +16,13 @@ import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreatorRouteImport } from './routes/creator'
 import { Route as EventRouteImport } from './routes/event'
-import { Route as GrammarRouteImport } from './routes/grammar'
 import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as NoticeRouteImport } from './routes/notice'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as SaveRouteImport } from './routes/save'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ViewsRouteImport } from './routes/views'
+import { Route as GrammarIndexRouteImport } from './routes/grammar.index'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnCodeUnitRouteImport } from './routes/learn.$code.$unit'
 
@@ -61,11 +61,6 @@ const EventRoute = EventRouteImport.update({
   path: '/event',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GrammarRoute = GrammarRouteImport.update({
-  id: '/grammar',
-  path: '/grammar',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LanguagesRoute = LanguagesRouteImport.update({
   id: '/languages',
   path: '/languages',
@@ -96,6 +91,11 @@ const ViewsRoute = ViewsRouteImport.update({
   path: '/views',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GrammarIndexRoute = GrammarIndexRouteImport.update({
+  id: '/grammar/',
+  path: '/grammar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -115,13 +115,13 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/event': typeof EventRoute
-  '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
   '/views': typeof ViewsRoute
+  '/grammar/': typeof GrammarIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
@@ -133,13 +133,13 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/event': typeof EventRoute
-  '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
   '/views': typeof ViewsRoute
+  '/grammar': typeof GrammarIndexRoute
   '/learn': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
@@ -152,13 +152,13 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/event': typeof EventRoute
-  '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
   '/views': typeof ViewsRoute
+  '/grammar/': typeof GrammarIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
 }
@@ -172,13 +172,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/creator'
     | '/event'
-    | '/grammar'
     | '/languages'
     | '/notice'
     | '/ranking'
     | '/save'
     | '/shop'
     | '/views'
+    | '/grammar/'
     | '/learn/'
     | '/learn/$code/$unit'
   fileRoutesByTo: FileRoutesByTo
@@ -190,13 +190,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/creator'
     | '/event'
-    | '/grammar'
     | '/languages'
     | '/notice'
     | '/ranking'
     | '/save'
     | '/shop'
     | '/views'
+    | '/grammar'
     | '/learn'
     | '/learn/$code/$unit'
   id:
@@ -208,13 +208,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/creator'
     | '/event'
-    | '/grammar'
     | '/languages'
     | '/notice'
     | '/ranking'
     | '/save'
     | '/shop'
     | '/views'
+    | '/grammar/'
     | '/learn/'
     | '/learn/$code/$unit'
   fileRoutesById: FileRoutesById
@@ -227,13 +227,13 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CreatorRoute: typeof CreatorRoute
   EventRoute: typeof EventRoute
-  GrammarRoute: typeof GrammarRoute
   LanguagesRoute: typeof LanguagesRoute
   NoticeRoute: typeof NoticeRoute
   RankingRoute: typeof RankingRoute
   SaveRoute: typeof SaveRoute
   ShopRoute: typeof ShopRoute
   ViewsRoute: typeof ViewsRoute
+  GrammarIndexRoute: typeof GrammarIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
   LearnCodeUnitRoute: typeof LearnCodeUnitRoute
 }
@@ -289,13 +289,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/grammar': {
-      id: '/grammar'
-      path: '/grammar'
-      fullPath: '/grammar'
-      preLoaderRoute: typeof GrammarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/languages': {
       id: '/languages'
       path: '/languages'
@@ -338,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ViewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/grammar/': {
+      id: '/grammar/'
+      path: '/grammar'
+      fullPath: '/grammar/'
+      preLoaderRoute: typeof GrammarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -363,13 +363,13 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CreatorRoute: CreatorRoute,
   EventRoute: EventRoute,
-  GrammarRoute: GrammarRoute,
   LanguagesRoute: LanguagesRoute,
   NoticeRoute: NoticeRoute,
   RankingRoute: RankingRoute,
   SaveRoute: SaveRoute,
   ShopRoute: ShopRoute,
   ViewsRoute: ViewsRoute,
+  GrammarIndexRoute: GrammarIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
   LearnCodeUnitRoute: LearnCodeUnitRoute,
 }
