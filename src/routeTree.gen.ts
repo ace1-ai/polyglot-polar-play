@@ -15,16 +15,24 @@ import { Route as AlphabetRouteImport } from './routes/alphabet'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreatorRouteImport } from './routes/creator'
+import { Route as CurriculumRouteImport } from './routes/curriculum'
 import { Route as EventRouteImport } from './routes/event'
-import { Route as GrammarRouteImport } from './routes/grammar'
 import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as NoticeRouteImport } from './routes/notice'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as SaveRouteImport } from './routes/save'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ViewsRouteImport } from './routes/views'
+import { Route as GrammarIndexRouteImport } from './routes/grammar.index'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as MathIndexRouteImport } from './routes/math.index'
+import { Route as MusicIndexRouteImport } from './routes/music.index'
+import { Route as MusicIdRouteImport } from './routes/music.$id'
+import { Route as VocabIndexRouteImport } from './routes/vocab.index'
+import { Route as GrammarLevelNRouteImport } from './routes/grammar.$level.$n'
 import { Route as LearnCodeUnitRouteImport } from './routes/learn.$code.$unit'
+import { Route as MathGradeIdxRouteImport } from './routes/math.$grade.$idx'
+import { Route as VocabLevelDeckRouteImport } from './routes/vocab.$level.$deck'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -56,14 +64,14 @@ const CreatorRoute = CreatorRouteImport.update({
   path: '/creator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CurriculumRoute = CurriculumRouteImport.update({
+  id: '/curriculum',
+  path: '/curriculum',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventRoute = EventRouteImport.update({
   id: '/event',
   path: '/event',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GrammarRoute = GrammarRouteImport.update({
-  id: '/grammar',
-  path: '/grammar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LanguagesRoute = LanguagesRouteImport.update({
@@ -96,14 +104,54 @@ const ViewsRoute = ViewsRouteImport.update({
   path: '/views',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GrammarIndexRoute = GrammarIndexRouteImport.update({
+  id: '/grammar/',
+  path: '/grammar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MathIndexRoute = MathIndexRouteImport.update({
+  id: '/math/',
+  path: '/math/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicIndexRoute = MusicIndexRouteImport.update({
+  id: '/music/',
+  path: '/music/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicIdRoute = MusicIdRouteImport.update({
+  id: '/music/$id',
+  path: '/music/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabIndexRoute = VocabIndexRouteImport.update({
+  id: '/vocab/',
+  path: '/vocab/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrammarLevelNRoute = GrammarLevelNRouteImport.update({
+  id: '/grammar/$level/$n',
+  path: '/grammar/$level/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnCodeUnitRoute = LearnCodeUnitRouteImport.update({
   id: '/learn/$code/$unit',
   path: '/learn/$code/$unit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MathGradeIdxRoute = MathGradeIdxRouteImport.update({
+  id: '/math/$grade/$idx',
+  path: '/math/$grade/$idx',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabLevelDeckRoute = VocabLevelDeckRouteImport.update({
+  id: '/vocab/$level/$deck',
+  path: '/vocab/$level/$deck',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -114,16 +162,24 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
+  '/curriculum': typeof CurriculumRoute
   '/event': typeof EventRoute
-  '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
   '/views': typeof ViewsRoute
+  '/music/$id': typeof MusicIdRoute
+  '/grammar/': typeof GrammarIndexRoute
   '/learn/': typeof LearnIndexRoute
+  '/math/': typeof MathIndexRoute
+  '/music/': typeof MusicIndexRoute
+  '/vocab/': typeof VocabIndexRoute
+  '/grammar/$level/$n': typeof GrammarLevelNRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
+  '/math/$grade/$idx': typeof MathGradeIdxRoute
+  '/vocab/$level/$deck': typeof VocabLevelDeckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -132,16 +188,24 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
+  '/curriculum': typeof CurriculumRoute
   '/event': typeof EventRoute
-  '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
   '/views': typeof ViewsRoute
+  '/music/$id': typeof MusicIdRoute
+  '/grammar': typeof GrammarIndexRoute
   '/learn': typeof LearnIndexRoute
+  '/math': typeof MathIndexRoute
+  '/music': typeof MusicIndexRoute
+  '/vocab': typeof VocabIndexRoute
+  '/grammar/$level/$n': typeof GrammarLevelNRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
+  '/math/$grade/$idx': typeof MathGradeIdxRoute
+  '/vocab/$level/$deck': typeof VocabLevelDeckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -151,16 +215,24 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
+  '/curriculum': typeof CurriculumRoute
   '/event': typeof EventRoute
-  '/grammar': typeof GrammarRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
   '/ranking': typeof RankingRoute
   '/save': typeof SaveRoute
   '/shop': typeof ShopRoute
   '/views': typeof ViewsRoute
+  '/music/$id': typeof MusicIdRoute
+  '/grammar/': typeof GrammarIndexRoute
   '/learn/': typeof LearnIndexRoute
+  '/math/': typeof MathIndexRoute
+  '/music/': typeof MusicIndexRoute
+  '/vocab/': typeof VocabIndexRoute
+  '/grammar/$level/$n': typeof GrammarLevelNRoute
   '/learn/$code/$unit': typeof LearnCodeUnitRoute
+  '/math/$grade/$idx': typeof MathGradeIdxRoute
+  '/vocab/$level/$deck': typeof VocabLevelDeckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,16 +243,24 @@ export interface FileRouteTypes {
     | '/chat'
     | '/contact'
     | '/creator'
+    | '/curriculum'
     | '/event'
-    | '/grammar'
     | '/languages'
     | '/notice'
     | '/ranking'
     | '/save'
     | '/shop'
     | '/views'
+    | '/music/$id'
+    | '/grammar/'
     | '/learn/'
+    | '/math/'
+    | '/music/'
+    | '/vocab/'
+    | '/grammar/$level/$n'
     | '/learn/$code/$unit'
+    | '/math/$grade/$idx'
+    | '/vocab/$level/$deck'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -189,16 +269,24 @@ export interface FileRouteTypes {
     | '/chat'
     | '/contact'
     | '/creator'
+    | '/curriculum'
     | '/event'
-    | '/grammar'
     | '/languages'
     | '/notice'
     | '/ranking'
     | '/save'
     | '/shop'
     | '/views'
+    | '/music/$id'
+    | '/grammar'
     | '/learn'
+    | '/math'
+    | '/music'
+    | '/vocab'
+    | '/grammar/$level/$n'
     | '/learn/$code/$unit'
+    | '/math/$grade/$idx'
+    | '/vocab/$level/$deck'
   id:
     | '__root__'
     | '/'
@@ -207,16 +295,24 @@ export interface FileRouteTypes {
     | '/chat'
     | '/contact'
     | '/creator'
+    | '/curriculum'
     | '/event'
-    | '/grammar'
     | '/languages'
     | '/notice'
     | '/ranking'
     | '/save'
     | '/shop'
     | '/views'
+    | '/music/$id'
+    | '/grammar/'
     | '/learn/'
+    | '/math/'
+    | '/music/'
+    | '/vocab/'
+    | '/grammar/$level/$n'
     | '/learn/$code/$unit'
+    | '/math/$grade/$idx'
+    | '/vocab/$level/$deck'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -226,16 +322,24 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   ContactRoute: typeof ContactRoute
   CreatorRoute: typeof CreatorRoute
+  CurriculumRoute: typeof CurriculumRoute
   EventRoute: typeof EventRoute
-  GrammarRoute: typeof GrammarRoute
   LanguagesRoute: typeof LanguagesRoute
   NoticeRoute: typeof NoticeRoute
   RankingRoute: typeof RankingRoute
   SaveRoute: typeof SaveRoute
   ShopRoute: typeof ShopRoute
   ViewsRoute: typeof ViewsRoute
+  MusicIdRoute: typeof MusicIdRoute
+  GrammarIndexRoute: typeof GrammarIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
+  MathIndexRoute: typeof MathIndexRoute
+  MusicIndexRoute: typeof MusicIndexRoute
+  VocabIndexRoute: typeof VocabIndexRoute
+  GrammarLevelNRoute: typeof GrammarLevelNRoute
   LearnCodeUnitRoute: typeof LearnCodeUnitRoute
+  MathGradeIdxRoute: typeof MathGradeIdxRoute
+  VocabLevelDeckRoute: typeof VocabLevelDeckRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -282,18 +386,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CreatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/curriculum': {
+      id: '/curriculum'
+      path: '/curriculum'
+      fullPath: '/curriculum'
+      preLoaderRoute: typeof CurriculumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/event': {
       id: '/event'
       path: '/event'
       fullPath: '/event'
       preLoaderRoute: typeof EventRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/grammar': {
-      id: '/grammar'
-      path: '/grammar'
-      fullPath: '/grammar'
-      preLoaderRoute: typeof GrammarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/languages': {
@@ -338,6 +442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ViewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/grammar/': {
+      id: '/grammar/'
+      path: '/grammar'
+      fullPath: '/grammar/'
+      preLoaderRoute: typeof GrammarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -345,11 +456,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/math/': {
+      id: '/math/'
+      path: '/math'
+      fullPath: '/math/'
+      preLoaderRoute: typeof MathIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music/': {
+      id: '/music/'
+      path: '/music'
+      fullPath: '/music/'
+      preLoaderRoute: typeof MusicIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music/$id': {
+      id: '/music/$id'
+      path: '/music/$id'
+      fullPath: '/music/$id'
+      preLoaderRoute: typeof MusicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocab/': {
+      id: '/vocab/'
+      path: '/vocab'
+      fullPath: '/vocab/'
+      preLoaderRoute: typeof VocabIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grammar/$level/$n': {
+      id: '/grammar/$level/$n'
+      path: '/grammar/$level/$n'
+      fullPath: '/grammar/$level/$n'
+      preLoaderRoute: typeof GrammarLevelNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/$code/$unit': {
       id: '/learn/$code/$unit'
       path: '/learn/$code/$unit'
       fullPath: '/learn/$code/$unit'
       preLoaderRoute: typeof LearnCodeUnitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/math/$grade/$idx': {
+      id: '/math/$grade/$idx'
+      path: '/math/$grade/$idx'
+      fullPath: '/math/$grade/$idx'
+      preLoaderRoute: typeof MathGradeIdxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocab/$level/$deck': {
+      id: '/vocab/$level/$deck'
+      path: '/vocab/$level/$deck'
+      fullPath: '/vocab/$level/$deck'
+      preLoaderRoute: typeof VocabLevelDeckRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -362,16 +522,24 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   ContactRoute: ContactRoute,
   CreatorRoute: CreatorRoute,
+  CurriculumRoute: CurriculumRoute,
   EventRoute: EventRoute,
-  GrammarRoute: GrammarRoute,
   LanguagesRoute: LanguagesRoute,
   NoticeRoute: NoticeRoute,
   RankingRoute: RankingRoute,
   SaveRoute: SaveRoute,
   ShopRoute: ShopRoute,
   ViewsRoute: ViewsRoute,
+  MusicIdRoute: MusicIdRoute,
+  GrammarIndexRoute: GrammarIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
+  MathIndexRoute: MathIndexRoute,
+  MusicIndexRoute: MusicIndexRoute,
+  VocabIndexRoute: VocabIndexRoute,
+  GrammarLevelNRoute: GrammarLevelNRoute,
   LearnCodeUnitRoute: LearnCodeUnitRoute,
+  MathGradeIdxRoute: MathGradeIdxRoute,
+  VocabLevelDeckRoute: VocabLevelDeckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
