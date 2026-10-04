@@ -3,7 +3,7 @@ import { useApp } from "@/lib/app-state";
 import { getLanguage, langName } from "@/lib/languages";
 import { getGrammar } from "@/lib/study";
 
-export const Route = createFileRoute("/grammar")({
+export const Route = createFileRoute("/grammar/")({
   head: () => ({
     meta: [
       { title: "문법 배우기 — 폴라링고" },
