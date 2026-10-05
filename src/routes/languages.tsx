@@ -7,9 +7,9 @@ export const Route = createFileRoute("/languages")({
   head: () => ({
     meta: [
       { title: "언어 추가 & 교체 — Polalingo" },
-      { name: "description", content: "아랍어부터 태툼어까지 40개 언어를 자유롭게 추가하고 교체하세요." },
+      { name: "description", content: "아랍어부터 태툼어까지 모든 언어를 자유롭게 추가하고 교체하세요." },
       { property: "og:title", content: "언어 추가 & 교체 — Polalingo" },
-      { property: "og:description", content: "40개 여행 언어를 자유롭게 추가하고 교체하세요." },
+      { property: "og:description", content: "여행 언어를 자유롭게 추가하고 교체하세요." },
     ],
   }),
   component: LanguagesPage,

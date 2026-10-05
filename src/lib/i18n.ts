@@ -432,7 +432,7 @@ const EVENT_LABELS: Record<UiLang, Dict> = {
   es: { views: "Visitas", africa: "África" },
   de: { views: "Aufrufe", africa: "Afrika" },
   fr: { views: "Vues", africa: "Afrique" },
-  ru: { views: "Просмотры", africa: "Африка" },
-  id: { views: "Kunjungan", africa: "Afrika" },
+  ru: { views: "Просмотры", africa: "Африка", curriculum: "Программа" },
+  id: { views: "Kunjungan", africa: "Afrika", curriculum: "Kurikulum" },
 };
 for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EVENT_LABELS[lang.code]);

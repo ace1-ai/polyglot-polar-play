@@ -84,6 +84,8 @@ export const ALPHABETS: Record<string, Alphabet> = {
   aa: L("Latin (Qafaraf)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o Q/q R/r S/s T/t U/u W/w X/x Y/y"),
   rw: L("Latin (Ikinyarwanda)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k M/m N/n O/o P/p R/r S/s T/t U/u V/v W/w Y/y Z/z"),
   ber: L("Tifinagh (ⵜⵉⴼⵉⵏⴰⵖ)", "ⴰ ⴱ ⴳ ⴷ ⴹ ⴻ ⴼ ⴽ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ"),
+  hing: L("Latin (Hinglish)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p Q/q R/r S/s T/t U/u V/v W/w X/x Y/y Z/z"),
+  kl: L("Latin (Kalaallisut)", "A/a E/e F/f G/g I/i J/j K/k L/l M/m N/n O/o P/p Q/q R/r S/s T/t U/u V/v"),
   zu: L("Latin (isiZulu)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p Q/q S/s T/t U/u V/v W/w X/x Y/y Z/z hl dl"),
   af: L("Latin (Afrikaans)", "A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p R/r S/s T/t U/u V/v W/w Y/y Z/z ê ë é è ô û î ï ʼn"),
   tk: L("Latin (Türkmen)", "A/a B/b Ç/ç D/d E/e Ä/ä F/f G/g H/h I/i J/j Ž/ž K/k L/l M/m N/n Ň/ň O/o Ö/ö P/p R/r S/s Ş/ş T/t U/u Ü/ü W/w Y/y Ý/ý Z/z"),
