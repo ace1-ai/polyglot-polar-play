@@ -54,7 +54,7 @@ All sentences must be different.`;
   });
   if (!res.ok) {
     console.error("AI error", res.status, await res.text());
-    throw new Error(res.status === 429 ? "busy" : "AI failed");
+    throw new Error(res.status === 429 ? "busy" : res.status === 402 ? "credits" : "AI failed");
   }
   const json = await res.json();
   const call = (json.output ?? []).find((o: { type?: string }) => o.type === "function_call") as { arguments?: string } | undefined;

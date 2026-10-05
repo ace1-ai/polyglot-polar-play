@@ -132,6 +132,6 @@ export function LessonView({
 
 export function Loading({ error }: { error?: string | null | undefined }) {
   if (error)
-    return <p className="card-pop p-6 text-center font-bold">⚠️ {error === "busy" ? "요청이 많아요. 잠시 후 다시 시도해 주세요." : "불러오지 못했어요. 새로고침해 주세요."}</p>;
+    return <p className="card-pop p-6 text-center font-bold">⚠️ {error === "busy" ? "요청이 많아요. 잠시 후 다시 시도해 주세요." : error === "credits" ? "AI 사용 크레딧이 부족해 새 레슨을 만들 수 없어요. 크레딧을 충전한 뒤 다시 시도해 주세요." : "불러오지 못했어요. 새로고침해 주세요."}</p>;
   return <p className="card-pop animate-pulse p-8 text-center font-extrabold">🐻‍❄️ 레슨을 준비하고 있어요... (처음엔 몇 초 걸려요)</p>;
 }
