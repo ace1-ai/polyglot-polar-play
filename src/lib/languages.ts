@@ -20,6 +20,8 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  hing: ["Hello ji","Thank you yaar","Haan","Nahi","Please na","Sorry yaar","Kitne ka hai?","Washroom kahan hai?","Help karo!","Bye, phir milte hain","Paani","Bahut tasty hai"],
+  kl: ["Aluu","Qujanaq","Aap","Naagga","Qinnuigaanga","Utoqqatserpunga","Qanoq akeqarpa?","Anartarfik sumiippa?","Ikiunnga!","Baaj","Imeq","Mamarpoq"],
   fi: ["Hei","Kiitos","Kyllä","Ei","Ole hyvä","Anteeksi","Paljonko se maksaa?","Missä on vessa?","Apua!","Näkemiin","Vesi","Herkullista"],
   da: ["Hej","Tak","Ja","Nej","Vær så venlig","Undskyld","Hvor meget koster det?","Hvor er toilettet?","Hjælp!","Farvel","Vand","Lækkert"],
   aa: ["Asalaamu aleekum","Gadda haysu","Yeey","Maleey","Isin kee","Dambi","Ikkah limo?","Haanu garab aytu?","Yoo catay!","Nagay","Lee","Meqe"],
@@ -124,6 +126,8 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  hing: ["Airport","Station","Ticket","Taxi","Hotel","Wi-Fi","Menu","Bill de do","Doctor","Police","Left side","Right side"],
+  kl: ["Mittarfik","Unittarfik","Billetsi","Taxa","Hotelli","Wi-Fi","Nerisassat allattorsimaffiat","Akiligassaq","Nakorsaq","Politiit","Saamerleq","Talerperleq"],
   fi: ["Lentokenttä","Asema","Lippu","Taksi","Hotelli","Wi-Fi","Ruokalista","Lasku","Lääkäri","Poliisi","Vasen","Oikea"],
   da: ["Lufthavn","Station","Billet","Taxa","Hotel","Wi-Fi","Menukort","Regningen","Læge","Politi","Venstre","Højre"],
   aa: ["Xayyaara buxa","Istaashin","Tikeet","Taksi","Hoteel","Wi-Fi","Menu","Hisaab","Dakaatar","Poolis","Gura","Midga"],
@@ -233,6 +237,8 @@ const META: Record<string, Meta> = {
   aa: { flag: "🇩🇯", native: "Qafaraf", ko: "아파르어", en: "Afar", zh: "阿法尔语", ja: "アファル語", speech: "aa-ET" },
   rw: { flag: "🇷🇼", native: "Ikinyarwanda", ko: "르완다어", en: "Kinyarwanda", zh: "卢旺达语", ja: "ルワンダ語", speech: "rw-RW" },
   ber: { flag: "ⵣ", native: "ⵜⴰⵎⴰⵣⵉⵖⵜ", ko: "베르베르어", en: "Berber (Tamazight)", zh: "柏柏尔语", ja: "ベルベル語", speech: "zgh-MA" },
+  hing: { flag: "🇮🇳", native: "Hinglish", ko: "힝글리시", en: "Hinglish", zh: "印度式英语", ja: "ヒングリッシュ", speech: "en-IN" },
+  kl: { flag: "🇬🇱", native: "Kalaallisut", ko: "그린란드어", en: "Greenlandic", zh: "格陵兰语", ja: "グリーンランド語", speech: "kl-GL" },
   zu: { flag: "🇿🇦", native: "isiZulu", ko: "줄루어", en: "Zulu", zh: "祖鲁语", ja: "ズールー語", speech: "zu-ZA" },
   af: { flag: "🇿🇦", native: "Afrikaans", ko: "아프리칸스어", en: "Afrikaans", zh: "南非荷兰语", ja: "アフリカーンス語", speech: "af-ZA" },
   es419: { flag: "🇲🇽", native: "Español latinoamericano", ko: "중남미 스페인어", en: "Latin American Spanish", zh: "拉美西班牙语", ja: "中南米スペイン語", speech: "es-MX" },
@@ -388,7 +394,7 @@ export const AUTUMN_LESSON_LANGS = ["mk", "my", "ky"] as const;
 export const BALTIC_LANGS = ["et", "lv", "lt"] as const;
 
 /** 🛒 상점 언어: 레슨 7개 완료마다 1개씩 교환 가능 */
-export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv","fi","da"] as const;
+export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gcl","gyn","ga","yi","jv","fi","da","kl"] as const;
 
 /** 🔗 공유 보상 한정판 언어: 공유하면 투르크멘어, 공유 링크로 들어오면 벨라루스어 */
 export const VIEW_LANGS = ["es419", "ptbr", "ht", "ga"] as const;
