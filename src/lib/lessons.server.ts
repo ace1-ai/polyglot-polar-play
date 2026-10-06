@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getChapter, SENTENCES_PER_CHAPTER, type Sentence } from "./cefr";
 import { getLanguage } from "./languages";
+import { offlineChapter } from "./offline";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese",
@@ -8,6 +9,16 @@ const UI_NAMES: Record<string, string> = {
 };
 
 export async function loadChapter(lang: string, chapterId: string, ui: string): Promise<Sentence[]> {
+  try {
+    return await loadChapterAi(lang, chapterId, ui);
+  } catch (e) {
+    if (e instanceof Error && e.message === "Not found") throw e;
+    console.error("AI chapter unavailable, using built-in phrases:", e instanceof Error ? e.message : e);
+    return offlineChapter(lang, chapterId, ui, SENTENCES_PER_CHAPTER);
+  }
+}
+
+async function loadChapterAi(lang: string, chapterId: string, ui: string): Promise<Sentence[]> {
   const l = getLanguage(lang);
   const ch = getChapter(chapterId);
   if (!l || !ch) throw new Error("Not found");

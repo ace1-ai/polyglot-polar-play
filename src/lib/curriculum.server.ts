@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getLanguage } from "./languages";
+import { offlineGrammar, offlineVocab } from "./offline";
 import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, type LessonContent, type Word } from "./curriculum";
 
 const UI_NAMES: Record<string, string> = {
@@ -82,10 +83,21 @@ function cleanLesson(raw: unknown): LessonContent {
   return { title: r.title || "", concepts, quiz };
 }
 
-async function cached<T>(key: string, make: () => Promise<T>): Promise<T> {
-  const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
-  if (hit?.sentences) return hit.sentences as T;
-  const value = await make();
+/** Cached AI content; when AI is unavailable, the built-in `fallback` is returned (not cached). */
+async function cached<T>(key: string, make: () => Promise<T>, fallback: () => T): Promise<T> {
+  try {
+    const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
+    if (hit?.sentences) return hit.sentences as T;
+  } catch (e) {
+    console.error("cache read failed", e);
+  }
+  let value: T;
+  try {
+    value = await make();
+  } catch (e) {
+    console.error("AI lesson unavailable, using built-in lesson:", e instanceof Error ? e.message : e);
+    return fallback();
+  }
   await supabaseAdmin.from("lesson_cache").upsert({ cache_key: key, sentences: value as never });
   return value;
 }
@@ -102,6 +114,7 @@ Write all explanations, titles and quiz questions in ${out}; write example sente
 ${LESSON_RULES}`,
       LESSON_SCHEMA,
     )),
+    () => offlineGrammar(lang, level, n, ui),
   );
 }
 
@@ -120,7 +133,7 @@ For each: "word" in native script, "roman" (romanization only if non-Latin scrip
       .map((w) => ({ word: w.word, meaning: w.meaning, example: w.example ?? "", ...(w.roman ? { roman: w.roman } : {}) }));
     if (words.length < 5) throw new Error("AI failed");
     return words;
-  });
+  }, () => offlineVocab(lang, level, deck, ui));
 }
 
 export async function loadMath(grade: string, idx: number) {
