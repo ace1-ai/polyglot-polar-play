@@ -84,7 +84,7 @@ function cleanLesson(raw: unknown): LessonContent {
 }
 
 /** Cached AI content; when AI is unavailable, the built-in `fallback` is returned (not cached). */
-async function cached<T>(key: string, make: () => Promise<T>, fallback: () => T): Promise<T> {
+async function cached<T>(key: string, make: () => Promise<T>, fallback?: () => T): Promise<T> {
   try {
     const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
     if (hit?.sentences) return hit.sentences as T;
@@ -96,6 +96,7 @@ async function cached<T>(key: string, make: () => Promise<T>, fallback: () => T)
     value = await make();
   } catch (e) {
     console.error("AI lesson unavailable, using built-in lesson:", e instanceof Error ? e.message : e);
+    if (!fallback) throw e;
     return fallback();
   }
   await supabaseAdmin.from("lesson_cache").upsert({ cache_key: key, sentences: value as never });
