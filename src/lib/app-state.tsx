@@ -197,7 +197,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!u) {
         setData(prepare(null, true));
       } else {
-        let base = (meta?.polalingo as Partial<SaveData> | undefined) ?? null;
+        let base = (meta?.["polalingo"] as Partial<SaveData> | undefined) ?? null;
         if (!base) {
           try {
             const raw = localStorage.getItem(KEY);
