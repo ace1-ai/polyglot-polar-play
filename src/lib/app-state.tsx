@@ -1,5 +1,7 @@
 import type React from "react";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, rollBox, ticketsEarned } from "./boxes";
 import { STRINGS, MEANINGS, RTL_UI, UI_LANGS, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
@@ -18,11 +20,7 @@ import {
   isViewsActive,
   VIEW_REWARDS,
   AFRICA_CHECKIN_GOAL,
-  AFRICA_LESSON_GOAL,
   AFRICA_CHECKIN_LANG,
-  AFRICA_LESSON_LANG,
-  AFRICA_COLLECT_REWARDS,
-  AFRICA_LESSON_REWARDS,
 } from "./event";
 
 const KEY = "polalingo.v1";
@@ -46,6 +44,11 @@ export type SaveData = {
   shared: boolean; // 공유 보상(투르크멘어) 수령
   africaDays: string[];
   referred: boolean; // 공유 링크로 입장(벨라루스어) 수령
+  attendRun: number;
+  attendLast: string;
+  attendTickets: number;
+  ticketsUsed: number;
+  shields: number; // 연속학습 방어권
 };
 
 const DEFAULTS: SaveData = {
@@ -67,6 +70,11 @@ const DEFAULTS: SaveData = {
   shared: false,
   referred: false,
   africaDays: [],
+  attendRun: 0,
+  attendLast: "",
+  attendTickets: 0,
+  ticketsUsed: 0,
+  shields: 0,
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -109,6 +117,10 @@ type Ctx = {
   views: number;
   claimAfrica: () => boolean;
   setViews: (n: number) => void;
+  tickets: number;
+  openBox: (id: string) => { code: string; dup: boolean } | null;
+  user: { id: string; email: string } | null;
+  signOut: () => Promise<void>;
 };
 
 // Keep one context instance across hot reloads so Provider and consumers always match.
@@ -119,49 +131,108 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SaveData>(DEFAULTS);
   const [ready, setReady] = useState(false);
   const [views, setViews] = useState(0);
+  const [user, setUser] = useState<{ id: string; email: string } | null>(null);
+  const userRef = useRef<{ id: string; email: string } | null>(null);
+  const cloudTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const prepare = useCallback((base: Partial<SaveData> | null, fresh: boolean): SaveData => {
+    const loaded: SaveData = { ...DEFAULTS, ...(base ?? {}) } as SaveData;
+    if (fresh) {
+      const supported = UI_LANGS.map((u) => u.code as string);
+      const pick = (navigator.languages ?? [navigator.language])
+        .map((l) => (l || "").toLowerCase().split("-")[0]!)
+        .find((c) => supported.includes(c));
+      loaded.ui = (pick ?? "en") as UiLang;
+    }
+    const td = today();
+    if (loaded.lastDay) {
+      const d = dayDiff(loaded.lastDay, td);
+      if (d > 1) {
+        if (loaded.shields > 0 && loaded.streak > 0) {
+          // 🛡️ 연속학습 방어권 사용: 연속 기록 유지
+          loaded.shields -= 1;
+          loaded.lastDay = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        } else loaded.streak = 0;
+      }
+    }
+    // 🎟️ 3일 연속 출석마다 티켓 1장
+    if (loaded.attendLast !== td) {
+      const run = loaded.attendLast && dayDiff(loaded.attendLast, td) === 1 ? loaded.attendRun + 1 : 1;
+      loaded.attendRun = run;
+      loaded.attendLast = td;
+      if (run % ATTEND_DAYS_PER_TICKET === 0) loaded.attendTickets += 1;
+    }
+    if (!loaded.name) loaded.name = "Learner" + Math.floor(1000 + Math.random() * 9000);
+    if (!loaded.playerId) loaded.playerId = makeUuid();
+    try {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref && !loaded.referred) {
+        loaded.referred = true;
+        if (!loaded.unlocked.includes(REFERRAL_LANG)) loaded.unlocked = [...loaded.unlocked, REFERRAL_LANG];
+      }
+    } catch {
+      /* ignore */
+    }
+    return loaded;
+  }, []);
+
+  const writeOut = useCallback((next: SaveData) => {
+    // 게스트 모드는 저장하지 않음. 로그인 모드만 기기+계정에 저장.
+    if (!userRef.current) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+    if (cloudTimer.current) clearTimeout(cloudTimer.current);
+    cloudTimer.current = setTimeout(() => {
+      void supabase.auth.updateUser({ data: { polalingo: next } });
+    }, 1200);
+  }, []);
+
+  const loadFor = useCallback(
+    async (u: { id: string; email: string } | null, meta: Record<string, unknown> | undefined) => {
+      userRef.current = u;
+      setUser(u);
+      if (!u) {
+        setData(prepare(null, true));
+      } else {
+        let base = (meta?.polalingo as Partial<SaveData> | undefined) ?? null;
+        if (!base) {
+          try {
+            const raw = localStorage.getItem(KEY);
+            base = raw ? JSON.parse(raw) : null;
+          } catch {
+            base = null;
+          }
+        }
+        const next = prepare(base, !base);
+        setData(next);
+        writeOut(next);
+      }
+      setReady(true);
+    },
+    [prepare, writeOut],
+  );
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      const loaded: SaveData = raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
-      if (!raw) {
-        // First visit: switch subtitles to the visitor's own language when supported.
-        const supported = UI_LANGS.map((u) => u.code as string);
-        const pick = (navigator.languages ?? [navigator.language])
-          .map((l) => (l || "").toLowerCase().split("-")[0]!)
-          .find((c) => supported.includes(c));
-        loaded.ui = (pick ?? "en") as UiLang;
-      }
-      // streak bookkeeping
-      if (loaded.lastDay) {
-        const d = dayDiff(loaded.lastDay, today());
-        if (d > 1) loaded.streak = 0;
-      }
-      if (!loaded.name) loaded.name = "Learner" + Math.floor(1000 + Math.random() * 9000);
-      if (!loaded.playerId) {
-        loaded.playerId = makeUuid();
-        try {
-          localStorage.setItem(KEY, JSON.stringify(loaded));
-        } catch {
-          /* ignore */
-        }
-      }
-      try {
-        const ref = new URLSearchParams(window.location.search).get("ref");
-        if (ref && !loaded.referred) {
-          loaded.referred = true;
-          if (!loaded.unlocked.includes(REFERRAL_LANG)) loaded.unlocked = [...loaded.unlocked, REFERRAL_LANG];
-          localStorage.setItem(KEY, JSON.stringify(loaded));
-        }
-      } catch {
-        /* ignore */
-      }
-      setData(loaded);
-    } catch {
-      setData({ ...DEFAULTS });
-    }
-    setReady(true);
-  }, []);
+    let alive = true;
+    supabase.auth.getUser().then(({ data: d }) => {
+      if (!alive) return;
+      const u = d.user;
+      void loadFor(u ? { id: u.id, email: u.email ?? "" } : null, u?.user_metadata);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT") return;
+      const u = session?.user;
+      if ((u?.id ?? null) === (userRef.current?.id ?? null)) return;
+      void loadFor(u ? { id: u.id, email: u.email ?? "" } : null, u?.user_metadata);
+    });
+    return () => {
+      alive = false;
+      sub.subscription.unsubscribe();
+    };
+  }, [loadFor]);
 
   const persist = useCallback((raw: SaveData) => {
     const unlocked = [...raw.unlocked];
@@ -174,21 +245,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
       for (const c of CHINA_LANGS)
         if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);
     }
-    if (raw.done.length >= AFRICA_LESSON_GOAL && !unlocked.includes(AFRICA_LESSON_LANG)) unlocked.push(AFRICA_LESSON_LANG);
-    for (const r of AFRICA_LESSON_REWARDS)
-      if (raw.done.length >= r.lessons && !unlocked.includes(r.code)) unlocked.push(r.code);
-    const bonus = AFRICA_COLLECT_REWARDS.map((r) => r.code);
-    for (const r of AFRICA_COLLECT_REWARDS) {
-      const owned = unlocked.filter((c) => isLimited(c) && !bonus.includes(c)).length;
-      if (owned >= r.count && !unlocked.includes(r.code)) unlocked.push(r.code);
-    }
     const next: SaveData = { ...raw, unlocked };
     setData(next);
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next));
-    } catch {
-      /* ignore */
-    }
+    writeOut(next);
+  }, [writeOut]);
+
+  const tickets = ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed;
+
+  const openBox = useCallback(
+    (id: string) => {
+      const box = BOXES.find((b) => b.id === id);
+      if (!box || !isBoxOpen(box, dayStr())) return null;
+      if (ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed <= 0) return null;
+      const code = rollBox(box, Math.random());
+      const dup = data.unlocked.includes(code);
+      persist({
+        ...data,
+        ticketsUsed: data.ticketsUsed + 1,
+        shields: dup ? data.shields + 1 : data.shields,
+        unlocked: dup ? data.unlocked : [...data.unlocked, code],
+      });
+      return { code, dup };
+    },
+    [data, persist],
+  );
+
+  const signOut = useCallback(async () => {
+    await supabase.auth.signOut();
   }, []);
 
   useEffect(() => {
@@ -364,8 +447,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       views,
       setViews,
       claimAfrica,
+      tickets,
+      openBox,
+      user,
+      signOut,
     }),
-    [data, ready, views, claimAfrica, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
+    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AfricaRouteImport } from './routes/africa'
 import { Route as AlphabetRouteImport } from './routes/alphabet'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BoxesRouteImport } from './routes/boxes'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreatorRouteImport } from './routes/creator'
@@ -48,6 +50,16 @@ const AfricaRoute = AfricaRouteImport.update({
 const AlphabetRoute = AlphabetRouteImport.update({
   id: '/alphabet',
   path: '/alphabet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoxesRoute = BoxesRouteImport.update({
+  id: '/boxes',
+  path: '/boxes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatRoute = ChatRouteImport.update({
@@ -165,6 +177,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
+  '/auth': typeof AuthRoute
+  '/boxes': typeof BoxesRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
@@ -192,6 +206,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
+  '/auth': typeof AuthRoute
+  '/boxes': typeof BoxesRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
@@ -220,6 +236,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
+  '/auth': typeof AuthRoute
+  '/boxes': typeof BoxesRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
@@ -249,6 +267,8 @@ export interface FileRouteTypes {
     | '/'
     | '/africa'
     | '/alphabet'
+    | '/auth'
+    | '/boxes'
     | '/chat'
     | '/contact'
     | '/creator'
@@ -276,6 +296,8 @@ export interface FileRouteTypes {
     | '/'
     | '/africa'
     | '/alphabet'
+    | '/auth'
+    | '/boxes'
     | '/chat'
     | '/contact'
     | '/creator'
@@ -303,6 +325,8 @@ export interface FileRouteTypes {
     | '/'
     | '/africa'
     | '/alphabet'
+    | '/auth'
+    | '/boxes'
     | '/chat'
     | '/contact'
     | '/creator'
@@ -331,6 +355,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AfricaRoute: typeof AfricaRoute
   AlphabetRoute: typeof AlphabetRoute
+  AuthRoute: typeof AuthRoute
+  BoxesRoute: typeof BoxesRoute
   ChatRoute: typeof ChatRoute
   ContactRoute: typeof ContactRoute
   CreatorRoute: typeof CreatorRoute
@@ -376,6 +402,20 @@ declare module '@tanstack/react-router' {
       path: '/alphabet'
       fullPath: '/alphabet'
       preLoaderRoute: typeof AlphabetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boxes': {
+      id: '/boxes'
+      path: '/boxes'
+      fullPath: '/boxes'
+      preLoaderRoute: typeof BoxesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat': {
@@ -539,6 +579,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AfricaRoute: AfricaRoute,
   AlphabetRoute: AlphabetRoute,
+  AuthRoute: AuthRoute,
+  BoxesRoute: BoxesRoute,
   ChatRoute: ChatRoute,
   ContactRoute: ContactRoute,
   CreatorRoute: CreatorRoute,
