@@ -20,11 +20,7 @@ import {
   isViewsActive,
   VIEW_REWARDS,
   AFRICA_CHECKIN_GOAL,
-  AFRICA_LESSON_GOAL,
   AFRICA_CHECKIN_LANG,
-  AFRICA_LESSON_LANG,
-  AFRICA_COLLECT_REWARDS,
-  AFRICA_LESSON_REWARDS,
 } from "./event";
 
 const KEY = "polalingo.v1";
