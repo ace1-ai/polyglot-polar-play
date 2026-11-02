@@ -1,3 +1,4 @@
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/grammar/$level/$n")({
 function GrammarLesson() {
   const { level, n } = Route.useParams();
   const { data, completeUnit } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const lang = getLanguage(data.active);
   const fetchLesson = useServerFn(getGrammarLesson);
   const q = useQuery({
@@ -34,14 +36,15 @@ function GrammarLesson() {
   return (
     <main className="mx-auto max-w-3xl px-4 pb-16">
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <Link to="/grammar" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← 문법</Link>
-        <span className="font-extrabold">{lang?.flag} {lang ? langName(lang, data.ui) : ""} · {level.toUpperCase()} · 레슨 {n}</span>
+        <Link to="/grammar" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← {c("curGrammar")}</Link>
+        <span className="font-extrabold">{lang?.flag} {lang ? langName(lang, data.ui) : ""} · {level.toUpperCase()} · {c("lessonN", { n })}</span>
       </div>
       <div className="mt-4">
         {!q.data?.value ? (
           <Loading error={q.data?.error} />
         ) : (
           <LessonView
+            key={`${data.active}:${data.ui}:${level}:${n}`}
             content={q.data.value}
             onFinish={(s) => completeUnit(data.active, `g-${level}-${n}`, 10 + s * 2)}
           />

@@ -1,3 +1,5 @@
+import { useApp } from "@/lib/app-state";
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,23 +22,25 @@ export const Route = createFileRoute("/math/$grade/$idx")({
 });
 
 function MathLesson() {
+  const { data } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const { grade, idx } = Route.useParams();
   const g = MATH_GRADES.find((x) => x.id === grade);
   const { mark } = useDoneSet("polalingo-math");
   const fetchLesson = useServerFn(getMathLesson);
   const q = useQuery({
-    queryKey: ["math", grade, idx],
-    queryFn: () => fetchLesson({ data: { grade, idx: Number(idx) } }),
+    queryKey: ["math", grade, idx, data.ui],
+    queryFn: () => fetchLesson({ data: { grade, idx: Number(idx), ui: data.ui } }),
     staleTime: Infinity,
   });
   return (
     <main className="mx-auto max-w-3xl px-4 pb-16">
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <Link to="/math" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← 수학</Link>
-        <span className="font-extrabold">{g?.ko} · {mathUnit(grade, Number(idx))}</span>
+        <Link to="/math" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← {c("curMath")}</Link>
+        <span className="font-extrabold">{c("grade_" + grade)} · {mathUnit(grade, Number(idx))}</span>
       </div>
       <div className="mt-4">
-        {!q.data?.value ? <Loading error={q.data?.error} /> : <LessonView content={q.data.value} onFinish={() => mark(`${grade}-${idx}`)} />}
+        {!q.data?.value ? <Loading error={q.data?.error} /> : <LessonView key={data.ui} content={q.data.value} onFinish={() => mark(`${grade}-${idx}`)} />}
       </div>
     </main>
   );

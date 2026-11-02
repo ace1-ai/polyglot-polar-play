@@ -1,3 +1,5 @@
+import { useApp } from "@/lib/app-state";
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,19 +22,21 @@ export const Route = createFileRoute("/music/$id")({
 });
 
 function MusicLesson() {
+  const { data } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const { id } = Route.useParams();
   const u = MUSIC_UNITS.find((x) => x.id === id);
   const { mark } = useDoneSet("polalingo-music");
   const fetchLesson = useServerFn(getMusicLesson);
-  const q = useQuery({ queryKey: ["music", id], queryFn: () => fetchLesson({ data: { id } }), staleTime: Infinity });
+  const q = useQuery({ queryKey: ["music", id, data.ui], queryFn: () => fetchLesson({ data: { id, ui: data.ui } }), staleTime: Infinity });
   return (
     <main className="mx-auto max-w-3xl px-4 pb-16">
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <Link to="/music" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← 음악</Link>
+        <Link to="/music" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← {c("curMusic")}</Link>
         <span className="font-extrabold">🎤 {u?.ko}</span>
       </div>
       <div className="mt-4">
-        {!q.data?.value ? <Loading error={q.data?.error} /> : <LessonView content={q.data.value} onFinish={() => mark(id)} />}
+        {!q.data?.value ? <Loading error={q.data?.error} /> : <LessonView key={data.ui} content={q.data.value} onFinish={() => mark(id)} />}
       </div>
     </main>
   );

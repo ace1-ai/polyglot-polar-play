@@ -91,8 +91,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "폴라링고 — 북극곰과 배우는 40개 언어 여행 회화" },
       { name: "twitter:description", content: "귀여운 북극곰 로와 함께 40개 언어의 여행 회화를 게임처럼. 하트 없는 무제한 학습, 실제 참가자 실시간 랭킹, 연속 학습 자동 저장." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cdcd4a5e62dec218a01e4bd5c9c92b06/id-preview-30859161--74425c6f-1a21-4fa3-b057-ff4b40a03fe3.lovable.app-1786842680129.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cdcd4a5e62dec218a01e4bd5c9c92b06/id-preview-30859161--74425c6f-1a21-4fa3-b057-ff4b40a03fe3.lovable.app-1786842680129.png" },
     ],
     links: [
       {

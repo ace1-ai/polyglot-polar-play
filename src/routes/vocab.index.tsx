@@ -1,3 +1,4 @@
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/vocab/")({
 
 function VocabHub() {
   const { t, data } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const [level, setLevel] = useState<Cefr>("a1");
   const lang = getLanguage(data.active);
   if (!lang) {
@@ -33,8 +35,8 @@ function VocabHub() {
   const total = CEFR.reduce((a, l) => a + VOCAB_DECKS[l] * WORDS_PER_DECK, 0);
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16">
-      <h1 className="mt-6 font-display text-2xl font-extrabold">🃏 단어장 · {lang.flag} {langName(lang, data.ui)}</h1>
-      <p className="mt-1 text-sm font-bold text-muted-foreground">총 {total}단어 · 레벨별 {WORDS_PER_DECK}단어 세트</p>
+      <h1 className="mt-6 font-display text-2xl font-extrabold">🃏 {c("curVocab")} · {lang.flag} {langName(lang, data.ui)}</h1>
+      <p className="mt-1 text-sm font-bold text-muted-foreground">{c("vcTotal", { n: total, m: WORDS_PER_DECK })}</p>
       <div className="mt-5 flex flex-wrap gap-2">
         {CEFR.map((lv) => (
           <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop min-w-[3.5rem] flex-1 border-2 px-3 py-3 text-lg font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
@@ -42,14 +44,14 @@ function VocabHub() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs font-bold text-muted-foreground">{level.toUpperCase()} · {VOCAB_DECKS[level] * WORDS_PER_DECK}단어</p>
+      <p className="mt-2 text-xs font-bold text-muted-foreground">{level.toUpperCase()} · {c("vcWords", { n: VOCAB_DECKS[level] * WORDS_PER_DECK })}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {Array.from({ length: VOCAB_DECKS[level] }, (_, k) => k + 1).map((d) => (
           <Link key={d} to="/vocab/$level/$deck" params={{ level, deck: String(d) }} className="card-pop flex items-center gap-3 p-4">
             <span className="text-3xl">🃏</span>
             <div>
-              <p className="font-display text-lg font-extrabold">세트 {d}</p>
-              <p className="text-xs font-bold text-muted-foreground">{WORDS_PER_DECK}단어</p>
+              <p className="font-display text-lg font-extrabold">{c("vcSet", { n: d })}</p>
+              <p className="text-xs font-bold text-muted-foreground">{c("vcWords", { n: WORDS_PER_DECK })}</p>
             </div>
             <span className="ml-auto">▶</span>
           </Link>

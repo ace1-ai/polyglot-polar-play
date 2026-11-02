@@ -1,3 +1,5 @@
+import { useApp } from "@/lib/app-state";
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/curriculum")({
@@ -25,17 +27,19 @@ const ITEMS = [
 ] as const;
 
 function Curriculum() {
+  const { data } = useApp();
+  const c = (key: string) => curriculumText(data.ui, key);
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16">
-      <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">📘 커리큘럼</h1>
-      <p className="mt-1 text-sm font-bold text-muted-foreground">배우고 싶은 과목을 골라 게임처럼 학습하세요.</p>
+      <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">📘 {c("curTitle")}</h1>
+      <p className="mt-1 text-sm font-bold text-muted-foreground">{c("curSub")}</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {ITEMS.map((it) => (
           <Link key={it.to} to={it.to} className="card-pop flex items-center gap-4 p-5">
             <span className="text-4xl">{it.icon}</span>
             <div>
-              <p className="font-display text-xl font-extrabold">{it.title}</p>
-              <p className="text-sm font-bold text-muted-foreground">{it.desc}</p>
+              <p className="font-display text-xl font-extrabold">{c(["curLearn", "curGrammar", "curVocab", "curAlpha", "curGomoku", "curMath", "curMusic"][ITEMS.indexOf(it)] ?? "curTitle")}</p>
+              <p className="text-sm font-bold text-muted-foreground">{c(["curLearnD", "curGrammarD", "curVocabD", "curAlphaD", "curGomokuD", "curMathD", "curMusicD"][ITEMS.indexOf(it)] ?? "curSub")}</p>
             </div>
             <span className="ml-auto text-xl">▶</span>
           </Link>

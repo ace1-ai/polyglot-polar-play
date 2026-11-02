@@ -1,3 +1,4 @@
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import bear from "@/assets/bear.png";
 import { useState } from "react";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/learn/")({
 
 function LearnHub() {
   const { t, data, isDone } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const [level, setLevel] = useState<Level>("a1");
   const lang = getLanguage(data.active);
   const doneCount = lang ? CHAPTERS.filter((u) => isDone(lang.code, u.id)).length : 0;
@@ -82,7 +84,7 @@ function LearnHub() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs font-bold text-muted-foreground">CEFR {level.toUpperCase()} · 10 챕터 · {SENTENCES_PER_CHAPTER} 문장 · {QUESTIONS_PER_LESSON} 문제</p>
+      <p className="mt-2 text-xs font-bold text-muted-foreground">CEFR {level.toUpperCase()} · {c("learnMeta", { s: SENTENCES_PER_CHAPTER, q: QUESTIONS_PER_LESSON })}</p>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {list.map((u) => {
