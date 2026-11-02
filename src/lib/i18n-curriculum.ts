@@ -126,5 +126,5 @@ export const fmt = (s: string, vars: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
 export function curriculumText(ui: string, key: string, vars: Record<string, string | number> = {}) {
-  return fmt(CURRICULUM_STRINGS[ui]?.[key] ?? CURRICULUM_STRINGS.en?.[key] ?? key, vars);
+  return fmt(CURRICULUM_STRINGS[ui]?.[key] ?? CURRICULUM_STRINGS["en"]?.[key] ?? key, vars);
 }

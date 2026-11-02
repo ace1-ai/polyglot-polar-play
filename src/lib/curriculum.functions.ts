@@ -22,9 +22,9 @@ export const getVocabDeck = createServerFn({ method: "POST" })
   .handler(({ data }) => wrap(() => loadVocab(data.lang, data.level, data.deck, data.ui)));
 
 export const getMathLesson = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => z.object({ grade: z.string().max(4), idx: z.number().int().min(0).max(20) }).parse(d))
-  .handler(({ data }) => wrap(() => loadMath(data.grade, data.idx)));
+  .inputValidator((d: unknown) => z.object({ grade: z.string().max(4), idx: z.number().int().min(0).max(20), ui: ui.default("ko") }).parse(d))
+  .handler(({ data }) => wrap(() => loadMath(data.grade, data.idx, data.ui)));
 
 export const getMusicLesson = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => z.object({ id: z.string().max(6) }).parse(d))
-  .handler(({ data }) => wrap(() => loadMusic(data.id)));
+  .inputValidator((d: unknown) => z.object({ id: z.string().max(6), ui: ui.default("ko") }).parse(d))
+  .handler(({ data }) => wrap(() => loadMusic(data.id, data.ui)));
