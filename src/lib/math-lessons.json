@@ -1,0 +1,3230 @@
+{
+  "m1": [
+    {
+      "en": "Prime factorization",
+      "example": "12 = 2² × 3",
+      "bodyEn": "The prime divisors of 12 are 2 and 3.",
+      "bodyKo": "12의 소인수는 2와 3입니다.",
+      "questions": [
+        [
+          "12 = 2² × ?",
+          3
+        ],
+        [
+          "18 = 2 × ?²",
+          3
+        ],
+        [
+          "20 = 2² × ?",
+          5
+        ],
+        [
+          "28 = 2² × ?",
+          7
+        ],
+        [
+          "45 = 3² × ?",
+          5
+        ],
+        [
+          "50 = 2 × ?²",
+          5
+        ],
+        [
+          "63 = 3² × ?",
+          7
+        ],
+        [
+          "75 = 3 × ?²",
+          5
+        ],
+        [
+          "98 = 2 × ?²",
+          7
+        ],
+        [
+          "147 = 3 × ?²",
+          7
+        ]
+      ]
+    },
+    {
+      "en": "Integers and rational numbers",
+      "example": "−3 + 7 = 4",
+      "bodyEn": "Adding opposite signs means subtracting magnitudes.",
+      "bodyKo": "부호가 다르면 절댓값을 빼고 큰 쪽의 부호를 붙입니다.",
+      "questions": [
+        [
+          "−1 + 2 = ?",
+          1
+        ],
+        [
+          "−2 + 4 = ?",
+          2
+        ],
+        [
+          "−3 + 6 = ?",
+          3
+        ],
+        [
+          "−4 + 8 = ?",
+          4
+        ],
+        [
+          "−5 + 10 = ?",
+          5
+        ],
+        [
+          "−6 + 12 = ?",
+          6
+        ],
+        [
+          "−7 + 14 = ?",
+          7
+        ],
+        [
+          "−8 + 16 = ?",
+          8
+        ],
+        [
+          "−9 + 18 = ?",
+          9
+        ],
+        [
+          "−10 + 20 = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Algebraic expressions",
+      "example": "3x + 2x = 5x",
+      "bodyEn": "Combine terms with the same variable and exponent.",
+      "bodyKo": "문자와 차수가 같은 동류항의 계수를 더합니다.",
+      "questions": [
+        [
+          "1x + 2x = ?x",
+          3
+        ],
+        [
+          "2x + 2x = ?x",
+          4
+        ],
+        [
+          "3x + 2x = ?x",
+          5
+        ],
+        [
+          "4x + 2x = ?x",
+          6
+        ],
+        [
+          "5x + 2x = ?x",
+          7
+        ],
+        [
+          "6x + 2x = ?x",
+          8
+        ],
+        [
+          "7x + 2x = ?x",
+          9
+        ],
+        [
+          "8x + 2x = ?x",
+          10
+        ],
+        [
+          "9x + 2x = ?x",
+          11
+        ],
+        [
+          "10x + 2x = ?x",
+          12
+        ]
+      ]
+    },
+    {
+      "en": "Linear equations",
+      "example": "2x + 3 = 11 ⇒ x = 4",
+      "bodyEn": "Apply the same operation to both sides.",
+      "bodyKo": "등식의 양변에 같은 연산을 적용합니다.",
+      "questions": [
+        [
+          "2x + 3 = 5; x = ?",
+          1
+        ],
+        [
+          "2x + 3 = 7; x = ?",
+          2
+        ],
+        [
+          "2x + 3 = 9; x = ?",
+          3
+        ],
+        [
+          "2x + 3 = 11; x = ?",
+          4
+        ],
+        [
+          "2x + 3 = 13; x = ?",
+          5
+        ],
+        [
+          "2x + 3 = 15; x = ?",
+          6
+        ],
+        [
+          "2x + 3 = 17; x = ?",
+          7
+        ],
+        [
+          "2x + 3 = 19; x = ?",
+          8
+        ],
+        [
+          "2x + 3 = 21; x = ?",
+          9
+        ],
+        [
+          "2x + 3 = 23; x = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Coordinates and graphs",
+      "example": "(3, 2): x = 3, y = 2",
+      "bodyEn": "The first coordinate is horizontal; the second is vertical.",
+      "bodyKo": "첫 좌표는 가로축, 두 번째 좌표는 세로축입니다.",
+      "questions": [
+        [
+          "(1, 3): x = ?",
+          1
+        ],
+        [
+          "(2, 4): x = ?",
+          2
+        ],
+        [
+          "(3, 5): x = ?",
+          3
+        ],
+        [
+          "(4, 6): x = ?",
+          4
+        ],
+        [
+          "(5, 7): x = ?",
+          5
+        ],
+        [
+          "(6, 8): x = ?",
+          6
+        ],
+        [
+          "(7, 9): x = ?",
+          7
+        ],
+        [
+          "(8, 10): x = ?",
+          8
+        ],
+        [
+          "(9, 11): x = ?",
+          9
+        ],
+        [
+          "(10, 12): x = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Direct and inverse proportion",
+      "example": "y = 3x; x = 2 ⇒ y = 6",
+      "bodyEn": "Direct proportion has constant y/x; inverse proportion has constant xy.",
+      "bodyKo": "정비례는 y/x가 일정하고 반비례는 xy가 일정합니다.",
+      "questions": [
+        [
+          "y = 3x; x = 1; y = ?",
+          3
+        ],
+        [
+          "y = 3x; x = 2; y = ?",
+          6
+        ],
+        [
+          "y = 3x; x = 3; y = ?",
+          9
+        ],
+        [
+          "y = 3x; x = 4; y = ?",
+          12
+        ],
+        [
+          "y = 3x; x = 5; y = ?",
+          15
+        ],
+        [
+          "y = 3x; x = 6; y = ?",
+          18
+        ],
+        [
+          "y = 3x; x = 7; y = ?",
+          21
+        ],
+        [
+          "y = 3x; x = 8; y = ?",
+          24
+        ],
+        [
+          "y = 3x; x = 9; y = ?",
+          27
+        ],
+        [
+          "y = 3x; x = 10; y = ?",
+          30
+        ]
+      ]
+    },
+    {
+      "en": "Basic geometry",
+      "example": "180° − 65° = 115°",
+      "bodyEn": "Angles on a straight line sum to 180 degrees.",
+      "bodyKo": "일직선 위의 이웃한 두 각의 합은 180도입니다.",
+      "questions": [
+        [
+          "180° − 10° = ?°",
+          170
+        ],
+        [
+          "180° − 20° = ?°",
+          160
+        ],
+        [
+          "180° − 30° = ?°",
+          150
+        ],
+        [
+          "180° − 40° = ?°",
+          140
+        ],
+        [
+          "180° − 50° = ?°",
+          130
+        ],
+        [
+          "180° − 60° = ?°",
+          120
+        ],
+        [
+          "180° − 70° = ?°",
+          110
+        ],
+        [
+          "180° − 80° = ?°",
+          100
+        ],
+        [
+          "180° − 90° = ?°",
+          90
+        ],
+        [
+          "180° − 100° = ?°",
+          80
+        ]
+      ]
+    },
+    {
+      "en": "Construction and congruence",
+      "example": "SSS: 3 corresponding sides",
+      "bodyEn": "SSS, SAS and ASA determine triangle congruence.",
+      "bodyKo": "SSS, SAS, ASA는 삼각형의 합동 조건입니다.",
+      "questions": [
+        [
+          "1 congruent triangles × 3 sides = ?",
+          3
+        ],
+        [
+          "2 congruent triangles × 3 sides = ?",
+          6
+        ],
+        [
+          "3 congruent triangles × 3 sides = ?",
+          9
+        ],
+        [
+          "4 congruent triangles × 3 sides = ?",
+          12
+        ],
+        [
+          "5 congruent triangles × 3 sides = ?",
+          15
+        ],
+        [
+          "6 congruent triangles × 3 sides = ?",
+          18
+        ],
+        [
+          "7 congruent triangles × 3 sides = ?",
+          21
+        ],
+        [
+          "8 congruent triangles × 3 sides = ?",
+          24
+        ],
+        [
+          "9 congruent triangles × 3 sides = ?",
+          27
+        ],
+        [
+          "10 congruent triangles × 3 sides = ?",
+          30
+        ]
+      ]
+    },
+    {
+      "en": "Plane figures",
+      "example": "Triangle area = base × height ÷ 2",
+      "bodyEn": "A triangle occupies half the area of its enclosing parallelogram.",
+      "bodyKo": "삼각형의 넓이는 밑변과 높이의 곱의 절반입니다.",
+      "questions": [
+        [
+          "A = 2 × 3 ÷ 2 = ?",
+          3
+        ],
+        [
+          "A = 4 × 3 ÷ 2 = ?",
+          6
+        ],
+        [
+          "A = 6 × 3 ÷ 2 = ?",
+          9
+        ],
+        [
+          "A = 8 × 3 ÷ 2 = ?",
+          12
+        ],
+        [
+          "A = 10 × 3 ÷ 2 = ?",
+          15
+        ],
+        [
+          "A = 12 × 3 ÷ 2 = ?",
+          18
+        ],
+        [
+          "A = 14 × 3 ÷ 2 = ?",
+          21
+        ],
+        [
+          "A = 16 × 3 ÷ 2 = ?",
+          24
+        ],
+        [
+          "A = 18 × 3 ÷ 2 = ?",
+          27
+        ],
+        [
+          "A = 20 × 3 ÷ 2 = ?",
+          30
+        ]
+      ]
+    },
+    {
+      "en": "Solid figures",
+      "example": "Cuboid volume = length × width × height",
+      "bodyEn": "Volume counts unit cubes filling a solid.",
+      "bodyKo": "부피는 입체를 채우는 단위 정육면체의 수입니다.",
+      "questions": [
+        [
+          "V = 1 × 2 × 3 = ?",
+          6
+        ],
+        [
+          "V = 2 × 2 × 3 = ?",
+          12
+        ],
+        [
+          "V = 3 × 2 × 3 = ?",
+          18
+        ],
+        [
+          "V = 4 × 2 × 3 = ?",
+          24
+        ],
+        [
+          "V = 5 × 2 × 3 = ?",
+          30
+        ],
+        [
+          "V = 6 × 2 × 3 = ?",
+          36
+        ],
+        [
+          "V = 7 × 2 × 3 = ?",
+          42
+        ],
+        [
+          "V = 8 × 2 × 3 = ?",
+          48
+        ],
+        [
+          "V = 9 × 2 × 3 = ?",
+          54
+        ],
+        [
+          "V = 10 × 2 × 3 = ?",
+          60
+        ]
+      ]
+    },
+    {
+      "en": "Organizing data",
+      "example": "Mean of 2, 4, 6 = 4",
+      "bodyEn": "The arithmetic mean is the total divided by the count.",
+      "bodyKo": "평균은 자료의 총합을 자료 수로 나눈 값입니다.",
+      "questions": [
+        [
+          "(1 + 3 + 5) ÷ 3 = ?",
+          3
+        ],
+        [
+          "(2 + 4 + 6) ÷ 3 = ?",
+          4
+        ],
+        [
+          "(3 + 5 + 7) ÷ 3 = ?",
+          5
+        ],
+        [
+          "(4 + 6 + 8) ÷ 3 = ?",
+          6
+        ],
+        [
+          "(5 + 7 + 9) ÷ 3 = ?",
+          7
+        ],
+        [
+          "(6 + 8 + 10) ÷ 3 = ?",
+          8
+        ],
+        [
+          "(7 + 9 + 11) ÷ 3 = ?",
+          9
+        ],
+        [
+          "(8 + 10 + 12) ÷ 3 = ?",
+          10
+        ],
+        [
+          "(9 + 11 + 13) ÷ 3 = ?",
+          11
+        ],
+        [
+          "(10 + 12 + 14) ÷ 3 = ?",
+          12
+        ]
+      ]
+    }
+  ],
+  "m2": [
+    {
+      "en": "Repeating decimals",
+      "example": "0.333… = 1/3",
+      "bodyEn": "Subtract x from 10x to eliminate a one-digit recurring tail.",
+      "bodyKo": "순환마디가 한 자리면 10x에서 x를 빼 순환 부분을 없앱니다.",
+      "questions": [
+        [
+          "0.111… = ?/9",
+          1
+        ],
+        [
+          "0.222… = ?/9",
+          2
+        ],
+        [
+          "0.333… = ?/9",
+          3
+        ],
+        [
+          "0.444… = ?/9",
+          4
+        ],
+        [
+          "0.555… = ?/9",
+          5
+        ],
+        [
+          "0.666… = ?/9",
+          6
+        ],
+        [
+          "0.777… = ?/9",
+          7
+        ],
+        [
+          "0.888… = ?/9",
+          8
+        ],
+        [
+          "0.999… = ?/9",
+          9
+        ],
+        [
+          "0.121212… = ?/99",
+          12
+        ]
+      ]
+    },
+    {
+      "en": "Operations on expressions",
+      "example": "x² × x³ = x⁵",
+      "bodyEn": "Multiplying powers with the same base adds exponents.",
+      "bodyKo": "밑이 같은 거듭제곱의 곱에서는 지수를 더합니다.",
+      "questions": [
+        [
+          "x^1 × x² = x^?",
+          3
+        ],
+        [
+          "x^2 × x² = x^?",
+          4
+        ],
+        [
+          "x^3 × x² = x^?",
+          5
+        ],
+        [
+          "x^4 × x² = x^?",
+          6
+        ],
+        [
+          "x^5 × x² = x^?",
+          7
+        ],
+        [
+          "x^6 × x² = x^?",
+          8
+        ],
+        [
+          "x^7 × x² = x^?",
+          9
+        ],
+        [
+          "x^8 × x² = x^?",
+          10
+        ],
+        [
+          "x^9 × x² = x^?",
+          11
+        ],
+        [
+          "x^10 × x² = x^?",
+          12
+        ]
+      ]
+    },
+    {
+      "en": "Linear inequalities",
+      "example": "2x < 8 ⇒ x < 4",
+      "bodyEn": "Multiplying by a negative number reverses the inequality sign.",
+      "bodyKo": "음수를 곱하거나 나누면 부등호 방향이 바뀝니다.",
+      "questions": [
+        [
+          "2x < 2; x < ?",
+          1
+        ],
+        [
+          "2x < 4; x < ?",
+          2
+        ],
+        [
+          "2x < 6; x < ?",
+          3
+        ],
+        [
+          "2x < 8; x < ?",
+          4
+        ],
+        [
+          "2x < 10; x < ?",
+          5
+        ],
+        [
+          "2x < 12; x < ?",
+          6
+        ],
+        [
+          "2x < 14; x < ?",
+          7
+        ],
+        [
+          "2x < 16; x < ?",
+          8
+        ],
+        [
+          "2x < 18; x < ?",
+          9
+        ],
+        [
+          "2x < 20; x < ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Simultaneous linear equations",
+      "example": "x + y = 8; x − y = 2 ⇒ x = 5",
+      "bodyEn": "Adding equations can eliminate a variable.",
+      "bodyKo": "두 식을 더하거나 빼서 한 미지수를 소거합니다.",
+      "questions": [
+        [
+          "x + y = 4; x − y = 2; x = ?",
+          3
+        ],
+        [
+          "x + y = 6; x − y = 2; x = ?",
+          4
+        ],
+        [
+          "x + y = 8; x − y = 2; x = ?",
+          5
+        ],
+        [
+          "x + y = 10; x − y = 2; x = ?",
+          6
+        ],
+        [
+          "x + y = 12; x − y = 2; x = ?",
+          7
+        ],
+        [
+          "x + y = 14; x − y = 2; x = ?",
+          8
+        ],
+        [
+          "x + y = 16; x − y = 2; x = ?",
+          9
+        ],
+        [
+          "x + y = 18; x − y = 2; x = ?",
+          10
+        ],
+        [
+          "x + y = 20; x − y = 2; x = ?",
+          11
+        ],
+        [
+          "x + y = 22; x − y = 2; x = ?",
+          12
+        ]
+      ]
+    },
+    {
+      "en": "Linear functions",
+      "example": "y = 2x + 1; x = 3 ⇒ y = 7",
+      "bodyEn": "In y = ax + b, a is slope and b is the y-intercept.",
+      "bodyKo": "y=ax+b에서 a는 기울기, b는 y절편입니다.",
+      "questions": [
+        [
+          "y = 2x + 1; x = 1; y = ?",
+          3
+        ],
+        [
+          "y = 2x + 1; x = 2; y = ?",
+          5
+        ],
+        [
+          "y = 2x + 1; x = 3; y = ?",
+          7
+        ],
+        [
+          "y = 2x + 1; x = 4; y = ?",
+          9
+        ],
+        [
+          "y = 2x + 1; x = 5; y = ?",
+          11
+        ],
+        [
+          "y = 2x + 1; x = 6; y = ?",
+          13
+        ],
+        [
+          "y = 2x + 1; x = 7; y = ?",
+          15
+        ],
+        [
+          "y = 2x + 1; x = 8; y = ?",
+          17
+        ],
+        [
+          "y = 2x + 1; x = 9; y = ?",
+          19
+        ],
+        [
+          "y = 2x + 1; x = 10; y = ?",
+          21
+        ]
+      ]
+    },
+    {
+      "en": "Functions and linear equations",
+      "example": "2x − y + 3 = 0 ⇒ y = 2x + 3",
+      "bodyEn": "Rearrange a linear equation to read its slope and intercept.",
+      "bodyKo": "일차방정식을 y=ax+b로 정리하면 기울기와 절편을 알 수 있습니다.",
+      "questions": [
+        [
+          "2x − y + 1 = 0; x = 1; y = ?",
+          3
+        ],
+        [
+          "2x − y + 2 = 0; x = 1; y = ?",
+          4
+        ],
+        [
+          "2x − y + 3 = 0; x = 1; y = ?",
+          5
+        ],
+        [
+          "2x − y + 4 = 0; x = 1; y = ?",
+          6
+        ],
+        [
+          "2x − y + 5 = 0; x = 1; y = ?",
+          7
+        ],
+        [
+          "2x − y + 6 = 0; x = 1; y = ?",
+          8
+        ],
+        [
+          "2x − y + 7 = 0; x = 1; y = ?",
+          9
+        ],
+        [
+          "2x − y + 8 = 0; x = 1; y = ?",
+          10
+        ],
+        [
+          "2x − y + 9 = 0; x = 1; y = ?",
+          11
+        ],
+        [
+          "2x − y + 10 = 0; x = 1; y = ?",
+          12
+        ]
+      ]
+    },
+    {
+      "en": "Properties of triangles",
+      "example": "60° + 60° + 60° = 180°",
+      "bodyEn": "The three interior angles of a triangle sum to 180 degrees.",
+      "bodyKo": "삼각형의 세 내각의 합은 180도입니다.",
+      "questions": [
+        [
+          "180° − 60° − 5° = ?°",
+          115
+        ],
+        [
+          "180° − 60° − 10° = ?°",
+          110
+        ],
+        [
+          "180° − 60° − 15° = ?°",
+          105
+        ],
+        [
+          "180° − 60° − 20° = ?°",
+          100
+        ],
+        [
+          "180° − 60° − 25° = ?°",
+          95
+        ],
+        [
+          "180° − 60° − 30° = ?°",
+          90
+        ],
+        [
+          "180° − 60° − 35° = ?°",
+          85
+        ],
+        [
+          "180° − 60° − 40° = ?°",
+          80
+        ],
+        [
+          "180° − 60° − 45° = ?°",
+          75
+        ],
+        [
+          "180° − 60° − 50° = ?°",
+          70
+        ]
+      ]
+    },
+    {
+      "en": "Properties of quadrilaterals",
+      "example": "360° − 90° − 90° − 90° = 90°",
+      "bodyEn": "The interior angles of a quadrilateral sum to 360 degrees.",
+      "bodyKo": "사각형의 네 내각의 합은 360도입니다.",
+      "questions": [
+        [
+          "360° − 90° − 90° − 5° = ?°",
+          175
+        ],
+        [
+          "360° − 90° − 90° − 10° = ?°",
+          170
+        ],
+        [
+          "360° − 90° − 90° − 15° = ?°",
+          165
+        ],
+        [
+          "360° − 90° − 90° − 20° = ?°",
+          160
+        ],
+        [
+          "360° − 90° − 90° − 25° = ?°",
+          155
+        ],
+        [
+          "360° − 90° − 90° − 30° = ?°",
+          150
+        ],
+        [
+          "360° − 90° − 90° − 35° = ?°",
+          145
+        ],
+        [
+          "360° − 90° − 90° − 40° = ?°",
+          140
+        ],
+        [
+          "360° − 90° − 90° − 45° = ?°",
+          135
+        ],
+        [
+          "360° − 90° − 90° − 50° = ?°",
+          130
+        ]
+      ]
+    },
+    {
+      "en": "Similarity",
+      "example": "Scale factor 2: length 3 → 6",
+      "bodyEn": "Similar figures have proportional lengths and equal corresponding angles.",
+      "bodyKo": "닮은 도형은 대응각이 같고 대응변의 길이가 비례합니다.",
+      "questions": [
+        [
+          "1 × 2 = ?",
+          2
+        ],
+        [
+          "2 × 2 = ?",
+          4
+        ],
+        [
+          "3 × 2 = ?",
+          6
+        ],
+        [
+          "4 × 2 = ?",
+          8
+        ],
+        [
+          "5 × 2 = ?",
+          10
+        ],
+        [
+          "6 × 2 = ?",
+          12
+        ],
+        [
+          "7 × 2 = ?",
+          14
+        ],
+        [
+          "8 × 2 = ?",
+          16
+        ],
+        [
+          "9 × 2 = ?",
+          18
+        ],
+        [
+          "10 × 2 = ?",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Pythagorean theorem",
+      "example": "3² + 4² = 5²",
+      "bodyEn": "For a right triangle, the hypotenuse squared equals the sum of the legs squared.",
+      "bodyKo": "직각삼각형에서 빗변의 제곱은 두 직각변의 제곱의 합입니다.",
+      "questions": [
+        [
+          "(3)² + (4)² = ?²",
+          5
+        ],
+        [
+          "(6)² + (8)² = ?²",
+          10
+        ],
+        [
+          "(9)² + (12)² = ?²",
+          15
+        ],
+        [
+          "(12)² + (16)² = ?²",
+          20
+        ],
+        [
+          "(15)² + (20)² = ?²",
+          25
+        ],
+        [
+          "(18)² + (24)² = ?²",
+          30
+        ],
+        [
+          "(21)² + (28)² = ?²",
+          35
+        ],
+        [
+          "(24)² + (32)² = ?²",
+          40
+        ],
+        [
+          "(27)² + (36)² = ?²",
+          45
+        ],
+        [
+          "(30)² + (40)² = ?²",
+          50
+        ]
+      ]
+    },
+    {
+      "en": "Counting and probability",
+      "example": "P = favorable outcomes / total outcomes",
+      "bodyEn": "For equally likely outcomes, divide favorable cases by all cases.",
+      "bodyKo": "각 경우가 같은 확률이면 원하는 경우 수를 전체 경우 수로 나눕니다.",
+      "questions": [
+        [
+          "1/20 = ?%",
+          5
+        ],
+        [
+          "2/20 = ?%",
+          10
+        ],
+        [
+          "3/20 = ?%",
+          15
+        ],
+        [
+          "4/20 = ?%",
+          20
+        ],
+        [
+          "5/20 = ?%",
+          25
+        ],
+        [
+          "6/20 = ?%",
+          30
+        ],
+        [
+          "7/20 = ?%",
+          35
+        ],
+        [
+          "8/20 = ?%",
+          40
+        ],
+        [
+          "9/20 = ?%",
+          45
+        ],
+        [
+          "10/20 = ?%",
+          50
+        ]
+      ]
+    }
+  ],
+  "m3": [
+    {
+      "en": "Square roots and real numbers",
+      "example": "√49 = 7",
+      "bodyEn": "The principal square root is nonnegative.",
+      "bodyKo": "제곱근 기호 √가 나타내는 값은 0 이상입니다.",
+      "questions": [
+        [
+          "√1 = ?",
+          1
+        ],
+        [
+          "√4 = ?",
+          2
+        ],
+        [
+          "√9 = ?",
+          3
+        ],
+        [
+          "√16 = ?",
+          4
+        ],
+        [
+          "√25 = ?",
+          5
+        ],
+        [
+          "√36 = ?",
+          6
+        ],
+        [
+          "√49 = ?",
+          7
+        ],
+        [
+          "√64 = ?",
+          8
+        ],
+        [
+          "√81 = ?",
+          9
+        ],
+        [
+          "√100 = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Operations with radicals",
+      "example": "√8 = 2√2",
+      "bodyEn": "Extract perfect-square factors from inside the radical.",
+      "bodyKo": "근호 안에서 완전제곱인 인수를 밖으로 꺼냅니다.",
+      "questions": [
+        [
+          "√2 = ?√2",
+          1
+        ],
+        [
+          "√8 = ?√2",
+          2
+        ],
+        [
+          "√18 = ?√2",
+          3
+        ],
+        [
+          "√32 = ?√2",
+          4
+        ],
+        [
+          "√50 = ?√2",
+          5
+        ],
+        [
+          "√72 = ?√2",
+          6
+        ],
+        [
+          "√98 = ?√2",
+          7
+        ],
+        [
+          "√128 = ?√2",
+          8
+        ],
+        [
+          "√162 = ?√2",
+          9
+        ],
+        [
+          "√200 = ?√2",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Polynomial products and factorization",
+      "example": "(x + 2)(x + 3) = x² + 5x + 6",
+      "bodyEn": "Expansion and factorization are inverse operations.",
+      "bodyKo": "전개와 인수분해는 서로 반대인 연산입니다.",
+      "questions": [
+        [
+          "(x + 1)(x + 1) = x² + ?x + 1",
+          2
+        ],
+        [
+          "(x + 2)(x + 1) = x² + ?x + 2",
+          3
+        ],
+        [
+          "(x + 3)(x + 1) = x² + ?x + 3",
+          4
+        ],
+        [
+          "(x + 4)(x + 1) = x² + ?x + 4",
+          5
+        ],
+        [
+          "(x + 5)(x + 1) = x² + ?x + 5",
+          6
+        ],
+        [
+          "(x + 6)(x + 1) = x² + ?x + 6",
+          7
+        ],
+        [
+          "(x + 7)(x + 1) = x² + ?x + 7",
+          8
+        ],
+        [
+          "(x + 8)(x + 1) = x² + ?x + 8",
+          9
+        ],
+        [
+          "(x + 9)(x + 1) = x² + ?x + 9",
+          10
+        ],
+        [
+          "(x + 10)(x + 1) = x² + ?x + 10",
+          11
+        ]
+      ]
+    },
+    {
+      "en": "Quadratic equations",
+      "example": "x² − 9 = 0 ⇒ x = ±3",
+      "bodyEn": "A quadratic can have two, one, or no real roots.",
+      "bodyKo": "이차방정식의 실근은 두 개, 한 개 또는 없을 수 있습니다.",
+      "questions": [
+        [
+          "x² = 1; x > 0; x = ?",
+          1
+        ],
+        [
+          "x² = 4; x > 0; x = ?",
+          2
+        ],
+        [
+          "x² = 9; x > 0; x = ?",
+          3
+        ],
+        [
+          "x² = 16; x > 0; x = ?",
+          4
+        ],
+        [
+          "x² = 25; x > 0; x = ?",
+          5
+        ],
+        [
+          "x² = 36; x > 0; x = ?",
+          6
+        ],
+        [
+          "x² = 49; x > 0; x = ?",
+          7
+        ],
+        [
+          "x² = 64; x > 0; x = ?",
+          8
+        ],
+        [
+          "x² = 81; x > 0; x = ?",
+          9
+        ],
+        [
+          "x² = 100; x > 0; x = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Quadratic functions",
+      "example": "y = x²; x = 3 ⇒ y = 9",
+      "bodyEn": "The graph of y = a(x − p)² + q has vertex (p, q).",
+      "bodyKo": "y=a(x-p)²+q의 그래프의 꼭짓점은 (p,q)입니다.",
+      "questions": [
+        [
+          "y = x²; x = 1; y = ?",
+          1
+        ],
+        [
+          "y = x²; x = 2; y = ?",
+          4
+        ],
+        [
+          "y = x²; x = 3; y = ?",
+          9
+        ],
+        [
+          "y = x²; x = 4; y = ?",
+          16
+        ],
+        [
+          "y = x²; x = 5; y = ?",
+          25
+        ],
+        [
+          "y = x²; x = 6; y = ?",
+          36
+        ],
+        [
+          "y = x²; x = 7; y = ?",
+          49
+        ],
+        [
+          "y = x²; x = 8; y = ?",
+          64
+        ],
+        [
+          "y = x²; x = 9; y = ?",
+          81
+        ],
+        [
+          "y = x²; x = 10; y = ?",
+          100
+        ]
+      ]
+    },
+    {
+      "en": "Trigonometric ratios",
+      "example": "sin θ = opposite / hypotenuse",
+      "bodyEn": "Sine, cosine and tangent compare sides of a right triangle.",
+      "bodyKo": "사인, 코사인, 탄젠트는 직각삼각형 변의 길이 비입니다.",
+      "questions": [
+        [
+          "sin θ = 1/2 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 2/4 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 3/6 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 4/8 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 5/10 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 6/12 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 7/14 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 8/16 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 9/18 = ?/2",
+          1
+        ],
+        [
+          "sin θ = 10/20 = ?/2",
+          1
+        ]
+      ]
+    },
+    {
+      "en": "Circles and tangents",
+      "example": "Diameter = 2 × radius",
+      "bodyEn": "A tangent is perpendicular to the radius at the point of contact.",
+      "bodyKo": "접선은 접점에서 반지름과 수직입니다.",
+      "questions": [
+        [
+          "r = 1; d = ?",
+          2
+        ],
+        [
+          "r = 2; d = ?",
+          4
+        ],
+        [
+          "r = 3; d = ?",
+          6
+        ],
+        [
+          "r = 4; d = ?",
+          8
+        ],
+        [
+          "r = 5; d = ?",
+          10
+        ],
+        [
+          "r = 6; d = ?",
+          12
+        ],
+        [
+          "r = 7; d = ?",
+          14
+        ],
+        [
+          "r = 8; d = ?",
+          16
+        ],
+        [
+          "r = 9; d = ?",
+          18
+        ],
+        [
+          "r = 10; d = ?",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Inscribed angles",
+      "example": "Inscribed angle = central angle ÷ 2",
+      "bodyEn": "Angles subtending the same arc obey the half-angle relation.",
+      "bodyKo": "같은 호에 대한 원주각은 중심각의 절반입니다.",
+      "questions": [
+        [
+          "20° ÷ 2 = ?°",
+          10
+        ],
+        [
+          "40° ÷ 2 = ?°",
+          20
+        ],
+        [
+          "60° ÷ 2 = ?°",
+          30
+        ],
+        [
+          "80° ÷ 2 = ?°",
+          40
+        ],
+        [
+          "100° ÷ 2 = ?°",
+          50
+        ],
+        [
+          "120° ÷ 2 = ?°",
+          60
+        ],
+        [
+          "140° ÷ 2 = ?°",
+          70
+        ],
+        [
+          "160° ÷ 2 = ?°",
+          80
+        ],
+        [
+          "180° ÷ 2 = ?°",
+          90
+        ],
+        [
+          "200° ÷ 2 = ?°",
+          100
+        ]
+      ]
+    },
+    {
+      "en": "Center and spread",
+      "example": "Range = maximum − minimum",
+      "bodyEn": "Spread measures how dispersed the observations are.",
+      "bodyKo": "산포도는 자료가 얼마나 흩어져 있는지를 나타냅니다.",
+      "questions": [
+        [
+          "11 − 1 = ?",
+          10
+        ],
+        [
+          "12 − 2 = ?",
+          10
+        ],
+        [
+          "13 − 3 = ?",
+          10
+        ],
+        [
+          "14 − 4 = ?",
+          10
+        ],
+        [
+          "15 − 5 = ?",
+          10
+        ],
+        [
+          "16 − 6 = ?",
+          10
+        ],
+        [
+          "17 − 7 = ?",
+          10
+        ],
+        [
+          "18 − 8 = ?",
+          10
+        ],
+        [
+          "19 − 9 = ?",
+          10
+        ],
+        [
+          "20 − 10 = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Correlation",
+      "example": "(1, 2), (2, 4), (3, 6)",
+      "bodyEn": "Positive correlation is not proof of causation.",
+      "bodyKo": "양의 상관관계가 인과관계를 증명하지는 않습니다.",
+      "questions": [
+        [
+          "y = 2x; x = 1; y = ?",
+          2
+        ],
+        [
+          "y = 2x; x = 2; y = ?",
+          4
+        ],
+        [
+          "y = 2x; x = 3; y = ?",
+          6
+        ],
+        [
+          "y = 2x; x = 4; y = ?",
+          8
+        ],
+        [
+          "y = 2x; x = 5; y = ?",
+          10
+        ],
+        [
+          "y = 2x; x = 6; y = ?",
+          12
+        ],
+        [
+          "y = 2x; x = 7; y = ?",
+          14
+        ],
+        [
+          "y = 2x; x = 8; y = ?",
+          16
+        ],
+        [
+          "y = 2x; x = 9; y = ?",
+          18
+        ],
+        [
+          "y = 2x; x = 10; y = ?",
+          20
+        ]
+      ]
+    }
+  ],
+  "h1": [
+    {
+      "en": "Polynomial arithmetic",
+      "example": "(x + 1) + (2x + 3) = 3x + 4",
+      "bodyEn": "Group like terms before adding or subtracting.",
+      "bodyKo": "동류항끼리 묶어서 더하거나 뺍니다.",
+      "questions": [
+        [
+          "(x + 1) + (2x + 1) = 3x + ?",
+          2
+        ],
+        [
+          "(x + 2) + (2x + 1) = 3x + ?",
+          3
+        ],
+        [
+          "(x + 3) + (2x + 1) = 3x + ?",
+          4
+        ],
+        [
+          "(x + 4) + (2x + 1) = 3x + ?",
+          5
+        ],
+        [
+          "(x + 5) + (2x + 1) = 3x + ?",
+          6
+        ],
+        [
+          "(x + 6) + (2x + 1) = 3x + ?",
+          7
+        ],
+        [
+          "(x + 7) + (2x + 1) = 3x + ?",
+          8
+        ],
+        [
+          "(x + 8) + (2x + 1) = 3x + ?",
+          9
+        ],
+        [
+          "(x + 9) + (2x + 1) = 3x + ?",
+          10
+        ],
+        [
+          "(x + 10) + (2x + 1) = 3x + ?",
+          11
+        ]
+      ]
+    },
+    {
+      "en": "Remainder theorem",
+      "example": "f(x) = x² + 1; f(2) = 5",
+      "bodyEn": "The remainder upon division by x − a is f(a).",
+      "bodyKo": "다항식을 x-a로 나눈 나머지는 f(a)입니다.",
+      "questions": [
+        [
+          "f(x)=x²+1; f(1) = ?",
+          2
+        ],
+        [
+          "f(x)=x²+1; f(2) = ?",
+          5
+        ],
+        [
+          "f(x)=x²+1; f(3) = ?",
+          10
+        ],
+        [
+          "f(x)=x²+1; f(4) = ?",
+          17
+        ],
+        [
+          "f(x)=x²+1; f(5) = ?",
+          26
+        ],
+        [
+          "f(x)=x²+1; f(6) = ?",
+          37
+        ],
+        [
+          "f(x)=x²+1; f(7) = ?",
+          50
+        ],
+        [
+          "f(x)=x²+1; f(8) = ?",
+          65
+        ],
+        [
+          "f(x)=x²+1; f(9) = ?",
+          82
+        ],
+        [
+          "f(x)=x²+1; f(10) = ?",
+          101
+        ]
+      ]
+    },
+    {
+      "en": "Complex numbers",
+      "example": "i² = −1",
+      "bodyEn": "Write complex numbers as a + bi with real a and b.",
+      "bodyKo": "복소수는 실수 a,b에 대해 a+bi로 나타냅니다.",
+      "questions": [
+        [
+          "(1i)² = ?",
+          -1
+        ],
+        [
+          "(2i)² = ?",
+          -4
+        ],
+        [
+          "(3i)² = ?",
+          -9
+        ],
+        [
+          "(4i)² = ?",
+          -16
+        ],
+        [
+          "(5i)² = ?",
+          -25
+        ],
+        [
+          "(6i)² = ?",
+          -36
+        ],
+        [
+          "(7i)² = ?",
+          -49
+        ],
+        [
+          "(8i)² = ?",
+          -64
+        ],
+        [
+          "(9i)² = ?",
+          -81
+        ],
+        [
+          "(10i)² = ?",
+          -100
+        ]
+      ]
+    },
+    {
+      "en": "Quadratic equations and functions",
+      "example": "D = b² − 4ac",
+      "bodyEn": "The discriminant determines the number of real roots.",
+      "bodyKo": "판별식으로 실근의 개수를 판단합니다.",
+      "questions": [
+        [
+          "a=1, b=0, c=−1; D = ?",
+          4
+        ],
+        [
+          "a=1, b=0, c=−2; D = ?",
+          8
+        ],
+        [
+          "a=1, b=0, c=−3; D = ?",
+          12
+        ],
+        [
+          "a=1, b=0, c=−4; D = ?",
+          16
+        ],
+        [
+          "a=1, b=0, c=−5; D = ?",
+          20
+        ],
+        [
+          "a=1, b=0, c=−6; D = ?",
+          24
+        ],
+        [
+          "a=1, b=0, c=−7; D = ?",
+          28
+        ],
+        [
+          "a=1, b=0, c=−8; D = ?",
+          32
+        ],
+        [
+          "a=1, b=0, c=−9; D = ?",
+          36
+        ],
+        [
+          "a=1, b=0, c=−10; D = ?",
+          40
+        ]
+      ]
+    },
+    {
+      "en": "Equations and inequalities",
+      "example": "x² < 9 ⇒ −3 < x < 3",
+      "bodyEn": "Check intervals between critical values when solving inequalities.",
+      "bodyKo": "경계값으로 나뉜 각 구간에서 부호를 확인합니다.",
+      "questions": [
+        [
+          "x² < 1; positive boundary = ?",
+          1
+        ],
+        [
+          "x² < 4; positive boundary = ?",
+          2
+        ],
+        [
+          "x² < 9; positive boundary = ?",
+          3
+        ],
+        [
+          "x² < 16; positive boundary = ?",
+          4
+        ],
+        [
+          "x² < 25; positive boundary = ?",
+          5
+        ],
+        [
+          "x² < 36; positive boundary = ?",
+          6
+        ],
+        [
+          "x² < 49; positive boundary = ?",
+          7
+        ],
+        [
+          "x² < 64; positive boundary = ?",
+          8
+        ],
+        [
+          "x² < 81; positive boundary = ?",
+          9
+        ],
+        [
+          "x² < 100; positive boundary = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Coordinates and lines",
+      "example": "Slope = (y₂ − y₁)/(x₂ − x₁)",
+      "bodyEn": "The slope measures vertical change per horizontal change.",
+      "bodyKo": "기울기는 가로 변화량에 대한 세로 변화량의 비입니다.",
+      "questions": [
+        [
+          "(0,0), (2,2); slope = ?",
+          1
+        ],
+        [
+          "(0,0), (2,4); slope = ?",
+          2
+        ],
+        [
+          "(0,0), (2,6); slope = ?",
+          3
+        ],
+        [
+          "(0,0), (2,8); slope = ?",
+          4
+        ],
+        [
+          "(0,0), (2,10); slope = ?",
+          5
+        ],
+        [
+          "(0,0), (2,12); slope = ?",
+          6
+        ],
+        [
+          "(0,0), (2,14); slope = ?",
+          7
+        ],
+        [
+          "(0,0), (2,16); slope = ?",
+          8
+        ],
+        [
+          "(0,0), (2,18); slope = ?",
+          9
+        ],
+        [
+          "(0,0), (2,20); slope = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Equation of a circle",
+      "example": "x² + y² = r²",
+      "bodyEn": "A circle is the set of points at distance r from its center.",
+      "bodyKo": "원은 중심에서 거리가 r인 점들의 모임입니다.",
+      "questions": [
+        [
+          "r=1; x²+y² = ?",
+          1
+        ],
+        [
+          "r=2; x²+y² = ?",
+          4
+        ],
+        [
+          "r=3; x²+y² = ?",
+          9
+        ],
+        [
+          "r=4; x²+y² = ?",
+          16
+        ],
+        [
+          "r=5; x²+y² = ?",
+          25
+        ],
+        [
+          "r=6; x²+y² = ?",
+          36
+        ],
+        [
+          "r=7; x²+y² = ?",
+          49
+        ],
+        [
+          "r=8; x²+y² = ?",
+          64
+        ],
+        [
+          "r=9; x²+y² = ?",
+          81
+        ],
+        [
+          "r=10; x²+y² = ?",
+          100
+        ]
+      ]
+    },
+    {
+      "en": "Transformations",
+      "example": "(x,y) → (x+2,y−1)",
+      "bodyEn": "A translation adds a fixed displacement to every point.",
+      "bodyKo": "평행이동은 모든 점에 같은 변위 벡터를 더합니다.",
+      "questions": [
+        [
+          "(1,0) → (x+2,y−1); new x = ?",
+          3
+        ],
+        [
+          "(2,0) → (x+2,y−1); new x = ?",
+          4
+        ],
+        [
+          "(3,0) → (x+2,y−1); new x = ?",
+          5
+        ],
+        [
+          "(4,0) → (x+2,y−1); new x = ?",
+          6
+        ],
+        [
+          "(5,0) → (x+2,y−1); new x = ?",
+          7
+        ],
+        [
+          "(6,0) → (x+2,y−1); new x = ?",
+          8
+        ],
+        [
+          "(7,0) → (x+2,y−1); new x = ?",
+          9
+        ],
+        [
+          "(8,0) → (x+2,y−1); new x = ?",
+          10
+        ],
+        [
+          "(9,0) → (x+2,y−1); new x = ?",
+          11
+        ],
+        [
+          "(10,0) → (x+2,y−1); new x = ?",
+          12
+        ]
+      ]
+    },
+    {
+      "en": "Sets and propositions",
+      "example": "|A∪B| = |A| + |B| − |A∩B|",
+      "bodyEn": "Subtract the overlap to avoid counting it twice.",
+      "bodyKo": "겹치는 원소를 두 번 세지 않도록 교집합 크기를 뺍니다.",
+      "questions": [
+        [
+          "|A|=4, |B|=4, |A∩B|=2; |A∪B|=?",
+          6
+        ],
+        [
+          "|A|=5, |B|=4, |A∩B|=2; |A∪B|=?",
+          7
+        ],
+        [
+          "|A|=6, |B|=4, |A∩B|=2; |A∪B|=?",
+          8
+        ],
+        [
+          "|A|=7, |B|=4, |A∩B|=2; |A∪B|=?",
+          9
+        ],
+        [
+          "|A|=8, |B|=4, |A∩B|=2; |A∪B|=?",
+          10
+        ],
+        [
+          "|A|=9, |B|=4, |A∩B|=2; |A∪B|=?",
+          11
+        ],
+        [
+          "|A|=10, |B|=4, |A∩B|=2; |A∪B|=?",
+          12
+        ],
+        [
+          "|A|=11, |B|=4, |A∩B|=2; |A∪B|=?",
+          13
+        ],
+        [
+          "|A|=12, |B|=4, |A∩B|=2; |A∪B|=?",
+          14
+        ],
+        [
+          "|A|=13, |B|=4, |A∩B|=2; |A∪B|=?",
+          15
+        ]
+      ]
+    },
+    {
+      "en": "Functions and inverse functions",
+      "example": "f(x)=2x+1 ⇒ f⁻¹(y)=(y−1)/2",
+      "bodyEn": "An inverse reverses the input-output mapping when it is one-to-one.",
+      "bodyKo": "역함수는 일대일 대응의 입력과 출력을 뒤바꿉니다.",
+      "questions": [
+        [
+          "f(x)=2x+1; f⁻¹(3)=?",
+          1
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(5)=?",
+          2
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(7)=?",
+          3
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(9)=?",
+          4
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(11)=?",
+          5
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(13)=?",
+          6
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(15)=?",
+          7
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(17)=?",
+          8
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(19)=?",
+          9
+        ],
+        [
+          "f(x)=2x+1; f⁻¹(21)=?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Rational and radical functions",
+      "example": "y = 1/x; x ≠ 0",
+      "bodyEn": "Exclude zero denominators and negative radicands for real square roots.",
+      "bodyKo": "분모가 0인 값과 실수 제곱근 안이 음수인 값을 제외합니다.",
+      "questions": [
+        [
+          "y=1/x; x=1/1; y=?",
+          1
+        ],
+        [
+          "y=1/x; x=1/2; y=?",
+          2
+        ],
+        [
+          "y=1/x; x=1/3; y=?",
+          3
+        ],
+        [
+          "y=1/x; x=1/4; y=?",
+          4
+        ],
+        [
+          "y=1/x; x=1/5; y=?",
+          5
+        ],
+        [
+          "y=1/x; x=1/6; y=?",
+          6
+        ],
+        [
+          "y=1/x; x=1/7; y=?",
+          7
+        ],
+        [
+          "y=1/x; x=1/8; y=?",
+          8
+        ],
+        [
+          "y=1/x; x=1/9; y=?",
+          9
+        ],
+        [
+          "y=1/x; x=1/10; y=?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Permutations and combinations",
+      "example": "nP2 = n(n−1)",
+      "bodyEn": "Permutations count ordered choices; combinations ignore order.",
+      "bodyKo": "순열은 순서를 구분하고 조합은 순서를 구분하지 않습니다.",
+      "questions": [
+        [
+          "3P2 = ?",
+          6
+        ],
+        [
+          "4P2 = ?",
+          12
+        ],
+        [
+          "5P2 = ?",
+          20
+        ],
+        [
+          "6P2 = ?",
+          30
+        ],
+        [
+          "7P2 = ?",
+          42
+        ],
+        [
+          "8P2 = ?",
+          56
+        ],
+        [
+          "9P2 = ?",
+          72
+        ],
+        [
+          "10P2 = ?",
+          90
+        ],
+        [
+          "11P2 = ?",
+          110
+        ],
+        [
+          "12P2 = ?",
+          132
+        ]
+      ]
+    }
+  ],
+  "h2": [
+    {
+      "en": "Exponents and logarithms",
+      "example": "log₂8 = 3",
+      "bodyEn": "A logarithm is the exponent needed to obtain its argument.",
+      "bodyKo": "로그는 진수를 만들기 위해 밑에 적용하는 지수입니다.",
+      "questions": [
+        [
+          "log₂2 = ?",
+          1
+        ],
+        [
+          "log₂4 = ?",
+          2
+        ],
+        [
+          "log₂8 = ?",
+          3
+        ],
+        [
+          "log₂16 = ?",
+          4
+        ],
+        [
+          "log₂32 = ?",
+          5
+        ],
+        [
+          "log₂64 = ?",
+          6
+        ],
+        [
+          "log₂128 = ?",
+          7
+        ],
+        [
+          "log₂256 = ?",
+          8
+        ],
+        [
+          "log₂512 = ?",
+          9
+        ],
+        [
+          "log₂1024 = ?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Exponential and logarithmic functions",
+      "example": "f(x)=2ˣ; f(3)=8",
+      "bodyEn": "For base greater than one, an exponential function is increasing.",
+      "bodyKo": "밑이 1보다 큰 지수함수는 증가함수입니다.",
+      "questions": [
+        [
+          "f(x)=2ˣ; f(1)=?",
+          2
+        ],
+        [
+          "f(x)=2ˣ; f(2)=?",
+          4
+        ],
+        [
+          "f(x)=2ˣ; f(3)=?",
+          8
+        ],
+        [
+          "f(x)=2ˣ; f(4)=?",
+          16
+        ],
+        [
+          "f(x)=2ˣ; f(5)=?",
+          32
+        ],
+        [
+          "f(x)=2ˣ; f(6)=?",
+          64
+        ],
+        [
+          "f(x)=2ˣ; f(7)=?",
+          128
+        ],
+        [
+          "f(x)=2ˣ; f(8)=?",
+          256
+        ],
+        [
+          "f(x)=2ˣ; f(9)=?",
+          512
+        ],
+        [
+          "f(x)=2ˣ; f(10)=?",
+          1024
+        ]
+      ]
+    },
+    {
+      "en": "Trigonometric functions",
+      "example": "sin(π/2)=1",
+      "bodyEn": "Sine and cosine have period 2π.",
+      "bodyKo": "사인과 코사인의 주기는 2π입니다.",
+      "questions": [
+        [
+          "cos(2π)=?",
+          1
+        ],
+        [
+          "cos(4π)=?",
+          1
+        ],
+        [
+          "cos(6π)=?",
+          1
+        ],
+        [
+          "cos(8π)=?",
+          1
+        ],
+        [
+          "cos(10π)=?",
+          1
+        ],
+        [
+          "cos(12π)=?",
+          1
+        ],
+        [
+          "cos(14π)=?",
+          1
+        ],
+        [
+          "cos(16π)=?",
+          1
+        ],
+        [
+          "cos(18π)=?",
+          1
+        ],
+        [
+          "cos(20π)=?",
+          1
+        ]
+      ]
+    },
+    {
+      "en": "Sine and cosine laws",
+      "example": "c²=a²+b²−2ab cos C",
+      "bodyEn": "The cosine law generalizes Pythagoras to all triangles.",
+      "bodyKo": "코사인법칙은 피타고라스 정리를 모든 삼각형으로 확장합니다.",
+      "questions": [
+        [
+          "a=3, b=4, C=90°; c=?",
+          5
+        ],
+        [
+          "a=6, b=8, C=90°; c=?",
+          10
+        ],
+        [
+          "a=9, b=12, C=90°; c=?",
+          15
+        ],
+        [
+          "a=12, b=16, C=90°; c=?",
+          20
+        ],
+        [
+          "a=15, b=20, C=90°; c=?",
+          25
+        ],
+        [
+          "a=18, b=24, C=90°; c=?",
+          30
+        ],
+        [
+          "a=21, b=28, C=90°; c=?",
+          35
+        ],
+        [
+          "a=24, b=32, C=90°; c=?",
+          40
+        ],
+        [
+          "a=27, b=36, C=90°; c=?",
+          45
+        ],
+        [
+          "a=30, b=40, C=90°; c=?",
+          50
+        ]
+      ]
+    },
+    {
+      "en": "Arithmetic and geometric sequences",
+      "example": "aₙ=a₁+(n−1)d",
+      "bodyEn": "An arithmetic sequence has constant difference; a geometric sequence has constant ratio.",
+      "bodyKo": "등차수열은 차가 일정하고 등비수열은 비가 일정합니다.",
+      "questions": [
+        [
+          "a₁=2, d=3; a_1=?",
+          2
+        ],
+        [
+          "a₁=2, d=3; a_2=?",
+          5
+        ],
+        [
+          "a₁=2, d=3; a_3=?",
+          8
+        ],
+        [
+          "a₁=2, d=3; a_4=?",
+          11
+        ],
+        [
+          "a₁=2, d=3; a_5=?",
+          14
+        ],
+        [
+          "a₁=2, d=3; a_6=?",
+          17
+        ],
+        [
+          "a₁=2, d=3; a_7=?",
+          20
+        ],
+        [
+          "a₁=2, d=3; a_8=?",
+          23
+        ],
+        [
+          "a₁=2, d=3; a_9=?",
+          26
+        ],
+        [
+          "a₁=2, d=3; a_10=?",
+          29
+        ]
+      ]
+    },
+    {
+      "en": "Series and induction",
+      "example": "1+2+…+n = n(n+1)/2",
+      "bodyEn": "Induction requires a base case and a valid induction step.",
+      "bodyKo": "수학적 귀납법은 시작 단계와 다음 단계로의 증명이 필요합니다.",
+      "questions": [
+        [
+          "1+2+…+2=?",
+          3
+        ],
+        [
+          "1+2+…+3=?",
+          6
+        ],
+        [
+          "1+2+…+4=?",
+          10
+        ],
+        [
+          "1+2+…+5=?",
+          15
+        ],
+        [
+          "1+2+…+6=?",
+          21
+        ],
+        [
+          "1+2+…+7=?",
+          28
+        ],
+        [
+          "1+2+…+8=?",
+          36
+        ],
+        [
+          "1+2+…+9=?",
+          45
+        ],
+        [
+          "1+2+…+10=?",
+          55
+        ],
+        [
+          "1+2+…+11=?",
+          66
+        ]
+      ]
+    },
+    {
+      "en": "Limits and continuity",
+      "example": "lim(x→2)(x+3)=5",
+      "bodyEn": "A function is continuous when its limit equals its value.",
+      "bodyKo": "함숫값과 극한값이 같을 때 함수가 연속입니다.",
+      "questions": [
+        [
+          "lim(x→1)(x+3)=?",
+          4
+        ],
+        [
+          "lim(x→2)(x+3)=?",
+          5
+        ],
+        [
+          "lim(x→3)(x+3)=?",
+          6
+        ],
+        [
+          "lim(x→4)(x+3)=?",
+          7
+        ],
+        [
+          "lim(x→5)(x+3)=?",
+          8
+        ],
+        [
+          "lim(x→6)(x+3)=?",
+          9
+        ],
+        [
+          "lim(x→7)(x+3)=?",
+          10
+        ],
+        [
+          "lim(x→8)(x+3)=?",
+          11
+        ],
+        [
+          "lim(x→9)(x+3)=?",
+          12
+        ],
+        [
+          "lim(x→10)(x+3)=?",
+          13
+        ]
+      ]
+    },
+    {
+      "en": "Derivatives",
+      "example": "d(x²)/dx = 2x",
+      "bodyEn": "A derivative is the instantaneous rate of change.",
+      "bodyKo": "도함수는 순간변화율을 나타냅니다.",
+      "questions": [
+        [
+          "f(x)=x²; f′(1)=?",
+          2
+        ],
+        [
+          "f(x)=x²; f′(2)=?",
+          4
+        ],
+        [
+          "f(x)=x²; f′(3)=?",
+          6
+        ],
+        [
+          "f(x)=x²; f′(4)=?",
+          8
+        ],
+        [
+          "f(x)=x²; f′(5)=?",
+          10
+        ],
+        [
+          "f(x)=x²; f′(6)=?",
+          12
+        ],
+        [
+          "f(x)=x²; f′(7)=?",
+          14
+        ],
+        [
+          "f(x)=x²; f′(8)=?",
+          16
+        ],
+        [
+          "f(x)=x²; f′(9)=?",
+          18
+        ],
+        [
+          "f(x)=x²; f′(10)=?",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Applications of derivatives",
+      "example": "f′(a) = slope of tangent at a",
+      "bodyEn": "The sign of the derivative gives increase or decrease.",
+      "bodyKo": "도함수의 부호로 증가와 감소를 판단합니다.",
+      "questions": [
+        [
+          "f(x)=x²; tangent at x=1; slope=?",
+          2
+        ],
+        [
+          "f(x)=x²; tangent at x=2; slope=?",
+          4
+        ],
+        [
+          "f(x)=x²; tangent at x=3; slope=?",
+          6
+        ],
+        [
+          "f(x)=x²; tangent at x=4; slope=?",
+          8
+        ],
+        [
+          "f(x)=x²; tangent at x=5; slope=?",
+          10
+        ],
+        [
+          "f(x)=x²; tangent at x=6; slope=?",
+          12
+        ],
+        [
+          "f(x)=x²; tangent at x=7; slope=?",
+          14
+        ],
+        [
+          "f(x)=x²; tangent at x=8; slope=?",
+          16
+        ],
+        [
+          "f(x)=x²; tangent at x=9; slope=?",
+          18
+        ],
+        [
+          "f(x)=x²; tangent at x=10; slope=?",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Antiderivatives and definite integrals",
+      "example": "∫₀² 3 dx = 6",
+      "bodyEn": "A definite integral accumulates signed area.",
+      "bodyKo": "정적분은 부호를 가진 넓이를 누적합니다.",
+      "questions": [
+        [
+          "∫₀^1 3 dx = ?",
+          3
+        ],
+        [
+          "∫₀^2 3 dx = ?",
+          6
+        ],
+        [
+          "∫₀^3 3 dx = ?",
+          9
+        ],
+        [
+          "∫₀^4 3 dx = ?",
+          12
+        ],
+        [
+          "∫₀^5 3 dx = ?",
+          15
+        ],
+        [
+          "∫₀^6 3 dx = ?",
+          18
+        ],
+        [
+          "∫₀^7 3 dx = ?",
+          21
+        ],
+        [
+          "∫₀^8 3 dx = ?",
+          24
+        ],
+        [
+          "∫₀^9 3 dx = ?",
+          27
+        ],
+        [
+          "∫₀^10 3 dx = ?",
+          30
+        ]
+      ]
+    },
+    {
+      "en": "Applications of integration",
+      "example": "Distance = ∫ speed dt",
+      "bodyEn": "Integrating a nonnegative speed gives total distance.",
+      "bodyKo": "0 이상인 속력을 적분하면 이동거리가 됩니다.",
+      "questions": [
+        [
+          "v=4; ∫₀^1 v dt = ?",
+          4
+        ],
+        [
+          "v=4; ∫₀^2 v dt = ?",
+          8
+        ],
+        [
+          "v=4; ∫₀^3 v dt = ?",
+          12
+        ],
+        [
+          "v=4; ∫₀^4 v dt = ?",
+          16
+        ],
+        [
+          "v=4; ∫₀^5 v dt = ?",
+          20
+        ],
+        [
+          "v=4; ∫₀^6 v dt = ?",
+          24
+        ],
+        [
+          "v=4; ∫₀^7 v dt = ?",
+          28
+        ],
+        [
+          "v=4; ∫₀^8 v dt = ?",
+          32
+        ],
+        [
+          "v=4; ∫₀^9 v dt = ?",
+          36
+        ],
+        [
+          "v=4; ∫₀^10 v dt = ?",
+          40
+        ]
+      ]
+    }
+  ],
+  "h3": [
+    {
+      "en": "Limits of sequences",
+      "example": "lim(n→∞)1/n = 0",
+      "bodyEn": "Convergence means terms approach a fixed finite value.",
+      "bodyKo": "수렴은 항이 일정한 유한 값에 가까워짐을 뜻합니다.",
+      "questions": [
+        [
+          "lim(n→∞)(1 + 1/n)=?",
+          1
+        ],
+        [
+          "lim(n→∞)(2 + 1/n)=?",
+          2
+        ],
+        [
+          "lim(n→∞)(3 + 1/n)=?",
+          3
+        ],
+        [
+          "lim(n→∞)(4 + 1/n)=?",
+          4
+        ],
+        [
+          "lim(n→∞)(5 + 1/n)=?",
+          5
+        ],
+        [
+          "lim(n→∞)(6 + 1/n)=?",
+          6
+        ],
+        [
+          "lim(n→∞)(7 + 1/n)=?",
+          7
+        ],
+        [
+          "lim(n→∞)(8 + 1/n)=?",
+          8
+        ],
+        [
+          "lim(n→∞)(9 + 1/n)=?",
+          9
+        ],
+        [
+          "lim(n→∞)(10 + 1/n)=?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Infinite series",
+      "example": "1+1/2+1/4+… = 2",
+      "bodyEn": "A geometric series converges when the absolute ratio is below one.",
+      "bodyKo": "등비급수는 공비의 절댓값이 1보다 작을 때 수렴합니다.",
+      "questions": [
+        [
+          "1+1/2+1/4+…=?",
+          2
+        ],
+        [
+          "2+2/2+2/4+…=?",
+          4
+        ],
+        [
+          "3+3/2+3/4+…=?",
+          6
+        ],
+        [
+          "4+4/2+4/4+…=?",
+          8
+        ],
+        [
+          "5+5/2+5/4+…=?",
+          10
+        ],
+        [
+          "6+6/2+6/4+…=?",
+          12
+        ],
+        [
+          "7+7/2+7/4+…=?",
+          14
+        ],
+        [
+          "8+8/2+8/4+…=?",
+          16
+        ],
+        [
+          "9+9/2+9/4+…=?",
+          18
+        ],
+        [
+          "10+10/2+10/4+…=?",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Derivatives of functions",
+      "example": "d(eˣ)/dx = eˣ",
+      "bodyEn": "Exponential, logarithmic and trigonometric functions have standard derivatives.",
+      "bodyKo": "지수, 로그, 삼각함수에는 기본 미분 공식이 있습니다.",
+      "questions": [
+        [
+          "f(x)=1eˣ; f′(0)=?",
+          1
+        ],
+        [
+          "f(x)=2eˣ; f′(0)=?",
+          2
+        ],
+        [
+          "f(x)=3eˣ; f′(0)=?",
+          3
+        ],
+        [
+          "f(x)=4eˣ; f′(0)=?",
+          4
+        ],
+        [
+          "f(x)=5eˣ; f′(0)=?",
+          5
+        ],
+        [
+          "f(x)=6eˣ; f′(0)=?",
+          6
+        ],
+        [
+          "f(x)=7eˣ; f′(0)=?",
+          7
+        ],
+        [
+          "f(x)=8eˣ; f′(0)=?",
+          8
+        ],
+        [
+          "f(x)=9eˣ; f′(0)=?",
+          9
+        ],
+        [
+          "f(x)=10eˣ; f′(0)=?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Differentiation techniques",
+      "example": "d((2x+1)²)/dx = 4(2x+1)",
+      "bodyEn": "The chain rule multiplies outer and inner derivatives.",
+      "bodyKo": "합성함수는 겉함수의 미분과 속함수의 미분을 곱합니다.",
+      "questions": [
+        [
+          "f(x)=(2x+1)²; f′(1)=?",
+          12
+        ],
+        [
+          "f(x)=(2x+1)²; f′(2)=?",
+          20
+        ],
+        [
+          "f(x)=(2x+1)²; f′(3)=?",
+          28
+        ],
+        [
+          "f(x)=(2x+1)²; f′(4)=?",
+          36
+        ],
+        [
+          "f(x)=(2x+1)²; f′(5)=?",
+          44
+        ],
+        [
+          "f(x)=(2x+1)²; f′(6)=?",
+          52
+        ],
+        [
+          "f(x)=(2x+1)²; f′(7)=?",
+          60
+        ],
+        [
+          "f(x)=(2x+1)²; f′(8)=?",
+          68
+        ],
+        [
+          "f(x)=(2x+1)²; f′(9)=?",
+          76
+        ],
+        [
+          "f(x)=(2x+1)²; f′(10)=?",
+          84
+        ]
+      ]
+    },
+    {
+      "en": "Advanced derivative applications",
+      "example": "f(x)=x² ⇒ f″(x)=2",
+      "bodyEn": "Second derivatives describe concavity.",
+      "bodyKo": "이계도함수로 그래프의 오목과 볼록을 판단합니다.",
+      "questions": [
+        [
+          "f(x)=1x²; f″(x)=?",
+          2
+        ],
+        [
+          "f(x)=2x²; f″(x)=?",
+          4
+        ],
+        [
+          "f(x)=3x²; f″(x)=?",
+          6
+        ],
+        [
+          "f(x)=4x²; f″(x)=?",
+          8
+        ],
+        [
+          "f(x)=5x²; f″(x)=?",
+          10
+        ],
+        [
+          "f(x)=6x²; f″(x)=?",
+          12
+        ],
+        [
+          "f(x)=7x²; f″(x)=?",
+          14
+        ],
+        [
+          "f(x)=8x²; f″(x)=?",
+          16
+        ],
+        [
+          "f(x)=9x²; f″(x)=?",
+          18
+        ],
+        [
+          "f(x)=10x²; f″(x)=?",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Integration techniques",
+      "example": "∫2x dx = x²+C",
+      "bodyEn": "Substitution can simplify a composite integrand.",
+      "bodyKo": "치환적분은 합성된 피적분함수를 간단하게 바꿉니다.",
+      "questions": [
+        [
+          "∫₀^1 2x dx = ?",
+          1
+        ],
+        [
+          "∫₀^2 2x dx = ?",
+          4
+        ],
+        [
+          "∫₀^3 2x dx = ?",
+          9
+        ],
+        [
+          "∫₀^4 2x dx = ?",
+          16
+        ],
+        [
+          "∫₀^5 2x dx = ?",
+          25
+        ],
+        [
+          "∫₀^6 2x dx = ?",
+          36
+        ],
+        [
+          "∫₀^7 2x dx = ?",
+          49
+        ],
+        [
+          "∫₀^8 2x dx = ?",
+          64
+        ],
+        [
+          "∫₀^9 2x dx = ?",
+          81
+        ],
+        [
+          "∫₀^10 2x dx = ?",
+          100
+        ]
+      ]
+    },
+    {
+      "en": "Advanced integral applications",
+      "example": "V = π∫r(x)² dx",
+      "bodyEn": "Integrating cross-sectional area yields volume.",
+      "bodyKo": "단면의 넓이를 적분하면 입체의 부피가 됩니다.",
+      "questions": [
+        [
+          "V/π = ∫₀^1 4 dx = ?",
+          4
+        ],
+        [
+          "V/π = ∫₀^2 4 dx = ?",
+          8
+        ],
+        [
+          "V/π = ∫₀^3 4 dx = ?",
+          12
+        ],
+        [
+          "V/π = ∫₀^4 4 dx = ?",
+          16
+        ],
+        [
+          "V/π = ∫₀^5 4 dx = ?",
+          20
+        ],
+        [
+          "V/π = ∫₀^6 4 dx = ?",
+          24
+        ],
+        [
+          "V/π = ∫₀^7 4 dx = ?",
+          28
+        ],
+        [
+          "V/π = ∫₀^8 4 dx = ?",
+          32
+        ],
+        [
+          "V/π = ∫₀^9 4 dx = ?",
+          36
+        ],
+        [
+          "V/π = ∫₀^10 4 dx = ?",
+          40
+        ]
+      ]
+    },
+    {
+      "en": "Advanced combinatorics",
+      "example": "nC2 = n(n−1)/2",
+      "bodyEn": "Combinations remove ordering by dividing permutations by factorials.",
+      "bodyKo": "조합은 순열을 선택한 수의 팩토리얼로 나누어 순서를 제거합니다.",
+      "questions": [
+        [
+          "3C2=?",
+          3
+        ],
+        [
+          "4C2=?",
+          6
+        ],
+        [
+          "5C2=?",
+          10
+        ],
+        [
+          "6C2=?",
+          15
+        ],
+        [
+          "7C2=?",
+          21
+        ],
+        [
+          "8C2=?",
+          28
+        ],
+        [
+          "9C2=?",
+          36
+        ],
+        [
+          "10C2=?",
+          45
+        ],
+        [
+          "11C2=?",
+          55
+        ],
+        [
+          "12C2=?",
+          66
+        ]
+      ]
+    },
+    {
+      "en": "Conditional probability",
+      "example": "P(A|B)=P(A∩B)/P(B)",
+      "bodyEn": "Conditioning restricts the sample space to B.",
+      "bodyKo": "조건부확률에서는 표본공간을 사건 B로 제한합니다.",
+      "questions": [
+        [
+          "P(A∩B)=1/100, P(B)=1/2; P(A|B)=?%",
+          2
+        ],
+        [
+          "P(A∩B)=2/100, P(B)=1/2; P(A|B)=?%",
+          4
+        ],
+        [
+          "P(A∩B)=3/100, P(B)=1/2; P(A|B)=?%",
+          6
+        ],
+        [
+          "P(A∩B)=4/100, P(B)=1/2; P(A|B)=?%",
+          8
+        ],
+        [
+          "P(A∩B)=5/100, P(B)=1/2; P(A|B)=?%",
+          10
+        ],
+        [
+          "P(A∩B)=6/100, P(B)=1/2; P(A|B)=?%",
+          12
+        ],
+        [
+          "P(A∩B)=7/100, P(B)=1/2; P(A|B)=?%",
+          14
+        ],
+        [
+          "P(A∩B)=8/100, P(B)=1/2; P(A|B)=?%",
+          16
+        ],
+        [
+          "P(A∩B)=9/100, P(B)=1/2; P(A|B)=?%",
+          18
+        ],
+        [
+          "P(A∩B)=10/100, P(B)=1/2; P(A|B)=?%",
+          20
+        ]
+      ]
+    },
+    {
+      "en": "Probability distributions",
+      "example": "E[X]=ΣxP(X=x)",
+      "bodyEn": "Probabilities are nonnegative and sum to one.",
+      "bodyKo": "확률은 0 이상이며 전체 합이 1입니다.",
+      "questions": [
+        [
+          "P(X=0)=1/2, P(X=2)=1/2; E[X]=?",
+          1
+        ],
+        [
+          "P(X=0)=1/2, P(X=4)=1/2; E[X]=?",
+          2
+        ],
+        [
+          "P(X=0)=1/2, P(X=6)=1/2; E[X]=?",
+          3
+        ],
+        [
+          "P(X=0)=1/2, P(X=8)=1/2; E[X]=?",
+          4
+        ],
+        [
+          "P(X=0)=1/2, P(X=10)=1/2; E[X]=?",
+          5
+        ],
+        [
+          "P(X=0)=1/2, P(X=12)=1/2; E[X]=?",
+          6
+        ],
+        [
+          "P(X=0)=1/2, P(X=14)=1/2; E[X]=?",
+          7
+        ],
+        [
+          "P(X=0)=1/2, P(X=16)=1/2; E[X]=?",
+          8
+        ],
+        [
+          "P(X=0)=1/2, P(X=18)=1/2; E[X]=?",
+          9
+        ],
+        [
+          "P(X=0)=1/2, P(X=20)=1/2; E[X]=?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Statistical estimation",
+      "example": "Standard error = σ/√n",
+      "bodyEn": "Increasing sample size reduces standard error.",
+      "bodyKo": "표본 크기가 커지면 표준오차가 작아집니다.",
+      "questions": [
+        [
+          "σ=2, n=4; σ/√n=?",
+          1
+        ],
+        [
+          "σ=4, n=4; σ/√n=?",
+          2
+        ],
+        [
+          "σ=6, n=4; σ/√n=?",
+          3
+        ],
+        [
+          "σ=8, n=4; σ/√n=?",
+          4
+        ],
+        [
+          "σ=10, n=4; σ/√n=?",
+          5
+        ],
+        [
+          "σ=12, n=4; σ/√n=?",
+          6
+        ],
+        [
+          "σ=14, n=4; σ/√n=?",
+          7
+        ],
+        [
+          "σ=16, n=4; σ/√n=?",
+          8
+        ],
+        [
+          "σ=18, n=4; σ/√n=?",
+          9
+        ],
+        [
+          "σ=20, n=4; σ/√n=?",
+          10
+        ]
+      ]
+    },
+    {
+      "en": "Vectors and spatial geometry",
+      "example": "(a,b)·(c,d)=ac+bd",
+      "bodyEn": "The dot product relates vector lengths and their included angle.",
+      "bodyKo": "내적은 벡터의 길이와 두 벡터 사이의 각을 연결합니다.",
+      "questions": [
+        [
+          "(1,2)·(3,1)=?",
+          5
+        ],
+        [
+          "(2,2)·(3,1)=?",
+          8
+        ],
+        [
+          "(3,2)·(3,1)=?",
+          11
+        ],
+        [
+          "(4,2)·(3,1)=?",
+          14
+        ],
+        [
+          "(5,2)·(3,1)=?",
+          17
+        ],
+        [
+          "(6,2)·(3,1)=?",
+          20
+        ],
+        [
+          "(7,2)·(3,1)=?",
+          23
+        ],
+        [
+          "(8,2)·(3,1)=?",
+          26
+        ],
+        [
+          "(9,2)·(3,1)=?",
+          29
+        ],
+        [
+          "(10,2)·(3,1)=?",
+          32
+        ]
+      ]
+    }
+  ]
+}
