@@ -1,3 +1,4 @@
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/grammar/")({
 
 function GrammarPage() {
   const { t, data, isDone } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const [level, setLevel] = useState<Cefr>("a1");
   const lang = getLanguage(data.active);
   if (!lang) {
@@ -40,7 +42,7 @@ function GrammarPage() {
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-extrabold">{lang.flag} {langName(lang, data.ui)}</span>
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-extrabold">{t("wordOrder")}: {gr.order}</span>
       </div>
-      <p className="mt-1 text-sm font-bold text-muted-foreground">CEFR · {GRAMMAR_LESSONS_PER_LEVEL} 레슨 · 개념 10개 · 퀴즈 {QUIZ_SIZE}문제</p>
+      <p className="mt-1 text-sm font-bold text-muted-foreground">{c("grMeta", { n: GRAMMAR_LESSONS_PER_LEVEL, q: QUIZ_SIZE })}</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {CEFR.map((lv) => (
@@ -62,8 +64,8 @@ function GrammarPage() {
             >
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary font-display text-xl font-extrabold">{n}</span>
               <div>
-                <p className="text-xs font-extrabold text-muted-foreground">{level.toUpperCase()} · 문법</p>
-                <p className="font-display font-extrabold">문법 레슨 {n}</p>
+                <p className="text-xs font-extrabold text-muted-foreground">{level.toUpperCase()} · {c("curGrammar")}</p>
+                <p className="font-display font-extrabold">{c("grLesson", { n })}</p>
               </div>
               <span className="ml-auto">{done ? "✅" : "▶"}</span>
             </Link>

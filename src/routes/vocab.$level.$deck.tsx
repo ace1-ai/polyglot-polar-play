@@ -1,3 +1,4 @@
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/vocab/$level/$deck")({
 function Deck() {
   const { level, deck } = Route.useParams();
   const { data } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const lang = getLanguage(data.active);
   const fetchDeck = useServerFn(getVocabDeck);
   const q = useQuery({
@@ -51,16 +53,16 @@ function Deck() {
   return (
     <main className="mx-auto max-w-xl px-4 pb-16">
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <Link to="/vocab" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← 단어장</Link>
-        <span className="font-extrabold">{lang?.flag} {lang ? langName(lang, data.ui) : ""} · {level.toUpperCase()} · 세트 {deck}</span>
+        <Link to="/vocab" className="btn-pop border-2 border-border bg-card px-4 py-2 text-sm">← {c("curVocab")}</Link>
+        <span className="font-extrabold">{lang?.flag} {lang ? langName(lang, data.ui) : ""} · {level.toUpperCase()} · {c("vcSet", { n: deck })}</span>
       </div>
       {!q.data?.value ? (
         <div className="mt-4"><Loading error={q.data?.error} /></div>
       ) : list.length === 0 ? (
         <div className="mt-6 card-pop p-8 text-center">
           <p className="text-5xl">🏆</p>
-          <p className="mt-2 font-display text-2xl font-extrabold">모든 단어를 외웠어요!</p>
-          <button onClick={() => { setOnlyUnknown(false); setKnown([]); setI(0); }} className="btn-pop mt-4 bg-primary px-5 py-3 text-primary-foreground">🔁 처음부터</button>
+          <p className="mt-2 font-display text-2xl font-extrabold">{c("vcAllDone")}</p>
+          <button onClick={() => { setOnlyUnknown(false); setKnown([]); setI(0); }} className="btn-pop mt-4 bg-primary px-5 py-3 text-primary-foreground">🔁 {c("vcRestart")}</button>
         </div>
       ) : (
         <>
@@ -75,7 +77,7 @@ function Deck() {
               <>
                 <p dir={lang?.rtl ? "rtl" : "ltr"} className="font-display text-4xl font-extrabold">{cur!.w.word}</p>
                 {cur!.w.roman && <p className="mt-2 font-bold text-muted-foreground">{cur!.w.roman}</p>}
-                <p className="mt-6 text-xs font-bold text-muted-foreground">탭해서 뜻 보기 👆</p>
+                <p className="mt-6 text-xs font-bold text-muted-foreground">{c("vcTap")} 👆</p>
               </>
             ) : (
               <>
@@ -90,11 +92,11 @@ function Deck() {
             <button onClick={() => go(1)} className="btn-pop border-2 border-border bg-card py-3">▶</button>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <button onClick={() => mark(false)} className="btn-pop bg-destructive/20 py-3 font-extrabold">🤔 모르겠어요</button>
-            <button onClick={() => mark(true)} className="btn-pop bg-success/25 py-3 font-extrabold">😎 알아요</button>
+            <button onClick={() => mark(false)} className="btn-pop bg-destructive/20 py-3 font-extrabold">🤔 {c("vcUnknown")}</button>
+            <button onClick={() => mark(true)} className="btn-pop bg-success/25 py-3 font-extrabold">😎 {c("vcKnown")}</button>
           </div>
           <button onClick={() => { setOnlyUnknown((v) => !v); setI(0); setFlip(false); }} className="btn-pop mt-2 w-full border-2 border-border bg-card py-3 text-sm">
-            {onlyUnknown ? "📚 전체 카드 보기" : "🎯 모르는 단어만 복습"}
+            {onlyUnknown ? c("vcAll") : c("vcReviewUnknown")}
           </button>
         </>
       )}

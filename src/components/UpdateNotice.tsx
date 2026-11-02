@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import img from "@/assets/notice-boxes.jpg";
 
 // 업데이트할 때마다 VERSION과 내용을 바꾸면 다시 공지가 떠요.
-const VERSION = "2026-11-01-boxes";
+const VERSION = "2026-11-02-lessons-boxes";
 const HIDE_KEY = "polalingo.noticeHide";
 
 export function UpdateNotice() {
@@ -43,6 +43,7 @@ export function UpdateNotice() {
             <li>🎟️ 레슨 3개 또는 3일 연속 출석 → 티켓 1장</li>
             <li>🛡️ 중복 당첨 시 연속학습 방어권 지급</li>
             <li>💾 로그인 모드 저장 O · 게스트 모드 저장 X</li>
+            <li>📚 수학·음악 기본 레슨과 10개 언어 메뉴 추가</li>
           </ul>
           <Link to="/boxes" onClick={() => setShow(false)} className="mt-4 block rounded-2xl bg-primary py-3 text-center text-lg font-extrabold text-primary-foreground">
             상자 열러 가기

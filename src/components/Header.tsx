@@ -9,7 +9,7 @@ import { heartbeat } from "@/lib/players.functions";
 import { registerVisit } from "@/lib/visitors.functions";
 
 export function Header() {
-  const { data, ready, t, setUi, setActive, setViews } = useApp();
+  const { data, ready, t, setUi, setActive, setViews, user, signOut } = useApp();
   const [openUi, setOpenUi] = useState(false);
   const [openLang, setOpenLang] = useState(false);
   const active = getLanguage(data.active);
@@ -84,8 +84,8 @@ export function Header() {
           <Link to="/views" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             👀 {t("views")}
           </Link>
-          <Link to="/africa" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
-            🌍 {t("africa")}
+          <Link to="/boxes" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
+            🎁 {data.ui === "ko" ? "상자 이벤트" : "Boxes"}
           </Link>
           <Link to="/shop" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🛒 {t("shop")}
@@ -101,7 +101,9 @@ export function Header() {
           </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Link to="/auth" className="btn-pop border-2 border-border bg-card px-3 py-2">{user ? "👤 " + (user.email || data.name) : data.ui === "ko" ? "👤 게스트 · 로그인" : "👤 Guest · Sign in"}</Link>
+          {user && <button onClick={() => void signOut()} className="btn-pop border-2 border-border bg-card px-3 py-2">{data.ui === "ko" ? "로그아웃" : "Sign out"}</button>}
           <span className="hidden rounded-full bg-gold/25 px-2.5 py-1 text-xs font-extrabold text-gold-foreground sm:inline">
             🔥 {data.streak} {t("days")}
           </span>

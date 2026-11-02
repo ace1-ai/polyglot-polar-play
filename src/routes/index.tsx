@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { UpdateNotice } from "@/components/UpdateNotice";
 import bear from "@/assets/bear.png";
 import { useApp } from "@/lib/app-state";
 import { getLanguage, langName, LANGUAGES, PHRASE_KEYS, UNITS } from "@/lib/languages";
@@ -27,7 +28,7 @@ function Home() {
     { to: "/learn" as const, icon: "🎮", title: t("chLearn"), desc: t("learnDesc"), tone: "bg-success/25" },
     { to: "/ranking" as const, icon: "🏆", title: t("chRank"), desc: t("rankDesc"), tone: "bg-gold/25" },
     { to: "/chat" as const, icon: "💬", title: t("chat"), desc: t("chatDesc"), tone: "bg-primary/15" },
-    { to: "/event" as const, icon: "🍂", title: t("eventTitle"), desc: t("eventDesc"), tone: "bg-gold/25" },
+    { to: "/boxes" as const, icon: "🎁", title: data.ui === "ko" ? "상자 이벤트" : "Boxes", desc: data.ui === "ko" ? "티켓으로 언어 뽑기" : "Unlock languages with tickets", tone: "bg-gold/25" },
     { to: "/save" as const, icon: "💾", title: t("shareSaveTitle"), desc: t("shareSaveDesc"), tone: "bg-success/25" },
     { to: "/contact" as const, icon: "✉️", title: t("contactTitle"), desc: t("contactDesc"), tone: "bg-secondary" },
     { to: "/creator" as const, icon: "🛠️", title: t("creatorTitle"), desc: t("creatorDesc"), tone: "bg-accent/25" },
@@ -35,6 +36,7 @@ function Home() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-16">
+      <UpdateNotice />
       <section className="mt-6 card-pop overflow-hidden">
         <div className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:p-8">
           <img src={bear} alt="폴라링고 북극곰 마스코트 로" width={1024} height={1024} className="h-44 w-44 animate-float drop-shadow-xl" />

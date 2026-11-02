@@ -1,3 +1,5 @@
+import { useApp } from "@/lib/app-state";
+import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { MATH_GRADES } from "@/lib/curriculum";
@@ -18,17 +20,19 @@ export const Route = createFileRoute("/math/")({
 });
 
 function MathHub() {
+  const { data } = useApp();
+  const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const [grade, setGrade] = useState<string>("m1");
   const { done } = useDoneSet("polalingo-math");
   const g = MATH_GRADES.find((x) => x.id === grade)!;
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16">
-      <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">➗ 수학</h1>
-      <p className="mt-1 text-sm font-bold text-muted-foreground">단원마다 핵심 개념 10개 + 문제 10개</p>
+      <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">➗ {c("curMath")}</h1>
+      <p className="mt-1 text-sm font-bold text-muted-foreground">{c("mathSub")}</p>
       <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
         {MATH_GRADES.map((x) => (
           <button key={x.id} onClick={() => setGrade(x.id)} className={`btn-pop border-2 px-3 py-3 text-lg font-display font-extrabold ${grade === x.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
-            {x.ko}
+            {c("grade_" + x.id)}
           </button>
         ))}
       </div>
