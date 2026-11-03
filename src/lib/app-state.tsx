@@ -250,18 +250,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
     writeOut(next);
   }, [writeOut]);
 
-  const tickets = ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed;
+  const tickets = data.creator ? 9999 : ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed;
 
   const openBox = useCallback(
     (id: string) => {
       const box = BOXES.find((b) => b.id === id);
       if (!box || !isBoxOpen(box, dayStr())) return null;
-      if (ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed <= 0) return null;
+      // 제작자 모드: 티켓 없이 무제한 개봉
+      if (!data.creator && ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed <= 0) return null;
       const code = rollBox(box, Math.random());
       const dup = data.unlocked.includes(code);
       persist({
         ...data,
-        ticketsUsed: data.ticketsUsed + 1,
+        ticketsUsed: data.creator ? data.ticketsUsed : data.ticketsUsed + 1,
         shields: dup ? data.shields + 1 : data.shields,
         unlocked: dup ? data.unlocked : [...data.unlocked, code],
       });

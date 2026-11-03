@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getLanguage } from "./languages";
 import { offlineGrammar, offlineVocab } from "./offline";
+import { offlineMath, offlineMusic } from "./offline-subjects";
 import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, type LessonContent, type Word } from "./curriculum";
 
 const UI_NAMES: Record<string, string> = {
@@ -137,28 +138,30 @@ For each: "word" in native script, "roman" (romanization only if non-Latin scrip
   }, () => offlineVocab(lang, level, deck, ui));
 }
 
-export async function loadMath(grade: string, idx: number) {
+export async function loadMath(grade: string, idx: number, ui = "ko") {
   const g = MATH_GRADES.find((x) => x.id === grade);
   const unit = g?.units[idx];
   if (!g || !unit) throw new Error("Not found");
-  return cached(`m1:${grade}:${idx}`, async () =>
+  return cached(`m1:${grade}:${idx}:${ui}`, async () =>
     cleanLesson(await callAi(
-      `한국 교육과정 ${g.ko} 수학 단원 "${unit}"을 가르치는 레슨을 한국어로 작성하세요.
+      `한국 교육과정 ${g.ko} 수학 단원 "${unit}"을 가르치는 레슨을 작성하세요. 모든 텍스트는 ${UI_NAMES[ui] ?? "Korean"}로 쓰세요.
 핵심 개념 10개(공식·정의·풀이 방법 포함)를 쉽게 설명하고, 개념 이해부터 응용까지 난이도가 점점 올라가는 문제 ${QUIZ_SIZE}개를 만드세요. 수식은 일반 텍스트(예: x^2, √2, ∫)로 쓰세요. 정답은 반드시 계산상 정확해야 합니다.
 ${LESSON_RULES}`,
       LESSON_SCHEMA,
     )),
+    () => offlineMath(grade, idx, ui),
   );
 }
 
-export async function loadMusic(id: string) {
+export async function loadMusic(id: string, ui = "ko") {
   const u = MUSIC_UNITS.find((x) => x.id === id);
   if (!u) throw new Error("Not found");
-  return cached(`mu1:${id}`, async () =>
+  return cached(`mu1:${id}:${ui}`, async () =>
     cleanLesson(await callAi(
-      `힙합 음악 아카데미의 레슨 "${u.ko}"를 한국어로 작성하세요. 한국 힙합과 해외 힙합의 실제 아티스트·곡·앨범 사례와 힙합 작곡(비트메이킹, 작사, 플로우) 실전 팁을 포함하세요.
+      `힙합 음악 아카데미의 레슨 "${u.ko}"를 작성하세요. 모든 텍스트는 ${UI_NAMES[ui] ?? "Korean"}로 쓰세요. 한국 힙합과 해외 힙합의 실제 아티스트·곡·앨범 사례와 힙합 작곡(비트메이킹, 작사, 플로우) 실전 팁을 포함하세요.
 ${LESSON_RULES}`,
       LESSON_SCHEMA,
     )),
+    () => offlineMusic(id, ui),
   );
 }
