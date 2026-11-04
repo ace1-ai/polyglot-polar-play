@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useDoneSet } from "@/components/LessonView";
+import { useApp } from "@/lib/app-state";
+import { curriculumText } from "@/lib/i18n-curriculum";
 
 export const Route = createFileRoute("/gomoku")({
   head: () => ({
@@ -57,12 +59,60 @@ function scoreAt(b: Cell[], i: number, p: Cell) {
   return s;
 }
 
-function aiMove(b: Cell[]) {
-  let best = -1, bestS = -1;
+export type Level = "easy" | "normal" | "hard" | "expert";
+const LEVEL_NAMES: Record<Level, Record<string, string>> = {
+  easy: { ko: "하", en: "Easy", zh: "简单", ja: "初級", es: "Fácil", de: "Leicht", fr: "Facile", ru: "Лёгкий", ar: "سهل", id: "Mudah" },
+  normal: { ko: "중", en: "Normal", zh: "普通", ja: "中級", es: "Normal", de: "Mittel", fr: "Normal", ru: "Средний", ar: "متوسط", id: "Sedang" },
+  hard: { ko: "상", en: "Hard", zh: "困难", ja: "上級", es: "Difícil", de: "Schwer", fr: "Difficile", ru: "Сложный", ar: "صعب", id: "Sulit" },
+  expert: { ko: "최상", en: "Expert", zh: "大师", ja: "最上級", es: "Experto", de: "Meister", fr: "Expert", ru: "Эксперт", ar: "خبير", id: "Ahli" },
+};
+
+const near = (b: Cell[], i: number) => {
+  const x = i % N, y = Math.floor(i / N);
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx >= 0 && ny >= 0 && nx < N && ny < N && b[ny * N + nx]) return true;
+  }
+  return false;
+};
+
+function ranked(b: Cell[], me: Cell, atk: number, def: number) {
+  const opp: Cell = me === 2 ? 1 : 2;
+  const list: { i: number; s: number }[] = [];
+  const empty = b.every((c) => c === 0);
   for (let i = 0; i < N * N; i++) {
-    if (b[i]) continue;
-    const s = scoreAt(b, i, 2) * 1.1 + scoreAt(b, i, 1) + (7 - Math.max(Math.abs((i % N) - 7), Math.abs(Math.floor(i / N) - 7))) * 0.1;
-    if (s > bestS) { bestS = s; best = i; }
+    if (b[i] || (!empty && !near(b, i))) continue;
+    const s = scoreAt(b, i, me) * atk + scoreAt(b, i, opp) * def + (7 - Math.max(Math.abs((i % N) - 7), Math.abs(Math.floor(i / N) - 7))) * 0.1;
+    list.push({ i, s });
+  }
+  return list.sort((a, z) => z.s - a.s);
+}
+
+function aiMove(b: Cell[], level: Level) {
+  if (level === "easy") {
+    const r = ranked(b, 2, 1, 0.3);
+    if (r[0] && r[0].s >= 100000) return r[0].i;
+    const top = r.slice(0, 8);
+    return top[Math.floor(Math.random() * top.length)]?.i ?? -1;
+  }
+  if (level === "normal") {
+    const r = ranked(b, 2, 1, 0.7).slice(0, 3);
+    return (Math.random() < 0.7 ? r[0] : r[Math.floor(Math.random() * r.length)])?.i ?? -1;
+  }
+  const r = ranked(b, 2, 1.1, 1);
+  if (level === "hard" || !r[0] || r[0].s >= 10000) return r[0]?.i ?? -1;
+  // 최상: 후보 10수를 두고 상대의 최선 응수까지 읽어 평가 (2수 앞 읽기)
+  let best = r[0].i, bestV = -Infinity;
+  for (const c of r.slice(0, 10)) {
+    const nb = [...b]; nb[c.i] = 2;
+    const reply = ranked(nb, 1, 1.1, 1)[0];
+    let v = c.s;
+    if (reply) {
+      const nb2 = [...nb]; nb2[reply.i] = 1;
+      const mine = ranked(nb2, 2, 1.1, 1)[0];
+      v = c.s - reply.s * 0.9 + (mine?.s ?? 0) * 0.5;
+    }
+    if (v > bestV) { bestV = v; best = c.i; }
   }
   return best;
 }
@@ -75,13 +125,16 @@ function Gomoku() {
   const [winner, setWinner] = useState<Cell>(0);
   const [last, setLast] = useState(-1);
   const [record, setRecord] = useState({ w: 0, l: 0 });
+  const [level, setLevel] = useState<Level>("normal");
+  const { data } = useApp();
+  const c = (k: string, v: Record<string, string | number> = {}) => curriculumText(data.ui, k, v);
 
   const play = (i: number) => {
     if (board[i] || winner) return;
     const b = [...board];
     b[i] = 1;
     if (wins(b, i, 1)) { setBoard(b); setLast(i); setWinner(1); setRecord((r) => ({ ...r, w: r.w + 1 })); return; }
-    const m = aiMove(b);
+    const m = aiMove(b, level);
     if (m < 0) { setBoard(b); return; }
     b[m] = 2;
     setBoard(b);
@@ -93,11 +146,11 @@ function Gomoku() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 pb-16">
-      <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">⚫ 오목</h1>
+      <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">⚫ {c("curGomoku")}</h1>
       <div className="mt-4 grid grid-cols-2 gap-2">
         {(["lesson", "game"] as const).map((k) => (
           <button key={k} onClick={() => setTab(k)} className={`btn-pop border-2 py-3 text-lg ${tab === k ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
-            {k === "lesson" ? `📖 레슨 ${done.length}/${LESSONS.length}` : "🎮 AI 대국"}
+            {k === "lesson" ? `📖 ${c("gmLesson")} ${done.length}/${LESSONS.length}` : `🎮 ${c("gmGame")}`}
           </button>
         ))}
       </div>
@@ -119,18 +172,25 @@ function Gomoku() {
               onClick={() => { mark(String(li)); if (li + 1 < LESSONS.length) setLi(li + 1); else setTab("game"); }}
               className="btn-pop mt-4 w-full bg-primary py-3 text-primary-foreground"
             >
-              {li + 1 < LESSONS.length ? "이해했어요! 다음 ▶" : "🎮 이제 대국하러 가기"}
+              {li + 1 < LESSONS.length ? `${c("gmNext")} ▶` : `🎮 ${c("gmGo")}`}
             </button>
           </div>
         </div>
       ) : (
         <div className="mt-4">
+          <div className="mb-3 grid grid-cols-4 gap-2">
+            {(Object.keys(LEVEL_NAMES) as Level[]).map((lv) => (
+              <button key={lv} onClick={() => { setLevel(lv); reset(); }} className={`btn-pop border-2 py-3 text-lg ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+                {LEVEL_NAMES[lv][data.ui] ?? LEVEL_NAMES[lv].en}
+              </button>
+            ))}
+          </div>
           <div className="flex items-center justify-between text-sm font-extrabold">
-            <span>⚫ 나 vs ⚪ 북극곰 AI</span>
-            <span>🏆 {record.w}승 {record.l}패</span>
+            <span>⚫ {c("gmVs")}</span>
+            <span>🏆 {c("gmRecord", { w: record.w, l: record.l })}</span>
           </div>
           {winner !== 0 && (
-            <p className="mt-2 rounded-xl bg-success/20 p-3 text-center font-extrabold">{winner === 1 ? "🎉 승리했어요!" : "🐻‍❄️ AI가 이겼어요. 다시 도전!"}</p>
+            <p className="mt-2 rounded-xl bg-success/20 p-3 text-center font-extrabold">{winner === 1 ? `🎉 ${c("gmWin")}` : `🐻‍❄️ ${c("gmLose")}`}</p>
           )}
           <div className="mt-2 grid aspect-square w-full rounded-xl border-2 border-border bg-gold/30 p-1" style={{ gridTemplateColumns: `repeat(${N}, 1fr)` }}>
             {board.map((c, i) => (
@@ -141,7 +201,7 @@ function Gomoku() {
               </button>
             ))}
           </div>
-          <button onClick={reset} className="btn-pop mt-3 w-full border-2 border-border bg-card py-3">🔁 새 게임</button>
+          <button onClick={reset} className="btn-pop mt-3 w-full border-2 border-border bg-card py-3">🔁 {c("gmNew")}</button>
         </div>
       )}
     </main>
