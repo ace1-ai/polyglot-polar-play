@@ -1,7 +1,7 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, rollBox, ticketsEarned } from "./boxes";
+import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, parseBoost, rollBox, ticketsEarned } from "./boxes";
 import { STRINGS, MEANINGS, RTL_UI, UI_LANGS, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
@@ -49,6 +49,8 @@ export type SaveData = {
   attendTickets: number;
   ticketsUsed: number;
   shields: number; // 연속학습 방어권
+  boostMult?: number;
+  boostUntil?: number; // ms timestamp
 };
 
 const DEFAULTS: SaveData = {
@@ -259,10 +261,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // 제작자 모드: 티켓 없이 무제한 개봉
       if (!data.creator && ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed <= 0) return null;
       const code = rollBox(box, Math.random());
+      const ticketsUsed = data.creator ? data.ticketsUsed : data.ticketsUsed + 1;
+      const boost = parseBoost(code);
+      if (boost) {
+        const now = Date.now();
+        const sameActive = (data.boostUntil ?? 0) > now && data.boostMult === boost.mult;
+        const base = sameActive ? data.boostUntil! : now;
+        const keep = (data.boostUntil ?? 0) > now && (data.boostMult ?? 1) > boost.mult;
+        persist({ ...data, ticketsUsed, ...(keep ? {} : { boostMult: boost.mult, boostUntil: base + boost.days * 86400000 }) });
+        return { code, dup: false };
+      }
+      if (code === "shield") {
+        persist({ ...data, ticketsUsed, shields: data.shields + 1 });
+        return { code, dup: false };
+      }
       const dup = data.unlocked.includes(code);
       persist({
         ...data,
-        ticketsUsed: data.creator ? data.ticketsUsed : data.ticketsUsed + 1,
+        ticketsUsed,
         shields: dup ? data.shields + 1 : data.shields,
         unlocked: dup ? data.unlocked : [...data.unlocked, code],
       });
@@ -321,7 +337,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       persist({
         ...data,
         done,
-        xp: data.xp + xp + missionBonus,
+        xp: data.xp + xp * ((data.boostUntil ?? 0) > Date.now() ? (data.boostMult ?? 1) : 1) + missionBonus,
         streak,
         lastDay: td,
         missionDay: td,

@@ -1,7 +1,7 @@
 // 🎁 상자(가챠) 이벤트: 티켓 1장 = 상자 1회 개봉. 중복 당첨 시 연속학습 방어권 지급.
 export type BoxItem = { code: string; pct: number };
 export type BoxDef = {
-  id: "africa" | "baltic";
+  id: "africa" | "baltic" | "celtic" | "americas";
   icon: string;
   ko: string;
   en: string;
@@ -42,7 +42,39 @@ export const BOXES: BoxDef[] = [
       { code: "fi", pct: 10 },
     ],
   },
+  {
+    id: "celtic",
+    icon: "☘️",
+    ko: "켈트·이베리아 상자 (영구)",
+    en: "Celtic & Iberia Box (Permanent)",
+    items: [
+      { code: "xp2:1", pct: 35 },
+      { code: "xp3:1", pct: 35 },
+      { code: "gl", pct: 12 },
+      { code: "cy", pct: 12 },
+      { code: "gd", pct: 6 },
+    ],
+  },
+  {
+    id: "americas",
+    icon: "🦙",
+    ko: "아메리카 원주민 상자 (영구)",
+    en: "Indigenous Americas Box (Permanent)",
+    items: [
+      { code: "xp2:2", pct: 35 },
+      { code: "xp3:2", pct: 35 },
+      { code: "nv", pct: 12 },
+      { code: "qu", pct: 12 },
+      { code: "shield", pct: 6 },
+    ],
+  },
 ];
+
+/** "xp3:2" → { mult: 3, days: 2 } */
+export const parseBoost = (code: string) => {
+  const m = /^xp(\d):(\d)$/.exec(code);
+  return m ? { mult: Number(m[1]), days: Number(m[2]) } : null;
+};
 
 export const LESSONS_PER_TICKET = 3;
 export const ATTEND_DAYS_PER_TICKET = 3;
