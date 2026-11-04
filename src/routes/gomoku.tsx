@@ -181,7 +181,7 @@ function Gomoku() {
           <div className="mb-3 grid grid-cols-4 gap-2">
             {(Object.keys(LEVEL_NAMES) as Level[]).map((lv) => (
               <button key={lv} onClick={() => { setLevel(lv); reset(); }} className={`btn-pop border-2 py-3 text-lg ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
-                {LEVEL_NAMES[lv][data.ui] ?? LEVEL_NAMES[lv].en}
+                {LEVEL_NAMES[lv][data.ui] ?? LEVEL_NAMES[lv]["en"]}
               </button>
             ))}
           </div>
