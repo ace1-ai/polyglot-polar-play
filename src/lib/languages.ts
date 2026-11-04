@@ -20,6 +20,11 @@ export type Language = {
 };
 
 const RAW: Record<string, string[]> = {
+  gl: ["Ola","Grazas","Si","Non","Por favor","Desculpe","Canto custa?","Onde está o baño?","Axuda!","Adeus","Auga","Está moi bo"],
+  cy: ["Helo","Diolch","Ie","Na","Os gwelwch yn dda","Mae'n ddrwg gen i","Faint yw e?","Ble mae'r toiled?","Help!","Hwyl fawr","Dŵr","Blasus iawn"],
+  gd: ["Halò","Tapadh leat","Tha","Chan eil","Mas e do thoil e","Tha mi duilich","Dè a' phrìs?","Càite a bheil an taigh-beag?","Cuidich mi!","Mar sin leat","Uisge","Blasta"],
+  nv: ["Yáʼátʼééh","Ahéheeʼ","Aooʼ","Dooda","T'áá shǫǫdí","Shą́ą́ʼ","Díkwíí bááh ílį́?","Háádéé chʼąąʼ?","Shíká anilyeed!","Hágoónee'","Tó","Łikan"],
+  qu: ["Allillanchu","Sulpayki","Arí","Manam","Allichu","Pampachaway","Hayk'atac?","Maypim hisp'ana wasi?","Yanapay!","Tupananchikkama","Yaku","Misk'im"],
   hing: ["Hello ji","Thank you yaar","Haan","Nahi","Please na","Sorry yaar","Kitne ka hai?","Washroom kahan hai?","Help karo!","Bye, phir milte hain","Paani","Bahut tasty hai"],
   kl: ["Aluu","Qujanaq","Aap","Naagga","Qinnuigaanga","Utoqqatserpunga","Qanoq akeqarpa?","Anartarfik sumiippa?","Ikiunnga!","Baaj","Imeq","Mamarpoq"],
   fi: ["Hei","Kiitos","Kyllä","Ei","Ole hyvä","Anteeksi","Paljonko se maksaa?","Missä on vessa?","Apua!","Näkemiin","Vesi","Herkullista"],
@@ -126,6 +131,11 @@ type Meta = { flag: string; native: string; ko: string; en: string; zh: string; 
 
 // Extra travel vocabulary: airport, station, ticket, taxi, hotel, wifi, menu, bill, doctor, police, left, right
 const RAW2: Record<string, string[]> = {
+  gl: ["Aeroporto","Estación","Billete","Taxi","Hotel","Wi-Fi","Menú","A conta","Médico","Policía","Esquerda","Dereita"],
+  cy: ["Maes awyr","Gorsaf","Tocyn","Tacsi","Gwesty","Wi-Fi","Bwydlen","Y bil","Meddyg","Heddlu","Chwith","De"],
+  gd: ["Port-adhair","Stèisean","Tiogaid","Tagsaidh","Taigh-òsta","Wi-Fi","Clàr-bìdh","An cunntas","Dotair","Poileas","Clì","Deas"],
+  nv: ["Chidí naatʼaʼí haazbaaʼ","Kooʼ naʼałbąąsii","Naaltsoos","Chidí","Kin","Wi-Fi","Chʼiyáán","Béeso","Azeeʼííʼlíní","Siláo","Nishʼnáájí","Nishnáájí"],
+  qu: ["Antanka pampa","Estación","Boleto","Taxi","Samana wasi","Wi-Fi","Mikhuy","Cuenta","Hampiq","Policía","Lloq'e","Paña"],
   hing: ["Airport","Station","Ticket","Taxi","Hotel","Wi-Fi","Menu","Bill de do","Doctor","Police","Left side","Right side"],
   kl: ["Mittarfik","Unittarfik","Billetsi","Taxa","Hotelli","Wi-Fi","Nerisassat allattorsimaffiat","Akiligassaq","Nakorsaq","Politiit","Saamerleq","Talerperleq"],
   fi: ["Lentokenttä","Asema","Lippu","Taksi","Hotelli","Wi-Fi","Ruokalista","Lasku","Lääkäri","Poliisi","Vasen","Oikea"],
@@ -229,6 +239,11 @@ const RAW2: Record<string, string[]> = {
 };
 
 const META: Record<string, Meta> = {
+  gl: { flag: "🇪🇸", native: "Galego", ko: "갈리시아어", en: "Galician", zh: "加利西亚语", ja: "ガリシア語", speech: "gl-ES" },
+  cy: { flag: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", native: "Cymraeg", ko: "웨일스어", en: "Welsh", zh: "威尔士语", ja: "ウェールズ語", speech: "cy-GB" },
+  gd: { flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", native: "Gàidhlig", ko: "스코틀랜드 게일어", en: "Scottish Gaelic", zh: "苏格兰盖尔语", ja: "スコットランド・ゲール語", speech: "gd-GB" },
+  nv: { flag: "🇺🇸", native: "Diné bizaad", ko: "나바호어", en: "Navajo", zh: "纳瓦霍语", ja: "ナバホ語" },
+  qu: { flag: "🇵🇪", native: "Runasimi", ko: "케추아어", en: "Quechua", zh: "克丘亚语", ja: "ケチュア語", speech: "qu-PE" },
   am: { flag: "🇪🇹", native: "አማርኛ", ko: "암하라어", en: "Amharic", zh: "阿姆哈拉语", ja: "アムハラ語" },
   so: { flag: "🇸🇴", native: "Soomaali", ko: "소말리어", en: "Somali", zh: "索马里语", ja: "ソマリ語" },
   ti: { flag: "🇪🇷", native: "ትግርኛ", ko: "티그리냐어", en: "Tigrinya", zh: "提格利尼亚语", ja: "ティグリニャ語" },
