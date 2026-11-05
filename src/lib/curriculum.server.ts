@@ -2,7 +2,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getLanguage } from "./languages";
 import { offlineGrammar, offlineVocab } from "./offline";
 import { offlineMath, offlineMusic } from "./offline-subjects";
-import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, type LessonContent, type Word } from "./curriculum";
+import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, vocabTheme, type LessonContent, type Word } from "./curriculum";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese", ar: "Arabic",
@@ -124,10 +124,10 @@ export async function loadVocab(lang: string, level: string, deck: number, ui: s
   const l = getLanguage(lang);
   if (!l) throw new Error("Not found");
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`v1:${lang}:${level}:${deck}:${ui}`, async () => {
+  return cached(`v2:${lang}:${level}:${deck}:${ui}`, async () => {
     const r = (await callAi(
       `Create vocabulary flashcard deck ${deck} for CEFR ${level.toUpperCase()} learners of ${l.names["en"]} (native: ${l.native}).
-Give exactly ${WORDS_PER_DECK} useful, distinct words typical of ${level.toUpperCase()} level; deck ${deck} should cover a different theme than other decks (e.g. deck 1 everyday, 2 people, 3 places, 4 actions, 5 descriptions, 6 abstract).
+Give exactly ${WORDS_PER_DECK} useful, distinct words typical of ${level.toUpperCase()} level; the theme of deck ${deck} is "${vocabTheme(level, deck, "en")}"; every word must fit this theme and the ${level.toUpperCase()} difficulty.
 For each: "word" in native script, "roman" (romanization only if non-Latin script, else ""), "meaning" in ${out}, "example" a short sentence in ${l.names["en"]}.`,
       WORD_SCHEMA,
     )) as { words?: Word[] };

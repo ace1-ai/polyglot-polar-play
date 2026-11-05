@@ -6,7 +6,21 @@ export const GRAMMAR_LESSONS_PER_LEVEL = 10;
 export const QUIZ_SIZE = 10;
 
 /** Number of 20-word flashcard decks per level (more words at the core levels). */
-export const VOCAB_DECKS: Record<Cefr, number> = { a1: 5, a2: 5, b1: 6, b2: 6, c1: 4, c2: 4 };
+export const VOCAB_DECKS: Record<Cefr, number> = { a1: 10, a2: 10, b1: 10, b2: 10, c1: 10, c2: 10 };
+
+/** Level-appropriate theme of each vocabulary deck: [ko, en]. */
+export const VOCAB_THEMES: Record<Cefr, [string, string][]> = {
+  a1: [["인사·기본 표현", "Greetings & basics"], ["숫자·돈", "Numbers & money"], ["가족·사람", "Family & people"], ["음식·음료", "Food & drinks"], ["색·옷", "Colours & clothes"], ["집·물건", "Home & objects"], ["시간·요일", "Time & days"], ["교통·장소", "Transport & places"], ["기본 동사", "Basic verbs"], ["기본 형용사", "Basic adjectives"]],
+  a2: [["여행·숙소", "Travel & lodging"], ["쇼핑", "Shopping"], ["날씨·계절", "Weather & seasons"], ["몸·건강", "Body & health"], ["일·학교", "Work & school"], ["취미·여가", "Hobbies & free time"], ["도시·방향", "City & directions"], ["감정", "Feelings"], ["일상 동사", "Daily-routine verbs"], ["빈도·시간 부사", "Frequency & time adverbs"]],
+  b1: [["여행 문제 해결", "Travel problems"], ["의료·약국", "Medical & pharmacy"], ["문화·축제", "Culture & festivals"], ["미디어·기술", "Media & technology"], ["자연·환경", "Nature & environment"], ["직업·경력", "Jobs & careers"], ["관계·성격", "Relationships & personality"], ["음식 문화", "Food culture"], ["의견 동사", "Opinion verbs"], ["연결어", "Linking words"]],
+  b2: [["사회 문제", "Social issues"], ["비즈니스", "Business"], ["뉴스·시사", "News & current affairs"], ["역사·전통", "History & tradition"], ["과학 기초", "Basic science"], ["협상·논쟁", "Negotiation & debate"], ["예술·엔터테인먼트", "Arts & entertainment"], ["추상 명사", "Abstract nouns"], ["구동사·관용 결합", "Collocations"], ["담화 표지", "Discourse markers"]],
+  c1: [["정치·법", "Politics & law"], ["경제·금융", "Economy & finance"], ["학술 어휘", "Academic vocabulary"], ["심리·감정 뉘앙스", "Psychology & nuance"], ["의학 심화", "Advanced medicine"], ["기술·혁신", "Tech & innovation"], ["예술 비평", "Art criticism"], ["격식 표현", "Formal register"], ["관용어", "Idioms"], ["고급 동사", "Advanced verbs"]],
+  c2: [["문학 어휘", "Literary vocabulary"], ["철학·사상", "Philosophy & ideas"], ["외교", "Diplomacy"], ["속담·격언", "Proverbs & sayings"], ["유머·풍자", "Humour & satire"], ["전문 연구", "Specialist research"], ["방언·구어", "Dialect & slang"], ["수사 표현", "Rhetoric"], ["미묘한 동의어", "Subtle synonyms"], ["마스터 복습", "Master review"]],
+};
+export const vocabTheme = (level: string, deck: number, ui: string) => {
+  const t = VOCAB_THEMES[level as Cefr]?.[deck - 1];
+  return t ? (ui === "ko" ? t[0] : t[1]) : "";
+};
 export const WORDS_PER_DECK = 20;
 
 export type Concept = { title: string; body: string; example?: string };
