@@ -108,7 +108,7 @@ export async function loadGrammar(lang: string, level: string, n: number, ui: st
   const l = getLanguage(lang);
   if (!l) throw new Error("Not found");
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`g1:${lang}:${level}:${n}:${ui}`, async () =>
+  return cached(`g2:${lang}:${level}:${n}:${ui}`, async () =>
     cleanLesson(await callAi(
       `You are writing a CEFR grammar course for learners of ${l.names["en"]} (native: ${l.native}).
 This is grammar lesson ${n} of 10 for level ${level.toUpperCase()}. Choose the ${n}th most important core grammar topic of a standard ${level.toUpperCase()} syllabus for this language (lessons 1-10 must cover different topics in a logical order).
