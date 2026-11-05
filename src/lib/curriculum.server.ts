@@ -124,7 +124,7 @@ export async function loadVocab(lang: string, level: string, deck: number, ui: s
   const l = getLanguage(lang);
   if (!l) throw new Error("Not found");
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`v1:${lang}:${level}:${deck}:${ui}`, async () => {
+  return cached(`v2:${lang}:${level}:${deck}:${ui}`, async () => {
     const r = (await callAi(
       `Create vocabulary flashcard deck ${deck} for CEFR ${level.toUpperCase()} learners of ${l.names["en"]} (native: ${l.native}).
 Give exactly ${WORDS_PER_DECK} useful, distinct words typical of ${level.toUpperCase()} level; the theme of deck ${deck} is "${vocabTheme(level, deck, "en")}"; every word must fit this theme and the ${level.toUpperCase()} difficulty.
