@@ -18,7 +18,7 @@ export const getGrammarLesson = createServerFn({ method: "POST" })
   .handler(({ data }) => wrap(() => loadGrammar(data.lang, data.level, data.n, data.ui)));
 
 export const getVocabDeck = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => z.object({ lang: z.string().max(10), level, deck: z.number().int().min(1).max(6), ui }).parse(d))
+  .inputValidator((d: unknown) => z.object({ lang: z.string().max(10), level, deck: z.number().int().min(1).max(10), ui }).parse(d))
   .handler(({ data }) => wrap(() => loadVocab(data.lang, data.level, data.deck, data.ui)));
 
 export const getMathLesson = createServerFn({ method: "POST" })

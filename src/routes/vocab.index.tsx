@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
 import { getLanguage, langName } from "@/lib/languages";
-import { CEFR, VOCAB_DECKS, WORDS_PER_DECK, type Cefr } from "@/lib/curriculum";
+import { CEFR, VOCAB_DECKS, WORDS_PER_DECK, vocabTheme, type Cefr } from "@/lib/curriculum";
 
 export const Route = createFileRoute("/vocab/")({
   head: () => ({
@@ -51,7 +51,7 @@ function VocabHub() {
             <span className="text-3xl">🃏</span>
             <div>
               <p className="font-display text-lg font-extrabold">{c("vcSet", { n: d })}</p>
-              <p className="text-xs font-bold text-muted-foreground">{c("vcWords", { n: WORDS_PER_DECK })}</p>
+              <p className="text-xs font-bold text-muted-foreground">{vocabTheme(level, d, data.ui)} · {c("vcWords", { n: WORDS_PER_DECK })}</p>
             </div>
             <span className="ml-auto">▶</span>
           </Link>
