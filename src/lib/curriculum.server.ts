@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getLanguage } from "./languages";
+import { levelDeck } from "./level-content";
 import { offlineGrammar, offlineVocab } from "./offline";
 import { offlineMath, offlineMusic } from "./offline-subjects";
 import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, vocabTheme, type LessonContent, type Word } from "./curriculum";
@@ -123,6 +124,8 @@ ${LESSON_RULES}`,
 export async function loadVocab(lang: string, level: string, deck: number, ui: string): Promise<Word[]> {
   const l = getLanguage(lang);
   if (!l) throw new Error("Not found");
+  const hand = await levelDeck(lang, level, deck, ui);
+  if (hand) return hand;
   const out = UI_NAMES[ui] ?? "English";
   return cached(`v2:${lang}:${level}:${deck}:${ui}`, async () => {
     const r = (await callAi(

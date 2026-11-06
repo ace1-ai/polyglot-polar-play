@@ -2,6 +2,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getChapter, SENTENCES_PER_CHAPTER, type Sentence } from "./cefr";
 import { getLanguage } from "./languages";
 import { offlineChapter } from "./offline";
+import { levelChapter } from "./level-content";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese",
@@ -9,6 +10,8 @@ const UI_NAMES: Record<string, string> = {
 };
 
 export async function loadChapter(lang: string, chapterId: string, ui: string): Promise<Sentence[]> {
+  const hand = await levelChapter(lang, chapterId, ui);
+  if (hand) return hand;
   try {
     return await loadChapterAi(lang, chapterId, ui);
   } catch (e) {
