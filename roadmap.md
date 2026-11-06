@@ -8,3 +8,4 @@
 - [x] Creator mode opens boxes without tickets.
 - [x] Box page in 10 languages; Celtic & Americas boxes with XP boosts.
 - [x] Built-in grammar in 10 languages; [ ] built-in/math/music text in the 8 other subtitle languages (AI lessons already follow subtitle language).
+- [ ] Level-appropriate sentences/words in every lesson — curriculum topics done for all 60 lessons × 3; real content blocked on AI credits (gateway returns 402).
