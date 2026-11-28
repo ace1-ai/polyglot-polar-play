@@ -56,8 +56,8 @@ function LanguagesPage() {
                     <p className="truncate text-xs font-bold text-muted-foreground">🍂 {t("limited")} · {t("lockedHint")}</p>
                   </div>
                 </div>
-                <Link to="/event" className="btn-pop mt-3 block bg-gold px-3 py-2 text-center text-sm font-extrabold text-foreground">
-                  🔒 {t("event")}
+                <Link to="/boxes" className="btn-pop mt-3 block bg-gold px-3 py-2 text-center text-sm font-extrabold text-foreground">
+                  🎁 {data.ui === "ko" ? "상자로 해금하기" : "Unlock via Boxes"}
                 </Link>
               </div>
             );

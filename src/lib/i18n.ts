@@ -421,18 +421,3 @@ const EXTRA_STRINGS3: Partial<Record<UiLang, Dict>> = {
 };
 
 for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EXTRA_STRINGS3[lang.code]);
-
-// Event button labels
-const EVENT_LABELS: Record<UiLang, Dict> = {
-  ko: { views: "조회수", africa: "아프리카" },
-  en: { views: "Views", africa: "Africa" },
-  zh: { views: "浏览量", africa: "非洲" },
-  ja: { views: "閲覧数", africa: "アフリカ" },
-  ar: { views: "المشاهدات", africa: "أفريقيا" },
-  es: { views: "Visitas", africa: "África" },
-  de: { views: "Aufrufe", africa: "Afrika" },
-  fr: { views: "Vues", africa: "Afrique" },
-  ru: { views: "Просмотры", africa: "Африка", curriculum: "Программа" },
-  id: { views: "Kunjungan", africa: "Afrika", curriculum: "Kurikulum" },
-};
-for (const lang of UI_LANGS) Object.assign(STRINGS[lang.code], EVENT_LABELS[lang.code]);

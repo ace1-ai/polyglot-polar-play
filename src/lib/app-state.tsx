@@ -5,18 +5,7 @@ import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, parseBoost, rollBox, ticketsE
 import { STRINGS, MEANINGS, RTL_UI, UI_LANGS, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
-  CHECKIN_XP,
-  CHINA_LANGS,
-  EVENT_CHECKIN_GOAL,
-  LESSON_MISSION_XP,
   dayStr,
-  isChinaActive,
-  isEventActive,
-  AUTUMN_LESSON_REWARDS,
-  rewardFor,
-  BALTIC_GOAL,
-  balticRewardFor,
-  isBalticActive,
   isViewsActive,
   VIEW_REWARDS,
   AFRICA_CHECKIN_GOAL,
@@ -35,10 +24,7 @@ export type SaveData = {
   done: string[]; // "lang:unitId"
   name: string;
   playerId: string;
-  checkIns: string[]; // 출석한 날짜(YYYY-MM-DD), 중복 제외
-  missionDay: string; // 레슨 미션 보상을 받은 날짜
   unlocked: string[]; // 해금된 한정판 언어
-  balticDays: string[]; // 트리오 발트 이벤트 연속 출석 날짜(끊기면 리셋)
   creator: boolean; // 제작자 모드 (모든 한정판 해금)
   shop: string[]; // 상점에서 교환한 언어
   shared: boolean; // 공유 보상(투르크멘어) 수령
@@ -63,10 +49,7 @@ const DEFAULTS: SaveData = {
   done: [],
   name: "",
   playerId: "",
-  checkIns: [],
-  missionDay: "",
   unlocked: [],
-  balticDays: [],
   creator: false,
   shop: [],
   shared: false,
@@ -105,17 +88,12 @@ type Ctx = {
   completeUnit: (lang: string, unitId: string, xp: number) => void;
   isDone: (lang: string, unitId: string) => boolean;
   isUnlocked: (code: string) => boolean;
-  claimCheckIn: () => { ok: boolean; reward?: string };
-  claimBaltic: () => { ok: boolean; reward?: string; reset?: boolean };
-  balticCheckedToday: boolean;
   setCreator: (on: boolean) => void;
   shopTokens: number;
   claimShare: () => void;
   exportSave: () => string;
   importSave: (code: string) => boolean;
   buyShopLang: (code: string) => boolean;
-  checkedToday: boolean;
-  missionDoneToday: boolean;
   views: number;
   claimAfrica: () => boolean;
   setViews: (n: number) => void;
@@ -239,14 +217,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const persist = useCallback((raw: SaveData) => {
     const unlocked = [...raw.unlocked];
     for (const p of PASS_LANGS) if (raw.xp >= p.xp && !unlocked.includes(p.code)) unlocked.push(p.code);
-    if (isEventActive()) {
-      for (const a of AUTUMN_LESSON_REWARDS)
-        if (raw.done.length >= a.lessons && !unlocked.includes(a.code)) unlocked.push(a.code);
-    }
-    if (isChinaActive()) {
-      for (const c of CHINA_LANGS)
-        if (raw.done.length >= c.lessons && !unlocked.includes(c.code)) unlocked.push(c.code);
-    }
     const next: SaveData = { ...raw, unlocked };
     setData(next);
     writeOut(next);
@@ -333,51 +303,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
         streak = data.lastDay && dayDiff(data.lastDay, td) === 1 ? data.streak + 1 : 1;
       }
       if (streak === 0) streak = 1;
-      const missionBonus = data.missionDay === td ? 0 : LESSON_MISSION_XP;
       persist({
         ...data,
         done,
-        xp: data.xp + xp * ((data.boostUntil ?? 0) > Date.now() ? (data.boostMult ?? 1) : 1) + missionBonus,
+        xp: data.xp + xp * ((data.boostUntil ?? 0) > Date.now() ? (data.boostMult ?? 1) : 1),
         streak,
         lastDay: td,
-        missionDay: td,
       });
     },
     [data, persist],
   );
 
-  const claimCheckIn = useCallback(() => {
-    const td = dayStr();
-    if (!isEventActive(td)) return { ok: false };
-    if (data.checkIns.includes(td)) return { ok: false };
-    if (data.checkIns.length >= EVENT_CHECKIN_GOAL) return { ok: false };
-    const reward = rewardFor(data.checkIns.length);
-    const unlocked = reward && !data.unlocked.includes(reward) ? [...data.unlocked, reward] : data.unlocked;
-    persist({
-      ...data,
-      checkIns: [...data.checkIns, td],
-      xp: data.xp + CHECKIN_XP,
-      unlocked,
-    });
-    return reward ? { ok: true, reward } : { ok: true };
-  }, [data, persist]);
-
-  const claimBaltic = useCallback(() => {
-    const td = dayStr();
-    if (!isBalticActive(td)) return { ok: false };
-    if (data.balticDays.includes(td)) return { ok: false };
-    // 연속이 끊겼으면 오늘부터 1일차로 리셋
-    const last = data.balticDays[data.balticDays.length - 1];
-    const broken = !!last && dayDiff(last, td) !== 1;
-    const base = broken || data.balticDays.length >= BALTIC_GOAL ? [] : data.balticDays;
-    const days = [...base, td];
-    const reward = balticRewardFor(days.length - 1);
-    const unlocked = reward && !data.unlocked.includes(reward) ? [...data.unlocked, reward] : data.unlocked;
-    persist({ ...data, balticDays: days, unlocked });
-    return { ok: true, ...(reward ? { reward } : {}), ...(broken ? { reset: true } : {}) };
-  }, [data, persist]);
-
-  const claimAfrica = useCallback(() => {
+  const claimShare = useCallback(() => {
     const td = dayStr();
     const days = data.africaDays ?? [];
     if (days.includes(td) || days.length >= AFRICA_CHECKIN_GOAL) return false;
@@ -450,17 +387,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       completeUnit,
       isDone: (lang, unitId) => data.done.includes(`${lang}:${unitId}`),
       isUnlocked: (code) => data.creator || !isLimited(code) || data.unlocked.includes(code),
-      claimCheckIn,
-      claimBaltic,
       setCreator,
       shopTokens,
       buyShopLang,
       claimShare,
       exportSave,
       importSave,
-      balticCheckedToday: data.balticDays.includes(dayStr()),
-      checkedToday: data.checkIns.includes(dayStr()),
-      missionDoneToday: data.missionDay === dayStr(),
       views,
       setViews,
       claimAfrica,
@@ -469,7 +401,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       user,
       signOut,
     }),
-    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, claimCheckIn, claimBaltic, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
+    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
