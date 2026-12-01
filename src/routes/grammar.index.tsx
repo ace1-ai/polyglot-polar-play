@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useApp } from "@/lib/app-state";
 import { getLanguage, langName } from "@/lib/languages";
 import { getGrammar } from "@/lib/study";
+import { grammarTopic } from "@/lib/grammar-i18n";
+import { Button } from "@/components/ui/button";
 import { CEFR, GRAMMAR_LESSONS_PER_LEVEL, QUIZ_SIZE, type Cefr } from "@/lib/curriculum";
 
 export const Route = createFileRoute("/grammar/")({
@@ -46,9 +48,9 @@ function GrammarPage() {
 
       <div className="mt-5 flex flex-wrap gap-2">
         {CEFR.map((lv) => (
-          <button key={lv} onClick={() => setLevel(lv)} className={`btn-pop min-w-[3.5rem] flex-1 border-2 px-3 py-3 text-lg font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
+          <Button key={lv} onClick={() => setLevel(lv)} className={`btn-pop h-auto min-w-[3.5rem] flex-1 border-2 px-3 py-3 text-lg font-display font-extrabold ${level === lv ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}>
             {lv.toUpperCase()}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -63,9 +65,9 @@ function GrammarPage() {
               className={`card-pop flex items-center gap-3 p-4 ${done ? "border-success bg-success/10" : ""}`}
             >
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary font-display text-xl font-extrabold">{n}</span>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-extrabold text-muted-foreground">{level.toUpperCase()} · {c("curGrammar")}</p>
-                <p className="font-display font-extrabold">{c("grLesson", { n })}</p>
+                <p className="font-display font-extrabold">{grammarTopic(data.ui, level, n)}</p>
               </div>
               <span className="ml-auto">{done ? "✅" : "▶"}</span>
             </Link>

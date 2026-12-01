@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - CEFR level rules and per-lesson topics live only in src/lib/cefr-spec.json; runtime prompts and scripts/ read it, so lesson difficulty stays consistent everywhere.
+- Bundle rewards resolve through boxes.ts before progress is updated; this prevents partial unlocks and duplicate language entries.

@@ -1,7 +1,7 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, parseBoost, rollBox, ticketsEarned } from "./boxes";
+import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, languageReward, parseBoost, rollBox, ticketsEarned } from "./boxes";
 import { STRINGS, MEANINGS, RTL_UI, UI_LANGS, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
 import {
@@ -245,14 +245,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         persist({ ...data, ticketsUsed, shields: data.shields + 1 });
         return { code, dup: false };
       }
-      const dup = data.unlocked.includes(code);
+      const reward = languageReward(code, data.unlocked);
       persist({
         ...data,
         ticketsUsed,
-        shields: dup ? data.shields + 1 : data.shields,
-        unlocked: dup ? data.unlocked : [...data.unlocked, code],
+        shields: data.shields + reward.shields,
+        unlocked: reward.unlocked,
+        myLangs: [...new Set([...data.myLangs, ...reward.added])],
       });
-      return { code, dup };
+      return { code, dup: reward.dup };
     },
     [data, persist],
   );

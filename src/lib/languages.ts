@@ -417,6 +417,7 @@ export const SHARE_LANG = "tk";
 export const REFERRAL_LANG = "be";
 
 export const LIMITED_CODES: string[] = [
+  "gl", "qu", "nv", "cy",
   SHARE_LANG,
   "es419",
   "zu",

@@ -10,3 +10,8 @@
 - [x] Built-in grammar in 10 languages; [ ] built-in/math/music text in the 8 other subtitle languages (AI lessons already follow subtitle language).
 - [x] English: hand-written A1–C2 conversation (60×10) + vocab (60×20).
 - [x] All 105 languages: conversation/vocab/grammar generated on first open with fixed CEFR level rules and per-lesson topics (cefr-spec.json). User chose on-demand, no bulk pre-generation.
+
+# December curriculum and limited box update
+- [ ] Add a limited four-language bundle reward, probability table, and duplicate handling.
+- [ ] Replace repeated English offline grammar with topic-specific A1–C2 lessons and strengthen lesson quality checks.
+- [ ] Verify bundle opening and level-specific lessons; update the illustrated notice.

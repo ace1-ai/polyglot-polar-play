@@ -1,7 +1,7 @@
 // 🎁 상자(가챠) 이벤트: 티켓 1장 = 상자 1회 개봉. 중복 당첨 시 연속학습 방어권 지급.
 export type BoxItem = { code: string; pct: number };
 export type BoxDef = {
-  id: "africa" | "baltic" | "celtic" | "americas";
+  id: "africa" | "baltic" | "celtic" | "americas" | "heritage";
   icon: string;
   ko: string;
   en: string;
@@ -12,6 +12,15 @@ export type BoxDef = {
 };
 
 export const BOXES: BoxDef[] = [
+  {
+    id: "heritage",
+    icon: "🌐",
+    ko: "네 언어 한정판 상자",
+    en: "Four-language Limited Box",
+    start: "2026-12-01",
+    end: "2026-12-10",
+    items: [{ code: "heritage-bundle", pct: 100 }],
+  },
   {
     id: "africa",
     icon: "🌍",
@@ -50,9 +59,7 @@ export const BOXES: BoxDef[] = [
     items: [
       { code: "xp2:1", pct: 35 },
       { code: "xp3:1", pct: 35 },
-      { code: "gl", pct: 12 },
-      { code: "cy", pct: 12 },
-      { code: "gd", pct: 6 },
+      { code: "gd", pct: 30 },
     ],
   },
   {
@@ -63,12 +70,27 @@ export const BOXES: BoxDef[] = [
     items: [
       { code: "xp2:2", pct: 35 },
       { code: "xp3:2", pct: 35 },
-      { code: "nv", pct: 12 },
-      { code: "qu", pct: 12 },
-      { code: "shield", pct: 6 },
+      { code: "shield", pct: 30 },
     ],
   },
 ];
+
+export const BUNDLE_LANGUAGES = ["gl", "qu", "nv", "cy"] as const;
+
+export const rewardLanguages = (code: string): string[] =>
+  code === "heritage-bundle" ? [...BUNDLE_LANGUAGES] : [code];
+
+/** One shield per duplicate draw, not per language in a bundle. */
+export function languageReward(code: string, owned: string[]) {
+  const languages = rewardLanguages(code);
+  const added = languages.filter((lang) => !owned.includes(lang));
+  return {
+    unlocked: [...new Set([...owned, ...languages])],
+    added,
+    dup: added.length === 0,
+    shields: added.length === 0 ? 1 : 0,
+  };
+}
 
 /** "xp3:2" → { mult: 3, days: 2 } */
 export const parseBoost = (code: string) => {
@@ -90,7 +112,9 @@ export function rollBox(b: BoxDef, r: number): string {
     acc += it.pct;
     if (x < acc) return it.code;
   }
-  return b.items[b.items.length - 1]!.code;
+  const last = b.items.at(-1);
+  if (!last) throw new Error("Empty box");
+  return last.code;
 }
 
 export const ticketsEarned = (lessonsDone: number, attendTickets: number) =>

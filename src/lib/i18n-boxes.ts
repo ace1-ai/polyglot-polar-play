@@ -16,6 +16,7 @@ const V: Record<string, string[]> = {
 };
 
 export const boxNames: Record<string, Record<string, string>> = {
+  heritage: { ko: "네 언어 한정판 상자", en: "Four-language Limited Box", zh: "四语言限定宝箱", ja: "4言語限定ボックス", es: "Caja limitada de cuatro idiomas", de: "Limitierte Vier-Sprachen-Box", fr: "Coffre limité de quatre langues", ru: "Лимитированный сундук четырёх языков", ar: "صندوق أربع لغات محدود", id: "Kotak Terbatas Empat Bahasa" },
   celtic: { ko: "켈트·이베리아 상자 (영구)", en: "Celtic & Iberia Box", zh: "凯尔特·伊比利亚宝箱", ja: "ケルト・イベリアボックス", es: "Caja Celta e Ibérica", de: "Keltisch-Iberische Box", fr: "Coffre celte et ibérique", ru: "Кельтский сундук", ar: "الصندوق السلتي", id: "Kotak Kelt & Iberia" },
   americas: { ko: "아메리카 원주민 상자 (영구)", en: "Indigenous Americas Box", zh: "美洲原住民宝箱", ja: "アメリカ先住民ボックス", es: "Caja Pueblos de América", de: "Box Indigenes Amerika", fr: "Coffre Amériques autochtones", ru: "Сундук коренной Америки", ar: "صندوق السكان الأصليين للأمريكتين", id: "Kotak Pribumi Amerika" },
   africa: { ko: "아프리카 상자 (한정판)", en: "Africa Box (Limited)", zh: "非洲宝箱（限定）", ja: "アフリカボックス（限定）", es: "Caja África (limitada)", de: "Afrika-Box (limitiert)", fr: "Coffre Afrique (limité)", ru: "Африканский сундук", ar: "صندوق أفريقيا (محدود)", id: "Kotak Afrika (Terbatas)" },

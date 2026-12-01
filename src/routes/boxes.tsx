@@ -6,6 +6,8 @@ import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, LESSONS_PER_TICKET, type BoxD
 import { dayStr } from "@/lib/event";
 import { bt, boxNames } from "@/lib/i18n-boxes";
 import { parseBoost } from "@/lib/boxes";
+import { rewardLanguages } from "@/lib/boxes";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/boxes")({
   head: () => ({
@@ -38,6 +40,10 @@ function BoxesPage() {
     const bo = parseBoost(code);
     if (bo) return `⚡ ${t("xpItem", { m: bo.mult, d: bo.days })}`;
     if (code === "shield") return t("shieldWin");
+    if (code === "heritage-bundle") return rewardLanguages(code).map((lang) => {
+      const l = getLanguage(lang);
+      return l ? `${l.flag} ${langName(l, ui)}` : lang;
+    }).join(" + ");
     const l = getLanguage(code);
     return l ? `${l.flag} ${langName(l, ui)}` : code;
   };
@@ -88,25 +94,26 @@ function BoxesPage() {
           const live = isBoxOpen(b, td);
           return (
             <div key={b.id} className="card-pop p-5">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl font-extrabold">{b.icon} {bname(b)}</h2>
-                <span className="rounded-full bg-gold/25 px-3 py-1 text-xs font-extrabold">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h2 className="min-w-0 font-display text-xl font-extrabold">{b.icon} {bname(b)}</h2>
+                <span className="shrink-0 rounded-full bg-gold/25 px-3 py-1 text-xs font-extrabold">
                   {b.end ? (live ? `D-${daysLeft(b.end)}` : td < (b.start ?? "") ? t("soon") : t("ended")) : t("forever")}
                 </span>
               </div>
               {b.end && <p className="mt-1 text-sm text-muted-foreground">{b.start} ~ {b.end} ({t("limited")})</p>}
+              {b.id === "heritage" && <p className="mt-3 break-words text-sm font-bold">{itemLabel("heritage-bundle")} · 100%</p>}
               <div className={`my-5 text-center text-8xl ${opening === b.id ? "animate-box-shake" : ""}`}>🎁</div>
               <div className="flex gap-2">
-                <button
+                <Button
                   disabled={!live || tickets <= 0 || !!opening}
                   onClick={() => open(b.id)}
-                  className="flex-1 rounded-2xl bg-primary px-4 py-4 text-lg font-extrabold text-primary-foreground disabled:opacity-40"
+                  className="h-auto min-w-0 flex-1 whitespace-normal rounded-2xl bg-primary px-4 py-4 text-lg font-extrabold text-primary-foreground disabled:opacity-40"
                 >
                   {t("openBtn")}
-                </button>
-                <button onClick={() => setOdds(b)} className="rounded-2xl border-2 border-border bg-card px-4 py-4 font-extrabold">
+                </Button>
+                <Button variant="outline" onClick={() => setOdds(b)} className="h-auto whitespace-normal rounded-2xl border-2 border-border bg-card px-4 py-4 font-extrabold">
                   {t("odds")}
-                </button>
+                </Button>
               </div>
             </div>
           );
@@ -123,7 +130,7 @@ function BoxesPage() {
                 {odds.items.map((it) => {
                   return (
                     <tr key={it.code} className="border-b border-border/50">
-                      <td className="py-2">{itemLabel(it.code)} {data.unlocked.includes(it.code) && "✅"}</td>
+                      <td className="py-2">{itemLabel(it.code)} {rewardLanguages(it.code).every((code) => data.unlocked.includes(code)) && "✅"}</td>
                       <td className="py-2 text-right">{it.pct}%</td>
                     </tr>
                   );
@@ -131,7 +138,7 @@ function BoxesPage() {
               </tbody>
             </table>
             <p className="mt-3 text-sm text-muted-foreground">{t("dupNote")}</p>
-            <button onClick={() => setOdds(null)} className="mt-4 w-full rounded-2xl bg-primary py-3 font-extrabold text-primary-foreground">{t("close")}</button>
+            <Button onClick={() => setOdds(null)} className="mt-4 h-auto w-full rounded-2xl bg-primary py-3 font-extrabold text-primary-foreground">{t("close")}</Button>
           </div>
         </div>
       )}
@@ -148,17 +155,17 @@ function BoxesPage() {
               <>
                 <div className="pointer-events-none absolute -inset-24 animate-rays bg-[conic-gradient(var(--gold),transparent_15%,var(--gold)_30%,transparent_45%,var(--gold)_60%,transparent_75%,var(--gold)_90%,transparent)] opacity-40" />
                 <div className="relative animate-box-burst text-9xl">{parseBoost(result.code) ? "⚡" : result.code === "shield" ? "🛡️" : getLanguage(result.code)?.flag ?? "✨"}</div>
-                <p className="relative mt-4 text-2xl font-extrabold">
+                <p className="relative mt-4 text-xl font-extrabold">
                   {itemLabel(result.code)}
                 </p>
                 <p className="relative mt-2 font-bold">{(() => { const bo = parseBoost(result.code); return bo ? t("boost", { m: bo.mult, d: bo.days }) : result.code === "shield" ? t("shieldWin") : result.dup ? t("dup") : t("newLang"); })()}</p>
                 <div className="relative mt-5 flex w-full gap-2">
-                  {!result.dup && getLanguage(result.code) && (
-                    <button onClick={() => { setActive(result.code); setResult(null); }} className="flex-1 rounded-2xl bg-success px-3 py-3 font-extrabold">
+                  {!result.dup && getLanguage(rewardLanguages(result.code)[0] ?? "") && (
+                    <Button onClick={() => { const first = rewardLanguages(result.code)[0]; if (first) setActive(first); setResult(null); }} className="h-auto flex-1 whitespace-normal rounded-2xl bg-success px-3 py-3 font-extrabold">
                       {t("learnNow")}
-                    </button>
+                    </Button>
                   )}
-                  <button onClick={() => setResult(null)} className="flex-1 rounded-2xl bg-primary px-3 py-3 font-extrabold text-primary-foreground">{t("ok")}</button>
+                  <Button onClick={() => setResult(null)} className="h-auto flex-1 whitespace-normal rounded-2xl bg-primary px-3 py-3 font-extrabold text-primary-foreground">{t("ok")}</Button>
                 </div>
               </>
             ) : null}
