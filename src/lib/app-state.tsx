@@ -314,7 +314,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [data, persist],
   );
 
-  const claimShare = useCallback(() => {
+  const claimAfrica = useCallback(() => {
     const td = dayStr();
     const days = data.africaDays ?? [];
     if (days.includes(td) || days.length >= AFRICA_CHECKIN_GOAL) return false;

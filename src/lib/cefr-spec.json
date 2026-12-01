@@ -1,0 +1,74 @@
+{
+  "_comment": "Single source of truth for what each CEFR level means in every language. Used by runtime prompts (lessons.server.ts, curriculum.server.ts) and by scripts/generate-level-content.mjs + scripts/validate-level-content.mjs. Topic names here are English; they must stay in the same order as CHAPTERS (cefr.ts), VOCAB_THEMES (curriculum.ts) and TOPICS (grammar-i18n.ts).",
+  "levels": {
+    "a1": {
+      "label": "A1 Breakthrough (absolute beginner)",
+      "sentence": { "minWords": 2, "maxWords": 8, "avgMax": 6 },
+      "conversationRules": "Survival phrases only. Present tense, one clause per sentence, no subordinate clauses, no idioms. Use the most common 300 words of the language. Polite neutral register. Concrete, literal, travel-situation sentences a tourist says or hears on day one.",
+      "vocabRules": "The ~500 most frequent, concrete, everyday words. Single words or the most basic fixed forms. Examples must be 3-6 words, present tense.",
+      "grammarRules": "Teach with only the simplest structures and the most common verbs (be, have, go, want, like). Every example sentence max 6 words. Concepts explain one rule each, in plain words, no linguistic jargon. Quiz questions test recognition (choose the right form/word).",
+      "conversationTopics": ["Greetings & introductions", "Numbers & prices", "At the airport", "Taxi & bus", "Hotel check-in", "Ordering food", "Shopping basics", "Asking directions", "Time & dates", "Asking for help"],
+      "vocabThemes": ["Greetings & basics", "Numbers & money", "Family & people", "Food & drinks", "Colours & clothes", "Home & objects", "Time & days", "Transport & places", "Basic verbs", "Basic adjectives"],
+      "grammarTopics": ["Greetings & basic sentences", "Personal pronouns", "Nouns & number", "Present tense verbs", "Making questions", "Negation", "Numbers & time", "Adjectives", "Possession", "Location words"]
+    },
+    "a2": {
+      "label": "A2 Waystage (elementary)",
+      "sentence": { "minWords": 4, "maxWords": 11, "avgMax": 8 },
+      "conversationRules": "Simple routine exchanges. Past and simple future allowed, 'because/and/but' connectors, up to two clauses. Polite requests with can/could-type forms. Roughly the most common 1,000 words. No idioms beyond very common fixed expressions.",
+      "vocabRules": "Words from the ~1,000-1,500 frequency band: everyday topics beyond survival. Include some common verbs in past/future usage. Examples 5-9 words.",
+      "grammarRules": "Build on A1. Examples 5-9 words, regular patterns first, then the most common irregular ones. Minimal terminology (name the rule in plain words). Quiz mixes recognition and simple production (fill the right form).",
+      "conversationTopics": ["Booking tickets", "Train travel", "Sightseeing", "At the café", "Talking about weather", "At the pharmacy", "SIM & internet", "Luggage & lost items", "Chatting with locals", "Payment & exchange"],
+      "vocabThemes": ["Travel & lodging", "Shopping", "Weather & seasons", "Body & health", "Work & school", "Hobbies & free time", "City & directions", "Feelings", "Daily-routine verbs", "Frequency & time adverbs"],
+      "grammarTopics": ["Past tense", "Future forms", "Comparatives", "Superlatives", "Ability & obligation", "Adverbs of frequency", "Imperatives", "Conjunctions", "Object pronouns", "Prepositions & postpositions"]
+    },
+    "b1": {
+      "label": "B1 Threshold (intermediate)",
+      "sentence": { "minWords": 6, "maxWords": 16, "avgMax": 11 },
+      "conversationRules": "Handle most travel situations and describe experiences, plans, opinions. Compound and complex sentences, relative clauses, conditionals type 1, reported speech basics, perfect/progressive aspects. Natural spoken connectors. Roughly the 2,000-3,000 most common words.",
+      "vocabRules": "Words from the ~2,000-3,500 band: abstract-but-common nouns, opinion verbs, linking words, phrasal/compound verbs where the language has them. Examples 8-13 words showing real usage.",
+      "grammarRules": "Teach contrast between forms (e.g. perfect vs past). Examples 8-13 words. Mention the most common exceptions. Quiz includes sentence completion and error spotting.",
+      "conversationTopics": ["Solving hotel problems", "Food recommendations", "Renting a car", "Seeing a doctor", "Culture & festivals", "Describing trips", "Complaints & refunds", "Changing plans", "At the police station", "Homestay life"],
+      "vocabThemes": ["Travel problems", "Medical & pharmacy", "Culture & festivals", "Media & technology", "Nature & environment", "Jobs & careers", "Relationships & personality", "Food culture", "Opinion verbs", "Linking words"],
+      "grammarTopics": ["Perfect aspect", "Progressive aspect", "Conditionals", "Relative clauses", "Reported speech", "Passive voice", "Verbal nouns & infinitives", "Adverbial clauses", "Polite requests", "Sequence of tenses"]
+    },
+    "b2": {
+      "label": "B2 Vantage (upper intermediate)",
+      "sentence": { "minWords": 9, "maxWords": 22, "avgMax": 15 },
+      "conversationRules": "Fluent, spontaneous discussion: argue a view, weigh pros and cons, negotiate, hypothesise. Varied tenses and moods, subjunctive/hypothetical forms where the language has them, discourse markers, concessions. Common collocations and some idioms. Roughly the 4,000-6,000 word range.",
+      "vocabRules": "Words from the ~4,000-6,000 band: abstract nouns, formal/informal register pairs, collocations, discourse markers. Examples 10-18 words in realistic discussion context.",
+      "grammarRules": "Teach nuance and register. Examples 10-18 words. Compare near-equivalent structures and say when each is preferred. Quiz tests choosing between plausible forms and rewriting sentences.",
+      "conversationTopics": ["Giving opinions", "Sustainable travel", "Business trips", "News & current events", "History & tradition", "Negotiating", "Adventure travel", "Discussing cuisine", "Hypotheticals & advice", "Final review"],
+      "vocabThemes": ["Social issues", "Business", "News & current affairs", "History & tradition", "Basic science", "Negotiation & debate", "Arts & entertainment", "Abstract nouns", "Collocations", "Discourse markers"],
+      "grammarTopics": ["Subjunctive & hypotheticals", "Mixed conditionals", "Emphasis structures", "Participle clauses", "Discourse markers", "Speculation", "Concession", "Nominalization", "Causatives", "Formal written style"]
+    },
+    "c1": {
+      "label": "C1 Effective Operational Proficiency (advanced)",
+      "sentence": { "minWords": 12, "maxWords": 30, "avgMax": 20 },
+      "conversationRules": "Professional and academic fluency: presentations, policy debate, technical explanation, formal writing. Long multi-clause sentences, nominalisation, inversion and other marked word orders, precise register control, idiomatic and figurative language, hedging and stance. 8,000+ word range.",
+      "vocabRules": "Words from the ~8,000+ band: academic, professional and technical vocabulary, precise verbs, idioms, formal-register equivalents. Examples 12-22 words from authentic professional or academic contexts.",
+      "grammarRules": "Teach stylistic choice and rare-but-important structures. Examples 12-24 words. Explain register, frequency and typical errors of advanced learners. Quiz tests subtle distinctions and register-appropriate rewriting.",
+      "conversationTopics": ["Giving presentations", "Politics & society", "Science & technology", "Art criticism", "Economy & finance", "In-depth medical talk", "Law & contracts", "Psychology & emotions", "Globalization & migration", "Formal writing"],
+      "vocabThemes": ["Politics & law", "Economy & finance", "Academic vocabulary", "Psychology & nuance", "Advanced medicine", "Tech & innovation", "Art criticism", "Formal register", "Idioms", "Advanced verbs"],
+      "grammarTopics": ["Inversion", "Advanced passives", "Nuanced modality", "Idiomatic expressions", "Register shifting", "Complex sentences", "Argumentation", "Quoting & reporting", "Implicature", "Advanced linking"]
+    },
+    "c2": {
+      "label": "C2 Mastery (near-native)",
+      "sentence": { "minWords": 14, "maxWords": 40, "avgMax": 26 },
+      "conversationRules": "Near-native command: irony, humour, satire, literary and rhetorical language, proverbs, dialect and regional variation, subtle implicature, very fine register shifts. Sentences may be long and richly structured, idiomatic and culturally loaded. Include authentic cultural references.",
+      "vocabRules": "Rare, literary, specialist, idiomatic and regional vocabulary, subtle synonyms with explained shades of meaning, proverbs. Examples 14-26 words, authentic literary/journalistic/spoken-idiom quality.",
+      "grammarRules": "Teach what even advanced learners miss: stylistic effect, literary and archaic forms, regional variation, pragmatic force. Examples 14-28 words. Quiz tests interpretation of nuance, tone and stylistic effect.",
+      "conversationTopics": ["Idioms & proverbs", "Discussing literature", "Philosophical debate", "Humor & satire", "Impromptu speeches", "Diplomacy & negotiation", "Specialist research", "Editorials & commentary", "Abstract topics", "Master review"],
+      "vocabThemes": ["Literary vocabulary", "Philosophy & ideas", "Diplomacy", "Proverbs & sayings", "Humour & satire", "Specialist research", "Dialect & slang", "Rhetoric", "Subtle synonyms", "Master review"],
+      "grammarTopics": ["Native idioms", "Literary style", "Dialects & variation", "Rhetorical devices", "Irony & nuance", "Academic style", "Proverbs & sayings", "Fine word-order control", "Pragmatics", "Grand review"]
+    }
+  },
+  "shape": {
+    "chaptersPerLevel": 10,
+    "sentencesPerChapter": 10,
+    "decksPerLevel": 10,
+    "wordsPerDeck": 20,
+    "grammarLessonsPerLevel": 10,
+    "conceptsPerGrammarLesson": 10,
+    "quizPerGrammarLesson": 10
+  }
+}

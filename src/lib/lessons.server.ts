@@ -3,6 +3,7 @@ import { getChapter, SENTENCES_PER_CHAPTER, type Sentence } from "./cefr";
 import { getLanguage } from "./languages";
 import { offlineChapter } from "./offline";
 import { levelChapter } from "./level-content";
+import { conversationLevelRules, conversationTopicEn } from "./cefr-spec";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese",
@@ -17,6 +18,10 @@ export async function loadChapter(lang: string, chapterId: string, ui: string): 
   } catch (e) {
     if (e instanceof Error && e.message === "Not found") throw e;
     console.error("AI chapter unavailable, using built-in phrases:", e instanceof Error ? e.message : e);
+    if (ui !== "en") {
+      const { data: alt } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", `v3:${lang}:${chapterId}:en`).maybeSingle();
+      if (alt?.sentences) return alt.sentences as Sentence[];
+    }
     return offlineChapter(lang, chapterId, ui, SENTENCES_PER_CHAPTER);
   }
 }
@@ -25,16 +30,17 @@ async function loadChapterAi(lang: string, chapterId: string, ui: string): Promi
   const l = getLanguage(lang);
   const ch = getChapter(chapterId);
   if (!l || !ch) throw new Error("Not found");
-  const key = `v2:${lang}:${chapterId}:${ui}`;
+  const key = `v3:${lang}:${chapterId}:${ui}`;
   const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
   if (hit?.sentences) return hit.sentences as Sentence[];
 
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI unavailable");
-  const prompt = `Write exactly ${SENTENCES_PER_CHAPTER} natural travel sentences in ${l.names["en"]} (native name: ${l.native}) at CEFR ${ch.level.toUpperCase()} level for the topic "${ch.en}".
-Use the language's own native script and correct diacritics. A1 = very short, B2 = longer, C1 = advanced and nuanced, C2 = near-native, idiomatic and sophisticated.
-For each sentence give: "text" (in ${l.names["en"]}), "roman" (Latin romanization only if the script is not Latin, otherwise empty string), "meaning" (translation in ${UI_NAMES[ui] ?? "English"}).
-All sentences must be different.`;
+  const prompt = `Write exactly ${SENTENCES_PER_CHAPTER} natural, distinct sentences in ${l.names["en"]} (native name: ${l.native}) for a CEFR ${ch.level.toUpperCase()} conversation lesson.
+Lesson ${ch.n} of 10 at this level. Topic: "${conversationTopicEn(ch.level, ch.n)}".
+${conversationLevelRules(ch.level)}
+Use the language's own native script and correct diacritics. Sentences must be things a real speaker says in this situation (mix of questions, statements and replies).
+For each sentence give: "text" (in ${l.names["en"]}), "roman" (Latin romanization only if the script is not Latin, otherwise empty string), "meaning" (translation in ${UI_NAMES[ui] ?? "English"}).`;
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
     method: "POST",

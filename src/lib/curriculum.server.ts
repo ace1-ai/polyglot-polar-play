@@ -1,9 +1,10 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { getLanguage } from "./languages";
 import { levelDeck } from "./level-content";
+import { grammarLevelRules, grammarTopicEn, vocabLevelRules, vocabThemeEn } from "./cefr-spec";
 import { offlineGrammar, offlineVocab } from "./offline";
 import { offlineMath, offlineMusic } from "./offline-subjects";
-import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, vocabTheme, type LessonContent, type Word } from "./curriculum";
+import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, type LessonContent, type Word } from "./curriculum";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese", ar: "Arabic",
@@ -86,7 +87,7 @@ function cleanLesson(raw: unknown): LessonContent {
 }
 
 /** Cached AI content; when AI is unavailable, the built-in `fallback` is returned (not cached). */
-async function cached<T>(key: string, make: () => Promise<T>, fallback?: () => T): Promise<T> {
+async function cached<T>(key: string, make: () => Promise<T>, fallback?: () => T, altKey?: string): Promise<T> {
   try {
     const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
     if (hit?.sentences) return hit.sentences as T;
@@ -98,6 +99,11 @@ async function cached<T>(key: string, make: () => Promise<T>, fallback?: () => T
     value = await make();
   } catch (e) {
     console.error("AI lesson unavailable, using built-in lesson:", e instanceof Error ? e.message : e);
+    if (altKey) {
+      // Same lesson in the English subtitle language is better than generic phrases.
+      const { data: alt } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", altKey).maybeSingle();
+      if (alt?.sentences) return alt.sentences as T;
+    }
     if (!fallback) throw e;
     return fallback();
   }
@@ -109,15 +115,17 @@ export async function loadGrammar(lang: string, level: string, n: number, ui: st
   const l = getLanguage(lang);
   if (!l) throw new Error("Not found");
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`g2:${lang}:${level}:${n}:${ui}`, async () =>
+  return cached(`g3:${lang}:${level}:${n}:${ui}`, async () =>
     cleanLesson(await callAi(
       `You are writing a CEFR grammar course for learners of ${l.names["en"]} (native: ${l.native}).
-This is grammar lesson ${n} of 10 for level ${level.toUpperCase()}. Choose the ${n}th most important core grammar topic of a standard ${level.toUpperCase()} syllabus for this language (lessons 1-10 must cover different topics in a logical order).
+This is grammar lesson ${n} of 10 for level ${level.toUpperCase()}. The topic of this lesson is fixed: "${grammarTopicEn(level, n)}" as it works in ${l.names["en"]} (if the language lacks this feature, teach its closest equivalent and say so).
+${grammarLevelRules(level)}
 Write all explanations, titles and quiz questions in ${out}; write example sentences in ${l.names["en"]} using its native script (add romanization in parentheses if not Latin script).
 ${LESSON_RULES}`,
       LESSON_SCHEMA,
     )),
     () => offlineGrammar(lang, level, n, ui),
+    `g3:${lang}:${level}:${n}:en`,
   );
 }
 
@@ -127,10 +135,11 @@ export async function loadVocab(lang: string, level: string, deck: number, ui: s
   const hand = await levelDeck(lang, level, deck, ui);
   if (hand) return hand;
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`v2:${lang}:${level}:${deck}:${ui}`, async () => {
+  return cached(`v3:${lang}:${level}:${deck}:${ui}`, async () => {
     const r = (await callAi(
       `Create vocabulary flashcard deck ${deck} for CEFR ${level.toUpperCase()} learners of ${l.names["en"]} (native: ${l.native}).
-Give exactly ${WORDS_PER_DECK} useful, distinct words typical of ${level.toUpperCase()} level; the theme of deck ${deck} is "${vocabTheme(level, deck, "en")}"; every word must fit this theme and the ${level.toUpperCase()} difficulty.
+Give exactly ${WORDS_PER_DECK} useful, distinct words typical of ${level.toUpperCase()} level; the theme of deck ${deck} is "${vocabThemeEn(level, deck)}"; every word must fit this theme and the ${level.toUpperCase()} difficulty.
+${vocabLevelRules(level)}
 For each: "word" in native script, "roman" (romanization only if non-Latin script, else ""), "meaning" in ${out}, "example" a short sentence in ${l.names["en"]}.`,
       WORD_SCHEMA,
     )) as { words?: Word[] };
@@ -138,7 +147,7 @@ For each: "word" in native script, "roman" (romanization only if non-Latin scrip
       .map((w) => ({ word: w.word, meaning: w.meaning, example: w.example ?? "", ...(w.roman ? { roman: w.roman } : {}) }));
     if (words.length < 5) throw new Error("AI failed");
     return words;
-  }, () => offlineVocab(lang, level, deck, ui));
+  }, () => offlineVocab(lang, level, deck, ui), `v3:${lang}:${level}:${deck}:en`);
 }
 
 export async function loadMath(grade: string, idx: number, ui = "ko") {

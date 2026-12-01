@@ -31,3 +31,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Generated lesson checkpoints (see scripts/generate-level-content.mjs)
+content-build/

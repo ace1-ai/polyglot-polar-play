@@ -18,7 +18,6 @@ import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreatorRouteImport } from './routes/creator'
 import { Route as CurriculumRouteImport } from './routes/curriculum'
-import { Route as EventRouteImport } from './routes/event'
 import { Route as GomokuRouteImport } from './routes/gomoku'
 import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as NoticeRouteImport } from './routes/notice'
@@ -80,11 +79,6 @@ const CreatorRoute = CreatorRouteImport.update({
 const CurriculumRoute = CurriculumRouteImport.update({
   id: '/curriculum',
   path: '/curriculum',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventRoute = EventRouteImport.update({
-  id: '/event',
-  path: '/event',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GomokuRoute = GomokuRouteImport.update({
@@ -183,7 +177,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/curriculum': typeof CurriculumRoute
-  '/event': typeof EventRoute
   '/gomoku': typeof GomokuRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
@@ -212,7 +205,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/curriculum': typeof CurriculumRoute
-  '/event': typeof EventRoute
   '/gomoku': typeof GomokuRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
@@ -242,7 +234,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/curriculum': typeof CurriculumRoute
-  '/event': typeof EventRoute
   '/gomoku': typeof GomokuRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
@@ -273,7 +264,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/creator'
     | '/curriculum'
-    | '/event'
     | '/gomoku'
     | '/languages'
     | '/notice'
@@ -302,7 +292,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/creator'
     | '/curriculum'
-    | '/event'
     | '/gomoku'
     | '/languages'
     | '/notice'
@@ -331,7 +320,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/creator'
     | '/curriculum'
-    | '/event'
     | '/gomoku'
     | '/languages'
     | '/notice'
@@ -361,7 +349,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CreatorRoute: typeof CreatorRoute
   CurriculumRoute: typeof CurriculumRoute
-  EventRoute: typeof EventRoute
   GomokuRoute: typeof GomokuRoute
   LanguagesRoute: typeof LanguagesRoute
   NoticeRoute: typeof NoticeRoute
@@ -444,13 +431,6 @@ declare module '@tanstack/react-router' {
       path: '/curriculum'
       fullPath: '/curriculum'
       preLoaderRoute: typeof CurriculumRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/event': {
-      id: '/event'
-      path: '/event'
-      fullPath: '/event'
-      preLoaderRoute: typeof EventRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gomoku': {
@@ -585,7 +565,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CreatorRoute: CreatorRoute,
   CurriculumRoute: CurriculumRoute,
-  EventRoute: EventRoute,
   GomokuRoute: GomokuRoute,
   LanguagesRoute: LanguagesRoute,
   NoticeRoute: NoticeRoute,
