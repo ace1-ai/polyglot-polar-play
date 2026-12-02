@@ -4,7 +4,8 @@ import { levelDeck } from "./level-content";
 import { grammarLevelRules, grammarTopicEn, vocabLevelRules, vocabThemeEn } from "./cefr-spec";
 import { offlineGrammar, offlineVocab } from "./offline";
 import { offlineMath, offlineMusic } from "./offline-subjects";
-import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, type LessonContent, type Word } from "./curriculum";
+import { MATH_GRADES, MUSIC_UNITS, QUIZ_SIZE, WORDS_PER_DECK, type Word } from "./curriculum";
+import { cleanLesson, cleanWords } from "./lesson-quality";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese", ar: "Arabic",
@@ -40,7 +41,7 @@ const LESSON_SCHEMA = {
   properties: {
     title: { type: "string" },
     concepts: {
-      type: "array",
+      type: "array", minItems: 10, maxItems: 10,
       items: {
         type: "object", additionalProperties: false, required: ["title", "body", "example"],
         properties: { title: { type: "string" }, body: { type: "string" }, example: { type: "string" } },
@@ -76,16 +77,6 @@ const WORD_SCHEMA = {
 
 const LESSON_RULES = `Return exactly 10 concepts (short title, clear 1-3 sentence explanation, one example) and exactly ${QUIZ_SIZE} multiple-choice quiz questions, each with exactly 4 options, "answer" = index 0-3 of the correct option, and a short explanation. Vary the correct answer position.`;
 
-function cleanLesson(raw: unknown): LessonContent {
-  const r = raw as LessonContent;
-  const quiz = (r.quiz ?? [])
-    .filter((q) => q.q && Array.isArray(q.options) && q.options.length >= 2 && q.answer >= 0 && q.answer < q.options.length)
-    .slice(0, QUIZ_SIZE);
-  const concepts = (r.concepts ?? []).filter((c) => c.title && c.body).slice(0, 10);
-  if (quiz.length < 4 || concepts.length < 3) throw new Error("AI failed");
-  return { title: r.title || "", concepts, quiz };
-}
-
 /** Cached AI content; when AI is unavailable, the built-in `fallback` is returned (not cached). */
 async function cached<T>(key: string, make: () => Promise<T>, fallback?: () => T, altKey?: string): Promise<T> {
   try {
@@ -115,7 +106,7 @@ export async function loadGrammar(lang: string, level: string, n: number, ui: st
   const l = getLanguage(lang);
   if (!l) throw new Error("Not found");
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`g3:${lang}:${level}:${n}:${ui}`, async () =>
+  return cached(`g4:${lang}:${level}:${n}:${ui}`, async () =>
     cleanLesson(await callAi(
       `You are writing a CEFR grammar course for learners of ${l.names["en"]} (native: ${l.native}).
 This is grammar lesson ${n} of 10 for level ${level.toUpperCase()}. The topic of this lesson is fixed: "${grammarTopicEn(level, n)}" as it works in ${l.names["en"]} (if the language lacks this feature, teach its closest equivalent and say so).
@@ -125,7 +116,7 @@ ${LESSON_RULES}`,
       LESSON_SCHEMA,
     )),
     () => offlineGrammar(lang, level, n, ui),
-    `g3:${lang}:${level}:${n}:en`,
+    `g4:${lang}:${level}:${n}:en`,
   );
 }
 
@@ -135,7 +126,7 @@ export async function loadVocab(lang: string, level: string, deck: number, ui: s
   const hand = await levelDeck(lang, level, deck, ui);
   if (hand) return hand;
   const out = UI_NAMES[ui] ?? "English";
-  return cached(`v3:${lang}:${level}:${deck}:${ui}`, async () => {
+  return cached(`v4:${lang}:${level}:${deck}:${ui}`, async () => {
     const r = (await callAi(
       `Create vocabulary flashcard deck ${deck} for CEFR ${level.toUpperCase()} learners of ${l.names["en"]} (native: ${l.native}).
 Give exactly ${WORDS_PER_DECK} useful, distinct words typical of ${level.toUpperCase()} level; the theme of deck ${deck} is "${vocabThemeEn(level, deck)}"; every word must fit this theme and the ${level.toUpperCase()} difficulty.
@@ -143,11 +134,8 @@ ${vocabLevelRules(level)}
 For each: "word" in native script, "roman" (romanization only if non-Latin script, else ""), "meaning" in ${out}, "example" a short sentence in ${l.names["en"]}.`,
       WORD_SCHEMA,
     )) as { words?: Word[] };
-    const words = (r.words ?? []).filter((w) => w.word && w.meaning).slice(0, WORDS_PER_DECK)
-      .map((w) => ({ word: w.word, meaning: w.meaning, example: w.example ?? "", ...(w.roman ? { roman: w.roman } : {}) }));
-    if (words.length < 5) throw new Error("AI failed");
-    return words;
-  }, () => offlineVocab(lang, level, deck, ui), `v3:${lang}:${level}:${deck}:en`);
+    return cleanWords(r.words, WORDS_PER_DECK);
+  }, () => offlineVocab(lang, level, deck, ui), `v4:${lang}:${level}:${deck}:en`);
 }
 
 export async function loadMath(grade: string, idx: number, ui = "ko") {

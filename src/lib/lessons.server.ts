@@ -4,6 +4,7 @@ import { getLanguage } from "./languages";
 import { offlineChapter } from "./offline";
 import { levelChapter } from "./level-content";
 import { conversationLevelRules, conversationTopicEn } from "./cefr-spec";
+import { cleanSentences } from "./lesson-quality";
 
 const UI_NAMES: Record<string, string> = {
   ko: "Korean", en: "English", zh: "Simplified Chinese", ja: "Japanese",
@@ -19,7 +20,7 @@ export async function loadChapter(lang: string, chapterId: string, ui: string): 
     if (e instanceof Error && e.message === "Not found") throw e;
     console.error("AI chapter unavailable, using built-in phrases:", e instanceof Error ? e.message : e);
     if (ui !== "en") {
-      const { data: alt } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", `v3:${lang}:${chapterId}:en`).maybeSingle();
+      const { data: alt } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", `c4:${lang}:${chapterId}:en`).maybeSingle();
       if (alt?.sentences) return alt.sentences as Sentence[];
     }
     return offlineChapter(lang, chapterId, ui, SENTENCES_PER_CHAPTER);
@@ -30,7 +31,7 @@ async function loadChapterAi(lang: string, chapterId: string, ui: string): Promi
   const l = getLanguage(lang);
   const ch = getChapter(chapterId);
   if (!l || !ch) throw new Error("Not found");
-  const key = `v3:${lang}:${chapterId}:${ui}`;
+  const key = `c4:${lang}:${chapterId}:${ui}`;
   const { data: hit } = await supabaseAdmin.from("lesson_cache").select("sentences").eq("cache_key", key).maybeSingle();
   if (hit?.sentences) return hit.sentences as Sentence[];
 
@@ -55,7 +56,7 @@ For each sentence give: "text" (in ${l.names["en"]}), "roman" (Latin romanizatio
           type: "object",
           properties: {
             sentences: {
-              type: "array",
+              type: "array", minItems: 10, maxItems: 10,
               items: {
                 type: "object",
                 properties: { text: { type: "string" }, roman: { type: "string" }, meaning: { type: "string" } },
@@ -80,11 +81,7 @@ For each sentence give: "text" (in ${l.names["en"]}), "roman" (Latin romanizatio
   const call = (json.output ?? []).find((o: { type?: string }) => o.type === "function_call") as { arguments?: string } | undefined;
   const args = call?.arguments;
   const parsed = JSON.parse(args ?? "{}") as { sentences?: Sentence[] };
-  const sentences = (parsed.sentences ?? [])
-    .filter((s) => s.text && s.meaning)
-    .slice(0, SENTENCES_PER_CHAPTER)
-    .map((s) => ({ text: s.text, meaning: s.meaning, ...(s.roman ? { roman: s.roman } : {}) }));
-  if (sentences.length < 4) throw new Error("AI failed");
+  const sentences = cleanSentences(parsed.sentences, SENTENCES_PER_CHAPTER);
   await supabaseAdmin.from("lesson_cache").upsert({ cache_key: key, sentences });
   return sentences;
 }

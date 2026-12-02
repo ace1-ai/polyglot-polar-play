@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useApp } from "@/lib/app-state";
 import { getLanguage, langName } from "@/lib/languages";
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/boxes")({
   head: () => ({
     meta: [
       { title: "상자 이벤트 — 티켓으로 한정판 언어 뽑기 | Polalingo" },
-      { name: "description", content: "레슨 3개 또는 3일 연속 출석으로 티켓을 얻고 아프리카 상자·발칸·핀란드 상자를 열어 한정판 언어를 받으세요." },
+      { name: "description", content: "레슨 3개 또는 3일 연속 출석으로 티켓을 얻고, 12월 10일까지 네 언어 한정판 상자를 열어 보세요." },
       { property: "og:title", content: "상자 이벤트 — Polalingo" },
       { property: "og:description", content: "티켓으로 상자를 열고 한정판 언어를 획득! 중복은 연속학습 방어권으로." },
       { property: "og:type", content: "website" },
@@ -28,6 +28,7 @@ function daysLeft(end: string) {
 }
 
 function BoxesPage() {
+  const navigate = useNavigate();
   const { data, tickets, openBox, user, setActive } = useApp();
   const [opening, setOpening] = useState<string | null>(null);
   const [result, setResult] = useState<{ code: string; dup: boolean } | null>(null);
@@ -161,7 +162,7 @@ function BoxesPage() {
                 <p className="relative mt-2 font-bold">{(() => { const bo = parseBoost(result.code); return bo ? t("boost", { m: bo.mult, d: bo.days }) : result.code === "shield" ? t("shieldWin") : result.dup ? t("dup") : t("newLang"); })()}</p>
                 <div className="relative mt-5 flex w-full gap-2">
                   {!result.dup && getLanguage(rewardLanguages(result.code)[0] ?? "") && (
-                    <Button onClick={() => { const first = rewardLanguages(result.code)[0]; if (first) setActive(first); setResult(null); }} className="h-auto flex-1 whitespace-normal rounded-2xl bg-success px-3 py-3 font-extrabold">
+                    <Button onClick={() => { const first = rewardLanguages(result.code)[0]; if (first) setActive(first); setResult(null); void navigate({ to: "/learn" }); }} className="h-auto flex-1 whitespace-normal rounded-2xl bg-success px-3 py-3 font-extrabold">
                       {t("learnNow")}
                     </Button>
                   )}

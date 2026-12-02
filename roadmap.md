@@ -12,6 +12,7 @@
 - [x] All 105 languages: conversation/vocab/grammar generated on first open with fixed CEFR level rules and per-lesson topics (cefr-spec.json). User chose on-demand, no bulk pre-generation.
 
 # December curriculum and limited box update
-- [ ] Add a limited four-language bundle reward, probability table, and duplicate handling.
-- [ ] Replace repeated English offline grammar with topic-specific A1–C2 lessons and strengthen lesson quality checks.
+- [x] Add a limited four-language bundle reward, probability table, and duplicate handling (10 days, December 1–10).
+- [ ] Replace repeated offline grammar with topic-specific A1–C2 lessons and strengthen lesson quality checks.
 - [ ] Verify bundle opening and level-specific lessons; update the illustrated notice.
+- [ ] Continue remaining curriculum polish and localize shared lesson controls.
