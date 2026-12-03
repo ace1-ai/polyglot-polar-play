@@ -1,0 +1,668 @@
+{
+ "math": {
+  "m1": [
+   {
+    "t": "Prime factorization",
+    "b": "The prime divisors of 12 are 2 and 3."
+   },
+   {
+    "t": "Integers and rational numbers",
+    "b": "Adding opposite signs means subtracting magnitudes."
+   },
+   {
+    "t": "Algebraic expressions",
+    "b": "Combine terms with the same variable and exponent."
+   },
+   {
+    "t": "Linear equations",
+    "b": "Apply the same operation to both sides."
+   },
+   {
+    "t": "Coordinates and graphs",
+    "b": "The first coordinate is horizontal; the second is vertical."
+   },
+   {
+    "t": "Direct and inverse proportion",
+    "b": "Direct proportion has constant y/x; inverse proportion has constant xy."
+   },
+   {
+    "t": "Basic geometry",
+    "b": "Angles on a straight line sum to 180 degrees."
+   },
+   {
+    "t": "Construction and congruence",
+    "b": "SSS, SAS and ASA determine triangle congruence."
+   },
+   {
+    "t": "Plane figures",
+    "b": "A triangle occupies half the area of its enclosing parallelogram."
+   },
+   {
+    "t": "Solid figures",
+    "b": "Volume counts unit cubes filling a solid."
+   },
+   {
+    "t": "Organizing data",
+    "b": "The arithmetic mean is the total divided by the count."
+   }
+  ],
+  "m2": [
+   {
+    "t": "Repeating decimals",
+    "b": "Subtract x from 10x to eliminate a one-digit recurring tail."
+   },
+   {
+    "t": "Operations on expressions",
+    "b": "Multiplying powers with the same base adds exponents."
+   },
+   {
+    "t": "Linear inequalities",
+    "b": "Multiplying by a negative number reverses the inequality sign."
+   },
+   {
+    "t": "Simultaneous linear equations",
+    "b": "Adding equations can eliminate a variable."
+   },
+   {
+    "t": "Linear functions",
+    "b": "In y = ax + b, a is slope and b is the y-intercept."
+   },
+   {
+    "t": "Functions and linear equations",
+    "b": "Rearrange a linear equation to read its slope and intercept."
+   },
+   {
+    "t": "Properties of triangles",
+    "b": "The three interior angles of a triangle sum to 180 degrees."
+   },
+   {
+    "t": "Properties of quadrilaterals",
+    "b": "The interior angles of a quadrilateral sum to 360 degrees."
+   },
+   {
+    "t": "Similarity",
+    "b": "Similar figures have proportional lengths and equal corresponding angles."
+   },
+   {
+    "t": "Pythagorean theorem",
+    "b": "For a right triangle, the hypotenuse squared equals the sum of the legs squared."
+   },
+   {
+    "t": "Counting and probability",
+    "b": "For equally likely outcomes, divide favorable cases by all cases."
+   }
+  ],
+  "m3": [
+   {
+    "t": "Square roots and real numbers",
+    "b": "The principal square root is nonnegative."
+   },
+   {
+    "t": "Operations with radicals",
+    "b": "Extract perfect-square factors from inside the radical."
+   },
+   {
+    "t": "Polynomial products and factorization",
+    "b": "Expansion and factorization are inverse operations."
+   },
+   {
+    "t": "Quadratic equations",
+    "b": "A quadratic can have two, one, or no real roots."
+   },
+   {
+    "t": "Quadratic functions",
+    "b": "The graph of y = a(x − p)² + q has vertex (p, q)."
+   },
+   {
+    "t": "Trigonometric ratios",
+    "b": "Sine, cosine and tangent compare sides of a right triangle."
+   },
+   {
+    "t": "Circles and tangents",
+    "b": "A tangent is perpendicular to the radius at the point of contact."
+   },
+   {
+    "t": "Inscribed angles",
+    "b": "Angles subtending the same arc obey the half-angle relation."
+   },
+   {
+    "t": "Center and spread",
+    "b": "Spread measures how dispersed the observations are."
+   },
+   {
+    "t": "Correlation",
+    "b": "Positive correlation is not proof of causation."
+   }
+  ],
+  "h1": [
+   {
+    "t": "Polynomial arithmetic",
+    "b": "Group like terms before adding or subtracting."
+   },
+   {
+    "t": "Remainder theorem",
+    "b": "The remainder upon division by x − a is f(a)."
+   },
+   {
+    "t": "Complex numbers",
+    "b": "Write complex numbers as a + bi with real a and b."
+   },
+   {
+    "t": "Quadratic equations and functions",
+    "b": "The discriminant determines the number of real roots."
+   },
+   {
+    "t": "Equations and inequalities",
+    "b": "Check intervals between critical values when solving inequalities."
+   },
+   {
+    "t": "Coordinates and lines",
+    "b": "The slope measures vertical change per horizontal change."
+   },
+   {
+    "t": "Equation of a circle",
+    "b": "A circle is the set of points at distance r from its center."
+   },
+   {
+    "t": "Transformations",
+    "b": "A translation adds a fixed displacement to every point."
+   },
+   {
+    "t": "Sets and propositions",
+    "b": "Subtract the overlap to avoid counting it twice."
+   },
+   {
+    "t": "Functions and inverse functions",
+    "b": "An inverse reverses the input-output mapping when it is one-to-one."
+   },
+   {
+    "t": "Rational and radical functions",
+    "b": "Exclude zero denominators and negative radicands for real square roots."
+   },
+   {
+    "t": "Permutations and combinations",
+    "b": "Permutations count ordered choices; combinations ignore order."
+   }
+  ],
+  "h2": [
+   {
+    "t": "Exponents and logarithms",
+    "b": "A logarithm is the exponent needed to obtain its argument."
+   },
+   {
+    "t": "Exponential and logarithmic functions",
+    "b": "For base greater than one, an exponential function is increasing."
+   },
+   {
+    "t": "Trigonometric functions",
+    "b": "Sine and cosine have period 2π."
+   },
+   {
+    "t": "Sine and cosine laws",
+    "b": "The cosine law generalizes Pythagoras to all triangles."
+   },
+   {
+    "t": "Arithmetic and geometric sequences",
+    "b": "An arithmetic sequence has constant difference; a geometric sequence has constant ratio."
+   },
+   {
+    "t": "Series and induction",
+    "b": "Induction requires a base case and a valid induction step."
+   },
+   {
+    "t": "Limits and continuity",
+    "b": "A function is continuous when its limit equals its value."
+   },
+   {
+    "t": "Derivatives",
+    "b": "A derivative is the instantaneous rate of change."
+   },
+   {
+    "t": "Applications of derivatives",
+    "b": "The sign of the derivative gives increase or decrease."
+   },
+   {
+    "t": "Antiderivatives and definite integrals",
+    "b": "A definite integral accumulates signed area."
+   },
+   {
+    "t": "Applications of integration",
+    "b": "Integrating a nonnegative speed gives total distance."
+   }
+  ],
+  "h3": [
+   {
+    "t": "Limits of sequences",
+    "b": "Convergence means terms approach a fixed finite value."
+   },
+   {
+    "t": "Infinite series",
+    "b": "A geometric series converges when the absolute ratio is below one."
+   },
+   {
+    "t": "Derivatives of functions",
+    "b": "Exponential, logarithmic and trigonometric functions have standard derivatives."
+   },
+   {
+    "t": "Differentiation techniques",
+    "b": "The chain rule multiplies outer and inner derivatives."
+   },
+   {
+    "t": "Advanced derivative applications",
+    "b": "Second derivatives describe concavity."
+   },
+   {
+    "t": "Integration techniques",
+    "b": "Substitution can simplify a composite integrand."
+   },
+   {
+    "t": "Advanced integral applications",
+    "b": "Integrating cross-sectional area yields volume."
+   },
+   {
+    "t": "Advanced combinatorics",
+    "b": "Combinations remove ordering by dividing permutations by factorials."
+   },
+   {
+    "t": "Conditional probability",
+    "b": "Conditioning restricts the sample space to B."
+   },
+   {
+    "t": "Probability distributions",
+    "b": "Probabilities are nonnegative and sum to one."
+   },
+   {
+    "t": "Statistical estimation",
+    "b": "Increasing sample size reduces standard error."
+   },
+   {
+    "t": "Vectors and spatial geometry",
+    "b": "The dot product relates vector lengths and their included angle."
+   }
+  ]
+ },
+ "music": [
+  {
+   "t": "Hip-hop origins",
+   "f": [
+    [
+     "1973 Bronx",
+     "DJ Kool Herc's 1973 Bronx party is a landmark in hip-hop history."
+    ],
+    [
+     "Break",
+     "A break is a rhythm-focused section; DJs extended it using two copies of a record."
+    ],
+    [
+     "MC",
+     "An MC addresses the audience and performs rhythmic speech."
+    ],
+    [
+     "Four elements",
+     "DJing, MCing, breaking and graffiti are often described as four elements of hip-hop."
+    ],
+    [
+     "Community",
+     "Hip-hop grew through local communities, parties and creative exchange."
+    ]
+   ]
+  },
+  {
+   "t": "Korean hip-hop",
+   "f": [
+    [
+     "Seo Taiji and Boys",
+     "Their 1992 debut helped bring rap into Korean popular music."
+    ],
+    [
+     "Drunken Tiger",
+     "Drunken Tiger's 1999 debut is an important milestone in Korean hip-hop."
+    ],
+    [
+     "Dynamic Duo",
+     "Dynamic Duo debuted with Taxi Driver in 2004."
+    ],
+    [
+     "Epik High",
+     "Epik High combines rap, melody and narrative songwriting."
+    ],
+    [
+     "Underground",
+     "Independent crews and live venues helped develop the Korean hip-hop scene."
+    ]
+   ]
+  },
+  {
+   "t": "Global hip-hop listening",
+   "f": [
+    [
+     "The Message",
+     "Grandmaster Flash and the Furious Five's The Message uses social storytelling."
+    ],
+    [
+     "Nas",
+     "Nas's Illmatic was released in 1994 and is known for vivid storytelling."
+    ],
+    [
+     "Boom bap",
+     "Boom bap emphasizes a strong kick and snare, often with sampled textures."
+    ],
+    [
+     "Trap",
+     "Trap commonly uses 808 bass and rapid hi-hat subdivisions."
+    ],
+    [
+     "Listening",
+     "Compare rhythm, vocal delivery, arrangement and lyrics rather than judging only tempo."
+    ]
+   ]
+  },
+  {
+   "t": "Korean hip-hop listening",
+   "f": [
+    [
+     "Storytelling",
+     "Identify the speaker, setting and change of emotion in each verse."
+    ],
+    [
+     "Dynamic Duo",
+     "Taxi Driver (2004) is Dynamic Duo's debut album."
+    ],
+    [
+     "Epik High",
+     "Fly appears on Epik High's 2005 album Swan Songs."
+    ],
+    [
+     "Rhyme",
+     "Listen for repeated vowel sounds, including rhymes within a line."
+    ],
+    [
+     "Hook",
+     "A memorable hook gives a song a recognizable central idea."
+    ]
+   ]
+  },
+  {
+   "t": "Beat structure",
+   "f": [
+    [
+     "BPM",
+     "BPM means beats per minute; 60 BPM has one beat per second."
+    ],
+    [
+     "Kick",
+     "The kick anchors the low-frequency rhythmic pulse."
+    ],
+    [
+     "Snare",
+     "A common 4/4 backbeat places the snare on beats 2 and 4."
+    ],
+    [
+     "Hi-hat",
+     "Hi-hats can mark eighth notes or sixteenth notes."
+    ],
+    [
+     "Bar",
+     "One bar of 4/4 contains four quarter-note beats."
+    ]
+   ]
+  },
+  {
+   "t": "Boom bap production",
+   "f": [
+    [
+     "Backbeat",
+     "Start with a snare on beats 2 and 4 in 4/4."
+    ],
+    [
+     "Swing",
+     "Swing delays selected subdivisions rather than changing every note equally."
+    ],
+    [
+     "Velocity",
+     "Vary note velocity to avoid mechanically identical hits."
+    ],
+    [
+     "Sample",
+     "A short sample can provide harmonic and rhythmic texture."
+    ],
+    [
+     "Space",
+     "Leave space in the beat for the rapper's voice."
+    ]
+   ]
+  },
+  {
+   "t": "Trap production",
+   "f": [
+    [
+     "808",
+     "Tune an 808 bass to the key of the track."
+    ],
+    [
+     "Hi-hat rolls",
+     "Brief faster subdivisions create hi-hat rolls."
+    ],
+    [
+     "Half-time",
+     "Half-time changes the perceived pulse without requiring a tempo change."
+    ],
+    [
+     "Kick and bass",
+     "Avoid uncontrolled overlap between kick and 808 low frequencies."
+    ],
+    [
+     "Contrast",
+     "Use rests and rhythmic contrast instead of filling every subdivision."
+    ]
+   ]
+  },
+  {
+   "t": "Sampling and chopping",
+   "f": [
+    [
+     "Permission",
+     "Sampling copyrighted audio can require clearance from relevant rights holders."
+    ],
+    [
+     "Chop",
+     "Chopping divides a sample into smaller segments for rearrangement."
+    ],
+    [
+     "Transient",
+     "A transient is the sharp onset of a sound, useful for locating slice points."
+    ],
+    [
+     "Time stretch",
+     "Time stretching changes duration; quality depends on the algorithm and source."
+    ],
+    [
+     "Clicks",
+     "Small fades at slice boundaries can prevent audible clicks."
+    ]
+   ]
+  },
+  {
+   "t": "Harmony and melody",
+   "f": [
+    [
+     "Triad",
+     "A triad contains three chord tones, usually root, third and fifth."
+    ],
+    [
+     "C major",
+     "The C major triad contains C, E and G."
+    ],
+    [
+     "A minor",
+     "The A minor triad contains A, C and E."
+    ],
+    [
+     "Motif",
+     "A motif is a short recognizable musical idea that can be varied."
+    ],
+    [
+     "Voice leading",
+     "Small movements between chord tones can make transitions smooth."
+    ]
+   ]
+  },
+  {
+   "t": "Lyrics and rhyme",
+   "f": [
+    [
+     "Theme",
+     "Choose one central theme before drafting verses."
+    ],
+    [
+     "End rhyme",
+     "An end rhyme links sounds at the ends of lines."
+    ],
+    [
+     "Internal rhyme",
+     "Internal rhyme connects sounds within a line."
+    ],
+    [
+     "Punchline",
+     "A punchline delivers a striking payoff, often using wordplay or contrast."
+    ],
+    [
+     "Revision",
+     "Read lyrics aloud to test rhythm, clarity and breath length."
+    ]
+   ]
+  },
+  {
+   "t": "Flow and subdivision",
+   "f": [
+    [
+     "Flow",
+     "Flow is the rhythmic placement and delivery of syllables."
+    ],
+    [
+     "Eighth notes",
+     "Two eighth notes fit in one quarter-note beat."
+    ],
+    [
+     "Triplets",
+     "A triplet divides one time span into three equal parts."
+    ],
+    [
+     "Syncopation",
+     "Syncopation accents normally weak beats or offbeats."
+    ],
+    [
+     "Breath",
+     "Plan breaths so important words remain clear."
+    ]
+   ]
+  },
+  {
+   "t": "Song arrangement",
+   "f": [
+    [
+     "Intro",
+     "The intro establishes the sound and prepares the entrance."
+    ],
+    [
+     "Verse",
+     "A verse develops narrative or detail."
+    ],
+    [
+     "Hook",
+     "The hook emphasizes the song's memorable central idea."
+    ],
+    [
+     "Bridge",
+     "A bridge offers contrast before returning to familiar material."
+    ],
+    [
+     "Variation",
+     "Muting or adding instruments can distinguish repeated sections."
+    ]
+   ]
+  },
+  {
+   "t": "Mixing and mastering",
+   "f": [
+    [
+     "Balance",
+     "Set relative track levels before adding many effects."
+    ],
+    [
+     "EQ",
+     "Equalization adjusts selected frequency ranges."
+    ],
+    [
+     "Compression",
+     "Compression reduces dynamic range above a threshold."
+    ],
+    [
+     "Headroom",
+     "Leave headroom to avoid clipping; louder is not automatically better."
+    ],
+    [
+     "Mastering",
+     "Mastering prepares the final mix for consistent distribution."
+    ]
+   ]
+  },
+  {
+   "t": "Finish your track",
+   "f": [
+    [
+     "Brief",
+     "Define mood, tempo and audience before production."
+    ],
+    [
+     "Draft",
+     "Finish a rough arrangement before polishing every detail."
+    ],
+    [
+     "Recording",
+     "Record in a quiet space and avoid clipping the input."
+    ],
+    [
+     "Review",
+     "Check the mix on headphones and speakers at moderate volume."
+    ],
+    [
+     "Export",
+     "Keep an uncompressed master and verify permissions before release."
+    ]
+   ]
+  }
+ ],
+ "gomoku": [
+  {
+   "title": "Learn the rules",
+   "body": "Black and White take turns placing one stone. The first to make five in a row horizontally, vertically or diagonally wins. Black moves first.",
+   "tip": "Starting near the center lets you extend in every direction."
+  },
+  {
+   "title": "Open three",
+   "body": "Three stones in a row with both ends free is called an open three. Left alone, it becomes an open four next turn and can no longer be stopped.",
+   "tip": "Always block one end of your opponent's open three."
+  },
+  {
+   "title": "Four and open four",
+   "body": "A four with only one open end can be blocked, but a four open at both ends cannot be stopped, so the win is certain.",
+   "tip": "Making a four forces your opponent to block, so you keep the initiative."
+  },
+  {
+   "title": "The 4-3 attack",
+   "body": "A move that makes a four and an open three at the same time is called a 4-3. When your opponent blocks the four, the three becomes an open four and you win.",
+   "tip": "It is the strongest winning pattern. Aim for intersections."
+  },
+  {
+   "title": "Defense basics",
+   "body": "Check your opponent's threats before attacking. Block a four first, then an open three, and choose blocking points that also connect your own stones.",
+   "tip": "A blocking move that is also your attack is the best move."
+  },
+  {
+   "title": "Renju rules (forbidden moves)",
+   "body": "In official Renju, Black may not make a 3-3, a 4-4 or an overline (six or more). This game uses free gomoku rules, so there are no forbidden moves.",
+   "tip": "Learn the Renju forbidden moves if you want to play in tournaments."
+  }
+ ]
+}
