@@ -1,0 +1,302 @@
+[
+  [
+    "인사는 상대에게 말을 여는 표현이고, 기본 문장은 누구인지·무엇인지 알려 줍니다.",
+    "Hello. I am Mina.",
+    "안녕하세요. 저는 미나입니다."
+  ],
+  [
+    "인칭대명사는 사람 이름 대신 쓰며, 말하는 사람·듣는 사람·다른 사람을 구분합니다.",
+    "I am here. She is there.",
+    "저는 여기 있습니다. 그녀는 저기 있습니다."
+  ],
+  [
+    "명사는 사람·사물의 이름입니다. 하나인지 여럿인지 구분하되 복수 표시 방식은 언어마다 다릅니다.",
+    "One book. Two books.",
+    "책 한 권. 책 두 권."
+  ],
+  [
+    "현재 표현으로 지금의 상태나 반복되는 행동을 말합니다. 주어에 맞는 동사 형태를 확인합니다.",
+    "I walk. She walks.",
+    "저는 걷습니다. 그녀는 걷습니다."
+  ],
+  [
+    "의문문은 정보를 묻습니다. 누구·무엇·어디를 묻는 말과 질문 표시를 확인합니다.",
+    "Where is the station?",
+    "역은 어디에 있나요?"
+  ],
+  [
+    "부정문은 사실이나 행동을 아니라는 뜻으로 바꿉니다. 부정 표지가 어느 부분을 부정하는지 확인합니다.",
+    "I do not eat meat.",
+    "저는 고기를 먹지 않습니다."
+  ],
+  [
+    "숫자는 수량을, 시간 표현은 언제인지를 나타냅니다. 가격·시각·개수를 구분합니다.",
+    "It is three o'clock.",
+    "세 시입니다."
+  ],
+  [
+    "형용사는 명사의 성질을 나타냅니다. 형용사의 위치와 명사에 맞춰 바뀌는 형태를 확인합니다.",
+    "The bag is small.",
+    "가방이 작습니다."
+  ],
+  [
+    "소유 표현은 누구의 것인지 나타냅니다. 소유자와 소유물을 바꾸지 않도록 주의합니다.",
+    "This is my bag.",
+    "이것은 제 가방입니다."
+  ],
+  [
+    "위치 표현은 사물이 어디에 있는지 나타냅니다. 안·위·옆 같은 공간 관계를 구별합니다.",
+    "The cup is on the table.",
+    "컵은 탁자 위에 있습니다."
+  ],
+  [
+    "과거 표현은 이미 끝난 행동을 말합니다. 어제·지난주 같은 시간 단서와 동사 표현을 함께 확인합니다.",
+    "We visited the museum yesterday.",
+    "우리는 어제 박물관을 방문했습니다."
+  ],
+  [
+    "미래 표현은 앞으로 할 일이나 계획을 말합니다. 예정된 계획인지 즉석 결정인지 구분합니다.",
+    "We will leave early tomorrow morning.",
+    "우리는 내일 아침 일찍 출발할 것입니다."
+  ],
+  [
+    "비교 표현은 두 대상의 차이를 말합니다. 무엇을 어떤 기준으로 비교하는지 분명히 합니다.",
+    "This room is larger than that one.",
+    "이 방은 저 방보다 더 큽니다."
+  ],
+  [
+    "최상급은 여러 대상 중 가장 높은 정도를 나타냅니다. 비교 대상의 범위를 함께 밝힙니다.",
+    "This is the cheapest hotel in town.",
+    "이곳은 이 도시에서 가장 저렴한 호텔입니다."
+  ],
+  [
+    "가능은 할 수 있음을, 의무는 해야 함을 나타냅니다. 허락·능력·필수 조건을 구별합니다.",
+    "You can swim, but you must be careful.",
+    "수영할 수 있지만 조심해야 합니다."
+  ],
+  [
+    "빈도 부사는 행동이 얼마나 자주 일어나는지 나타냅니다. 항상·보통·가끔·전혀를 구분합니다.",
+    "I usually take the bus to work.",
+    "저는 보통 버스로 출근합니다."
+  ],
+  [
+    "명령문은 행동을 요청하거나 지시합니다. 동작을 분명히 하고 필요한 경우 정중함을 덧붙입니다.",
+    "Please turn left at the next street.",
+    "다음 길에서 왼쪽으로 돌아 주세요."
+  ],
+  [
+    "접속사는 말을 연결합니다. 그리고는 추가, 하지만은 대조, 왜냐하면은 이유를 나타냅니다.",
+    "I stayed home because I was tired.",
+    "피곤했기 때문에 집에 있었습니다."
+  ],
+  [
+    "목적어 대명사는 행동의 대상인 사람이나 사물의 이름을 대신합니다. 행동하는 주어와 대상을 구별합니다.",
+    "She called me after the lesson ended.",
+    "그녀는 수업이 끝난 뒤 저에게 전화했습니다."
+  ],
+  [
+    "전치사·후치사는 명사와 다른 말의 관계를 나타냅니다. 위치뿐 아니라 방향·시간 관계도 확인합니다.",
+    "We arrived at the station before noon.",
+    "우리는 정오 전에 역에 도착했습니다."
+  ],
+  [
+    "완료 표현은 이전 행동이 지금과 연결됨을 나타냅니다. 단순히 언제 일어났는지보다 현재 결과나 경험에 초점을 둡니다.",
+    "I have already booked a room for our trip.",
+    "저는 이번 여행을 위한 방을 이미 예약했습니다."
+  ],
+  [
+    "진행 표현은 특정 시점에 행동이 이어지는 모습을 나타냅니다. 평소 습관과 지금 진행 중인 일을 구별합니다.",
+    "I was reading when you called me last night.",
+    "어젯밤 당신이 전화했을 때 저는 책을 읽고 있었습니다."
+  ],
+  [
+    "조건문은 조건이 성립하면 어떤 결과가 생기는지 연결합니다. 현실적인 가능성과 결과를 구별해서 말합니다.",
+    "If it rains tomorrow, we will visit the museum.",
+    "내일 비가 오면 우리는 박물관에 갈 것입니다."
+  ],
+  [
+    "관계절은 앞의 명사를 자세히 설명합니다. 어떤 사람이나 사물인지 밝혀 주는 정보를 명사와 연결합니다.",
+    "The guide who helped us speaks three different languages.",
+    "우리를 도와준 안내원은 세 가지 언어를 구사합니다."
+  ],
+  [
+    "간접 화법은 다른 사람의 말을 전달합니다. 말하는 사람·시점·장소가 바뀌면 대명사와 시간 표현도 점검합니다.",
+    "She said that she would arrive the following day.",
+    "그녀는 다음 날 도착할 것이라고 말했습니다."
+  ],
+  [
+    "수동 표현은 행동하는 사람보다 영향을 받는 대상에 초점을 둡니다. 행위자가 불필요하면 생략할 수 있습니다.",
+    "The tickets were checked before we entered the station.",
+    "우리가 역에 들어가기 전에 표가 확인되었습니다."
+  ],
+  [
+    "동작을 명사처럼 쓰거나 목적·계획으로 표현합니다. 같은 동사라도 뒤에 어떤 형태가 필요한지 확인합니다.",
+    "I enjoy travelling, but I want to rest today.",
+    "저는 여행하기를 즐기지만 오늘은 쉬고 싶습니다."
+  ],
+  [
+    "부사절은 언제·왜·어떤 조건에서 일어나는지 설명합니다. 중심 행동과 시간·이유 관계를 연결합니다.",
+    "Although I was tired, I finished planning our journey.",
+    "피곤했지만 저는 여행 계획을 마무리했습니다."
+  ],
+  [
+    "정중한 요청은 상대가 거절할 여지를 남기며 도움을 구합니다. 명령과 요청의 강도를 비교합니다.",
+    "Could you tell me how to reach the station?",
+    "역에 어떻게 가는지 알려 주실 수 있나요?"
+  ],
+  [
+    "시제 일치는 이야기의 기준 시점과 앞뒤 사건의 관계를 맞추는 것입니다. 무조건 같은 시제를 쓰는 것은 아닙니다.",
+    "He knew that we had already left the hotel.",
+    "그는 우리가 이미 호텔을 떠났다는 것을 알고 있었습니다."
+  ],
+  [
+    "가정 표현은 실제와 다른 상황을 상상합니다. 현재 사실과 반대인지, 이루어지기 어려운 바람인지 구별합니다.",
+    "If I had more time, I would travel around the whole country.",
+    "시간이 더 있다면 저는 나라 전체를 여행할 텐데요."
+  ],
+  [
+    "혼합 조건문은 과거의 조건과 현재의 결과처럼 서로 다른 시점을 연결합니다. 조건과 결과의 시간 기준을 따로 확인합니다.",
+    "If I had booked earlier, I would be staying near the beach now.",
+    "더 일찍 예약했다면 저는 지금 해변 근처에 묵고 있을 것입니다."
+  ],
+  [
+    "강조 구문은 특히 중요한 정보를 앞세웁니다. 기본 내용은 같아도 무엇을 강조하는지가 달라집니다.",
+    "It was the local guide who helped us find the missing luggage.",
+    "우리가 잃어버린 짐을 찾도록 도와준 사람은 바로 현지 안내원이었습니다."
+  ],
+  [
+    "분사 구문은 시간·이유·동시 행동을 압축합니다. 압축된 행동의 주체가 본문 주체와 자연스럽게 연결되는지 확인합니다.",
+    "Having checked the timetable carefully, we decided to take the earlier train.",
+    "시간표를 꼼꼼히 확인한 뒤 우리는 더 이른 기차를 타기로 했습니다."
+  ],
+  [
+    "담화 표지는 말의 흐름을 안내합니다. 예시·대조·요약·전환 중 어떤 관계를 나타내는지 확인합니다.",
+    "The hotel is expensive; however, its location makes travelling much easier.",
+    "호텔은 비쌉니다. 하지만 위치 덕분에 여행하기가 훨씬 수월합니다."
+  ],
+  [
+    "추측 표현은 근거에 따라 확신의 정도를 조절합니다. 확실한 사실과 가능성 있는 판단을 구별합니다.",
+    "The station must be nearby, because I can hear the trains arriving.",
+    "기차가 들어오는 소리가 들리니 역이 가까운 것이 분명합니다."
+  ],
+  [
+    "양보절은 예상되는 결론과 실제 결론이 다른 관계를 표현합니다. 비록 조건이 있어도 중심 판단은 유지됩니다.",
+    "Even though the journey was long, we thoroughly enjoyed visiting the village.",
+    "여행은 길었지만 우리는 마을 방문을 무척 즐겼습니다."
+  ],
+  [
+    "명사화는 행동이나 성질을 명사 형태로 바꿉니다. 글을 압축할 수 있지만 행위자가 모호해지지 않도록 주의합니다.",
+    "The cancellation of our flight caused considerable confusion among the waiting passengers.",
+    "항공편 취소는 기다리던 승객들에게 상당한 혼란을 일으켰습니다."
+  ],
+  [
+    "사역 표현은 누군가 다른 사람에게 일을 하게 하거나 맡기는 관계를 나타냅니다. 직접 행동과 의뢰를 구분합니다.",
+    "We had our luggage delivered to the hotel while we explored the city.",
+    "우리는 도시를 둘러보는 동안 짐을 호텔로 배달하게 했습니다."
+  ],
+  [
+    "격식체 문어는 친근한 대화체와 다르게 정확하고 중립적인 표현을 씁니다. 축약·과장·모호한 지시어를 줄입니다.",
+    "We would appreciate written confirmation of the revised arrangements before our departure.",
+    "출발 전에 변경된 일정에 대한 서면 확인을 부탁드립니다."
+  ],
+  [
+    "도치는 강조나 특정 문체를 위해 일반적인 어순을 바꿉니다. 부정·제한 표현이 앞에 올 때 뒤따르는 구조를 점검합니다.",
+    "Never before had we encountered such remarkable hospitality during an unexpectedly difficult journey.",
+    "예상치 못한 어려운 여행 중에 그토록 놀라운 환대를 받은 적은 없었습니다."
+  ],
+  [
+    "고급 수동 표현은 보고·평가·추정 내용을 행위자보다 앞세웁니다. 누가 주장하는지와 확실성의 정도를 분리합니다.",
+    "The ancient bridge is believed to have been restored several times before modern records began.",
+    "고대 다리는 근대 기록이 시작되기 전에 여러 차례 복원된 것으로 여겨집니다."
+  ],
+  [
+    "양태 표현은 확신·의무·가능성의 미묘한 차이를 나타냅니다. 과거 추측과 이루어지지 않은 의무를 구별합니다.",
+    "You might have avoided the delay if you had checked the updated timetable beforehand.",
+    "변경된 시간표를 미리 확인했다면 지연을 피할 수도 있었을 것입니다."
+  ],
+  [
+    "관용 표현은 개별 단어의 뜻을 합쳐도 전체 의미가 나오지 않을 수 있습니다. 문맥과 사용 격식을 함께 확인합니다.",
+    "Despite the initial setbacks, the team managed to break the ice with the local community.",
+    "초기 어려움에도 팀은 현지 공동체와 어색함을 풀고 친해졌습니다."
+  ],
+  [
+    "문체 전환은 상대와 목적에 맞춰 표현을 바꾸는 것입니다. 같은 요청도 친구에게 말할 때와 공식 서신에서 다르게 표현합니다.",
+    "Could you give me a hand, or, more formally, would you be willing to assist?",
+    "도와줄래요라고 친근하게 말하거나 지원해 주시겠습니까라고 더 격식 있게 말할 수 있습니다."
+  ],
+  [
+    "복합문은 여러 절을 연결하되 각 절의 관계를 분명히 합니다. 긴 문장일수록 중심 주장과 부가 정보를 구분합니다.",
+    "Although the route was unfamiliar, we followed the advice that the experienced guide had given us.",
+    "경로는 낯설었지만 우리는 경험 많은 안내원이 해 준 조언을 따랐습니다."
+  ],
+  [
+    "논증 표현은 주장·근거·반론을 연결합니다. 근거가 실제로 결론을 뒷받침하는지, 반론을 공정하게 다루는지 확인합니다.",
+    "While the proposal has clear advantages, the available evidence does not yet justify its immediate implementation.",
+    "제안에는 분명한 장점이 있지만 현재 근거만으로는 즉시 시행을 정당화할 수 없습니다."
+  ],
+  [
+    "인용과 전달에서는 원래 발언과 전달자의 해석을 구별합니다. 직접 인용은 표현을 보존하고 간접 전달은 맥락에 맞춰 바꿉니다.",
+    "The researcher observed that the results were promising, while cautioning that further independent verification remained necessary.",
+    "연구자는 결과가 유망하다고 평가하면서도 추가적인 독립 검증이 필요하다고 경고했습니다."
+  ],
+  [
+    "함축은 직접 말하지 않은 뜻을 문맥에서 추론하는 것입니다. 문자 그대로의 뜻과 상황에서 전달되는 의도를 구별합니다.",
+    "When she remarked that the room was rather cold, she was indirectly asking someone to close the window.",
+    "그녀가 방이 꽤 춥다고 말했을 때 간접적으로 누군가 창문을 닫아 주기를 요청한 것입니다."
+  ],
+  [
+    "고급 접속 표현은 논리 관계를 정밀하게 연결합니다. 따라서·그럼에도·한편은 서로 대체할 수 없는 역할을 가집니다.",
+    "The findings appear consistent; nevertheless, their broader implications should be interpreted with considerable caution until further evidence emerges.",
+    "결과는 일관되어 보입니다. 그럼에도 추가 근거가 나오기 전까지 더 넓은 함의는 매우 신중하게 해석해야 합니다."
+  ],
+  [
+    "원어민 관용구는 상황·관계·지역에 맞는지까지 고려해야 합니다. 비유의 의미와 자연스러운 사용 범위를 확인합니다.",
+    "By the time the negotiations concluded, both parties realised that they had been missing the forest for the trees.",
+    "협상이 끝날 무렵 양측은 세부에 매달리느라 전체를 놓쳤다는 것을 깨달았습니다."
+  ],
+  [
+    "문학적 문체는 이미지·리듬·시점으로 의미를 더합니다. 일상적인 정보 전달과 표현 효과를 구별합니다.",
+    "As dusk gathered over the harbour, the last departing vessel seemed to carry the city's unspoken hopes beyond the horizon.",
+    "항구에 땅거미가 내려앉자 마지막 배가 도시의 말 못 한 희망을 수평선 너머로 싣고 가는 듯했습니다."
+  ],
+  [
+    "방언과 사회적 변이는 지역·집단·상황에 따라 달라집니다. 차이를 오류로 단정하지 말고 표준·격식 표현과 구분합니다.",
+    "Although the speakers shared a language, their regional vocabulary and contrasting social backgrounds subtly shaped how they interpreted each other's remarks.",
+    "같은 언어를 썼지만 지역 어휘와 서로 다른 사회적 배경은 상대 발언을 해석하는 방식에 미묘하게 영향을 주었습니다."
+  ],
+  [
+    "수사법은 대조·반복·비유로 설득이나 인상을 강화합니다. 표면의 사실 주장과 표현상 효과를 구별합니다.",
+    "We travel not merely to see unfamiliar places, but to discover unfamiliar ways of seeing the places we thought we knew.",
+    "우리는 낯선 곳을 보기 위해서만이 아니라 익숙한 곳을 낯설게 보는 방법을 찾으려고 여행합니다."
+  ],
+  [
+    "아이러니는 표면의 말과 실제 의도가 어긋날 때 생깁니다. 말투·상황·공유 지식 없이 문자 뜻만으로 판단하지 않습니다.",
+    "What a wonderfully efficient service, she remarked, as the third announcement postponed their departure for yet another unexplained hour.",
+    "세 번째 안내가 또 이유 없이 출발을 한 시간 미루자 그녀는 참으로 효율적인 서비스네요라고 말했습니다."
+  ],
+  [
+    "학술 문체는 주장 강도를 근거에 맞추고 용어를 일관되게 씁니다. 인과관계와 상관관계를 혼동하지 않도록 주의합니다.",
+    "The observed association, while statistically robust, should not be construed as evidence of causation without an adequately controlled longitudinal investigation.",
+    "관찰된 연관성은 통계적으로 강하지만 적절히 통제된 종단 연구 없이는 인과관계의 근거로 해석해서는 안 됩니다."
+  ],
+  [
+    "격언과 속담은 압축된 비유로 일반적인 교훈을 전합니다. 문화적 맥락을 고려하고 모든 상황에 절대적으로 적용하지 않습니다.",
+    "The saying that a stitch in time saves nine aptly captures why addressing minor difficulties early can prevent disproportionately serious consequences later.",
+    "제때 한 땀이 아홉 땀을 던다는 속담은 작은 어려움을 일찍 해결하면 나중의 큰 문제를 막는다는 뜻입니다."
+  ],
+  [
+    "미세 어순 조정은 이미 알려진 정보와 새 정보의 흐름을 바꿉니다. 문법적 가능성과 문맥상 자연스러움을 함께 비교합니다.",
+    "What the committee ultimately rejected was not the objective itself, but the assumption that its implementation would require no additional public consultation.",
+    "위원회가 결국 거부한 것은 목표 자체가 아니라 시행에 추가적인 공공 의견 수렴이 필요 없다는 가정이었습니다."
+  ],
+  [
+    "화용론은 말이 실제 상황에서 어떤 행동을 하는지 다룹니다. 정중함·간접성·공유 지식이 의미 해석에 미치는 영향을 확인합니다.",
+    "By asking whether the proposal had been fully considered, the chair was tactfully signalling reservations rather than merely requesting information about the discussion.",
+    "의장은 제안이 충분히 검토되었는지 물으며 단순히 논의 정보를 요청하기보다 조심스럽게 우려를 나타냈습니다."
+  ],
+  [
+    "종합 복습에서는 형태·논리·문체·함축을 함께 점검합니다. 정확한 문장뿐 아니라 목적과 독자에 적합한 표현인지 판단합니다.",
+    "Had the report acknowledged its methodological limitations more explicitly, readers might have distinguished its cautiously framed conclusions from the far stronger claims made in subsequent commentary.",
+    "보고서가 방법론의 한계를 더 명확히 인정했다면 독자는 신중한 결론과 이후 논평의 훨씬 강한 주장을 구별했을 것입니다."
+  ]
+]
