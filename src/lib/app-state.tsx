@@ -1,6 +1,7 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { AVATAR_TEAMS, chooseReward, PASS2_LANGUAGES, type TeamId } from "./season-passes";
 import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, languageReward, parseBoost, rollBox, ticketsEarned } from "./boxes";
 import { STRINGS, MEANINGS, RTL_UI, UI_LANGS, type UiLang } from "./i18n";
 import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
@@ -35,6 +36,9 @@ export type SaveData = {
   attendTickets: number;
   ticketsUsed: number;
   shields: number; // 연속학습 방어권
+  avatar: TeamId | "bear";
+  avatarSeason1: TeamId | null;
+  languagePass2: "ky" | "tk" | null;
   boostMult?: number;
   boostUntil?: number; // ms timestamp
 };
@@ -60,6 +64,9 @@ const DEFAULTS: SaveData = {
   attendTickets: 0,
   ticketsUsed: 0,
   shields: 0,
+  avatar: "bear",
+  avatarSeason1: null,
+  languagePass2: null,
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -101,6 +108,9 @@ type Ctx = {
   openBox: (id: string) => { code: string; dup: boolean } | null;
   user: { id: string; email: string } | null;
   signOut: () => Promise<void>;
+  claimAvatar: (team: TeamId) => boolean;
+  setAvatar: (team: TeamId | "bear") => void;
+  claimLanguagePass2: (code: "ky" | "tk") => boolean;
 };
 
 // Keep one context instance across hot reloads so Provider and consumers always match.
@@ -109,6 +119,8 @@ const AppCtx = g.__polalingoCtx ?? (g.__polalingoCtx = createContext<Ctx | null>
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SaveData>(DEFAULTS);
+  const dataRef = useRef(data);
+  dataRef.current = data;
   const [ready, setReady] = useState(false);
   const [views, setViews] = useState(0);
   const [user, setUser] = useState<{ id: string; email: string } | null>(null);
@@ -218,9 +230,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const unlocked = [...raw.unlocked];
     for (const p of PASS_LANGS) if (raw.xp >= p.xp && !unlocked.includes(p.code)) unlocked.push(p.code);
     const next: SaveData = { ...raw, unlocked };
+    dataRef.current = next;
     setData(next);
     writeOut(next);
   }, [writeOut]);
+
+  const claimAvatar = useCallback((team: TeamId) => {
+    const current = dataRef.current;
+    if (!chooseReward(current.done, current.avatarSeason1, team, AVATAR_TEAMS.map((t) => t.id))) return false;
+    persist({ ...current, avatarSeason1: team, avatar: team });
+    return true;
+  }, [persist]);
+
+  const setAvatar = useCallback((team: TeamId | "bear") => {
+    const current = dataRef.current;
+    if (team !== "bear" && current.avatarSeason1 !== team) return;
+    persist({ ...current, avatar: team });
+  }, [persist]);
+
+  const claimLanguagePass2 = useCallback((code: "ky" | "tk") => {
+    const current = dataRef.current;
+    if (!chooseReward(current.done, current.languagePass2, code, PASS2_LANGUAGES)) return false;
+    persist({ ...current, languagePass2: code, unlocked: [...new Set([...current.unlocked, code])], myLangs: [...new Set([...current.myLangs, code])] });
+    return true;
+  }, [persist]);
 
   const tickets = data.creator ? 9999 : ticketsEarned(data.done.length, data.attendTickets) - data.ticketsUsed;
 
@@ -401,8 +434,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       openBox,
       user,
       signOut,
+      claimAvatar,
+      setAvatar,
+      claimLanguagePass2,
     }),
-    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave],
+    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave, claimAvatar, setAvatar, claimLanguagePass2],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

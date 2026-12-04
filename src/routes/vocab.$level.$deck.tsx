@@ -24,7 +24,7 @@ export const Route = createFileRoute("/vocab/$level/$deck")({
 
 function Deck() {
   const { level, deck } = Route.useParams();
-  const { data } = useApp();
+  const { data, completeUnit } = useApp();
   const c = (key: string, vars: Record<string, string | number> = {}) => curriculumText(data.ui, key, vars);
   const lang = getLanguage(data.active);
   const fetchDeck = useServerFn(getVocabDeck);
@@ -46,7 +46,9 @@ function Deck() {
   const go = (d: number) => { setFlip(false); setI((x) => (x + d + list.length) % Math.max(1, list.length)); };
   const mark = (yes: boolean) => {
     if (!cur) return;
-    setKnown((k) => (yes ? [...new Set([...k, cur.k])] : k.filter((x) => x !== cur.k)));
+    const nextKnown = yes ? [...new Set([...known, cur.k])] : known.filter((x) => x !== cur.k);
+    setKnown(nextKnown);
+    if (yes && all.length > 0 && nextKnown.length === all.length && !data.done.includes(`${data.active}:v-${level}-${deck}`)) completeUnit(data.active, `v-${level}-${deck}`, 20);
     go(1);
   };
 

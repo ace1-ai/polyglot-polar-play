@@ -11,3 +11,5 @@
 
 - CEFR level rules and per-lesson topics live only in src/lib/cefr-spec.json; runtime prompts and scripts/ read it, so lesson difficulty stays consistent everywhere.
 - Bundle rewards resolve through boxes.ts before progress is updated; this prevents partial unlocks and duplicate language entries.
+- Season reward eligibility uses season-passes.ts to count ten distinct chapters in the same language, subject and CEFR level; each pass stores a single choice to prevent repeat claims.
+- Friend relationships use an authenticated database function scoped to the caller and exact opt-in friend codes; no user directory or account emails are exposed.

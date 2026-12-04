@@ -21,6 +21,7 @@ export type Database = {
           until: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           reason?: string
@@ -47,6 +48,7 @@ export type Database = {
           name: string
           reports: number
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -78,6 +80,7 @@ export type Database = {
           kind: string
           message_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           created_at?: string
@@ -100,6 +103,53 @@ export type Database = {
           },
         ]
       }
+      friend_cards: {
+        Row: {
+          avatar: string
+          code: string
+          name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar?: string
+          code?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          avatar?: string
+          code?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      friend_requests: {
+        Row: {
+          created_at: string
+          id: string
+          recipient: string
+          sender: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          recipient: string
+          sender: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          recipient?: string
+          sender?: string
+          status?: string
+        }
+        Relationships: []
+      }
       inquiries: {
         Row: {
           body: string
@@ -109,6 +159,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           contact?: string
@@ -131,17 +182,18 @@ export type Database = {
         Row: {
           cache_key: string
           created_at: string
-          sentences: Json
+          sentences: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           created_at?: string
-          sentences: Json
+          sentences: NonNullable<Json>
         }
         Update: {
           cache_key?: string
           created_at?: string
-          sentences?: Json
+          sentences?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -153,6 +205,7 @@ export type Database = {
           pinned: boolean
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -180,6 +233,7 @@ export type Database = {
           streak: number
           xp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           flag?: string
@@ -207,6 +261,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -222,7 +277,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      manage_friends: {
+        Args: {
+          action: string
+          avatar_code?: string
+          display_name?: string
+          target?: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

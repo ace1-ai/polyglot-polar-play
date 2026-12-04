@@ -1,6 +1,7 @@
 import { useApp } from "@/lib/app-state";
 import { curriculumText } from "@/lib/i18n-curriculum";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/curriculum")({
   head: () => ({
@@ -33,6 +34,7 @@ function Curriculum() {
     <main className="mx-auto max-w-4xl px-4 pb-16">
       <h1 className="mt-6 font-display text-3xl font-extrabold text-primary">📘 {c("curTitle")}</h1>
       <p className="mt-1 text-sm font-bold text-muted-foreground">{c("curSub")}</p>
+      <Button asChild variant="outline" className="mt-4 h-11"><Link to="/avatars">⚽ 아바타 시즌 1 · 🌍 언어 패스 2</Link></Button>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {ITEMS.map((it) => (
           <Link key={it.to} to={it.to} className="card-pop flex items-center gap-4 p-5">

@@ -22,6 +22,13 @@
       "when": 1790918025892,
       "tag": "0002_create_lesson_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796380144459,
+      "tag": "0003_friend_requests",
+      "breakpoints": true
     }
   ]
 }

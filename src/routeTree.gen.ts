@@ -13,11 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AfricaRouteImport } from './routes/africa'
 import { Route as AlphabetRouteImport } from './routes/alphabet'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AvatarsRouteImport } from './routes/avatars'
 import { Route as BoxesRouteImport } from './routes/boxes'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreatorRouteImport } from './routes/creator'
 import { Route as CurriculumRouteImport } from './routes/curriculum'
+import { Route as FriendsRouteImport } from './routes/friends'
 import { Route as GomokuRouteImport } from './routes/gomoku'
 import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as NoticeRouteImport } from './routes/notice'
@@ -56,6 +58,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvatarsRoute = AvatarsRouteImport.update({
+  id: '/avatars',
+  path: '/avatars',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BoxesRoute = BoxesRouteImport.update({
   id: '/boxes',
   path: '/boxes',
@@ -79,6 +86,11 @@ const CreatorRoute = CreatorRouteImport.update({
 const CurriculumRoute = CurriculumRouteImport.update({
   id: '/curriculum',
   path: '/curriculum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FriendsRoute = FriendsRouteImport.update({
+  id: '/friends',
+  path: '/friends',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GomokuRoute = GomokuRouteImport.update({
@@ -172,11 +184,13 @@ export interface FileRoutesByFullPath {
   '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
   '/auth': typeof AuthRoute
+  '/avatars': typeof AvatarsRoute
   '/boxes': typeof BoxesRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/curriculum': typeof CurriculumRoute
+  '/friends': typeof FriendsRoute
   '/gomoku': typeof GomokuRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
@@ -200,11 +214,13 @@ export interface FileRoutesByTo {
   '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
   '/auth': typeof AuthRoute
+  '/avatars': typeof AvatarsRoute
   '/boxes': typeof BoxesRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/curriculum': typeof CurriculumRoute
+  '/friends': typeof FriendsRoute
   '/gomoku': typeof GomokuRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
@@ -229,11 +245,13 @@ export interface FileRoutesById {
   '/africa': typeof AfricaRoute
   '/alphabet': typeof AlphabetRoute
   '/auth': typeof AuthRoute
+  '/avatars': typeof AvatarsRoute
   '/boxes': typeof BoxesRoute
   '/chat': typeof ChatRoute
   '/contact': typeof ContactRoute
   '/creator': typeof CreatorRoute
   '/curriculum': typeof CurriculumRoute
+  '/friends': typeof FriendsRoute
   '/gomoku': typeof GomokuRoute
   '/languages': typeof LanguagesRoute
   '/notice': typeof NoticeRoute
@@ -259,11 +277,13 @@ export interface FileRouteTypes {
     | '/africa'
     | '/alphabet'
     | '/auth'
+    | '/avatars'
     | '/boxes'
     | '/chat'
     | '/contact'
     | '/creator'
     | '/curriculum'
+    | '/friends'
     | '/gomoku'
     | '/languages'
     | '/notice'
@@ -287,11 +307,13 @@ export interface FileRouteTypes {
     | '/africa'
     | '/alphabet'
     | '/auth'
+    | '/avatars'
     | '/boxes'
     | '/chat'
     | '/contact'
     | '/creator'
     | '/curriculum'
+    | '/friends'
     | '/gomoku'
     | '/languages'
     | '/notice'
@@ -315,11 +337,13 @@ export interface FileRouteTypes {
     | '/africa'
     | '/alphabet'
     | '/auth'
+    | '/avatars'
     | '/boxes'
     | '/chat'
     | '/contact'
     | '/creator'
     | '/curriculum'
+    | '/friends'
     | '/gomoku'
     | '/languages'
     | '/notice'
@@ -344,11 +368,13 @@ export interface RootRouteChildren {
   AfricaRoute: typeof AfricaRoute
   AlphabetRoute: typeof AlphabetRoute
   AuthRoute: typeof AuthRoute
+  AvatarsRoute: typeof AvatarsRoute
   BoxesRoute: typeof BoxesRoute
   ChatRoute: typeof ChatRoute
   ContactRoute: typeof ContactRoute
   CreatorRoute: typeof CreatorRoute
   CurriculumRoute: typeof CurriculumRoute
+  FriendsRoute: typeof FriendsRoute
   GomokuRoute: typeof GomokuRoute
   LanguagesRoute: typeof LanguagesRoute
   NoticeRoute: typeof NoticeRoute
@@ -398,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/avatars': {
+      id: '/avatars'
+      path: '/avatars'
+      fullPath: '/avatars'
+      preLoaderRoute: typeof AvatarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/boxes': {
       id: '/boxes'
       path: '/boxes'
@@ -431,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/curriculum'
       fullPath: '/curriculum'
       preLoaderRoute: typeof CurriculumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/friends': {
+      id: '/friends'
+      path: '/friends'
+      fullPath: '/friends'
+      preLoaderRoute: typeof FriendsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gomoku': {
@@ -560,11 +600,13 @@ const rootRouteChildren: RootRouteChildren = {
   AfricaRoute: AfricaRoute,
   AlphabetRoute: AlphabetRoute,
   AuthRoute: AuthRoute,
+  AvatarsRoute: AvatarsRoute,
   BoxesRoute: BoxesRoute,
   ChatRoute: ChatRoute,
   ContactRoute: ContactRoute,
   CreatorRoute: CreatorRoute,
   CurriculumRoute: CurriculumRoute,
+  FriendsRoute: FriendsRoute,
   GomokuRoute: GomokuRoute,
   LanguagesRoute: LanguagesRoute,
   NoticeRoute: NoticeRoute,

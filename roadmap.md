@@ -16,3 +16,10 @@
 - [ ] Replace repeated offline grammar with topic-specific A1–C2 lessons and strengthen lesson quality checks.
 - [ ] Verify bundle opening and level-specific lessons; update the illustrated notice.
 - [ ] Continue remaining curriculum polish and localize shared lesson controls.
+
+# December 4 friends and passes
+- [ ] Add friend requests, acceptance and removal for signed-in accounts.
+- [ ] Avatar season 1: choose exactly one Coventry, Hull City or Ipswich avatar after completing ten chapters in one language, subject and CEFR level.
+- [ ] Language pass 2: choose exactly one Kyrgyz or Turkmen reward under the same completion condition.
+- [ ] Correct topic-matched grammar explanations and examples, then test account flows.
+- [ ] Translation work paused by user request; excluded from this update.
