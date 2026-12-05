@@ -6,6 +6,7 @@ import { getGrammar } from "./study";
 import { grammarTopic, gt } from "./grammar-i18n";
 import { grammarCopy } from "./offline-grammar-copy";
 import { grammarStep } from "./offline-grammar-steps";
+import { grammarPractice } from "./grammar-practice";
 import { getChapter, LEVELS, type Sentence } from "./cefr";
 import type { LessonContent, QuizQ, Word } from "./curriculum";
 
@@ -75,6 +76,7 @@ export function offlineGrammar(code: string, level: string, n: number, ui: strin
   const name = l.names[ui] ?? l.names["en"] ?? l.native;
   const gr = getGrammar(code);
   const t = grammarTopic(ui, level, n);
+  const practice = grammarPractice(level, n);
   const lv = level.toUpperCase();
   const li = levelIndex(level);
   const copy = grammarCopy(ui);
@@ -100,10 +102,15 @@ export function offlineGrammar(code: string, level: string, n: number, ui: strin
     copy.accuracy, copy.register, copy.guided, copy.independent, copy.review,
   ];
   const bodies = [
-    g("intro"), aim,
+    ui === "ko" ? practice.explanationKo : g("intro"), aim,
     ...Array.from({ length: 8 }, (_, i) => grammarStep(ui, i, vars)),
   ];
-  const concepts = titles.map((title, i) => ({ title, body: bodies[i]!, example: ex(i) }));
+  const topicExample = `${practice.exampleEn}${ui === "ko" ? ` = ${practice.meaningKo}` : ""}`;
+  const concepts = titles.map((title, i) => ({
+    title,
+    body: bodies[i]!,
+    example: code === "en" ? topicExample : ex(i),
+  }));
 
   const otherTopics = Array.from({ length: 9 }, (_, i) => grammarTopic(ui, level, ((n - 1 + i) % 10) + 1)).filter((x) => x !== t);
   const otherAims = copy.levelAims.filter((_, i) => i !== li);

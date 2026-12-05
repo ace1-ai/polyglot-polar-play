@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LEVELS } from "./cefr";
 import { offlineChapter, offlineGrammar, offlineVocab } from "./offline";
+import { grammarPractice } from "./grammar-practice";
 
 const UI_LANGS = ["ko", "en", "zh", "ja", "es", "de", "fr", "ru", "ar", "id"];
 
@@ -34,6 +35,22 @@ describe("built-in CEFR lessons", () => {
     const c2 = offlineGrammar("en", "c2", 1, "en");
     expect(a1.title).not.toBe(c2.title);
     expect(a1.concepts[1]!.body).not.toBe(c2.concepts[1]!.body);
+  });
+
+  it("connects every English grammar lesson to its own topic-matched explanation and example", () => {
+    for (const level of LEVELS) {
+      for (let n = 1; n <= 10; n++) {
+        const practice = grammarPractice(level, n);
+        const lesson = offlineGrammar("en", level, n, "ko");
+        expect(lesson.concepts[0]!.body).toBe(practice.explanationKo);
+        for (const concept of lesson.concepts) {
+          expect(concept.example).toContain(practice.exampleEn);
+          expect(concept.example).toContain(practice.meaningKo);
+        }
+      }
+    }
+    expect(grammarPractice("a1", 1).exampleEn).toBe("Hello. I am Mina.");
+    expect(grammarPractice("b1", 3).exampleEn).toBe("If it rains tomorrow, we will visit the museum.");
   });
 
   it("keeps fallback conversation and vocabulary cards distinct within each set", () => {

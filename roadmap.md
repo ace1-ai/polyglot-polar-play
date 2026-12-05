@@ -23,3 +23,10 @@
 - [ ] Language pass 2: choose exactly one Kyrgyz or Turkmen reward under the same completion condition.
 - [ ] Correct topic-matched grammar explanations and examples, then test account flows.
 - [ ] Translation work paused by user request; excluded from this update.
+
+# December 5 lesson and Ipswich polish
+- [ ] Connect the 60 topic-specific grammar explanations and examples to built-in lessons.
+- [ ] Refresh only the Ipswich Town avatar uniform; keep all three team choices.
+- [ ] Replace the home update notice with the avatar, grammar and conversation update.
+- [ ] Make conversation lessons feel like an interactive travel story with varied speaking and meaning challenges.
+- [ ] Test grammar content, rewards and the complete conversation flow in the browser.

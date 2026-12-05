@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="128" fill="#EDF4F7"/><path d="M80 52l29-14q19 17 38 0l29 14 38 40-29 29-15-13v112H86V108l-15 13-29-29z" fill="#245BB5" stroke="#F4F7FC" stroke-width="6" stroke-linejoin="round"/><path d="M109 38q19 34 38 0" fill="none" stroke="#F4F7FC" stroke-width="9"/><path d="M42 92l29 29M185 121l29-29M86 214h84" stroke="#F4F7FC" stroke-width="10"/><circle cx="153" cy="85" r="15" fill="#F4F7FC"/><text x="153" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">IT</text><circle cx="128" cy="154" r="23" fill="#FFFFFF" stroke="#F4F7FC" stroke-width="3"/><path d="M128 140l12 9-5 14h-14l-5-14z" fill="#F4F7FC"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Ipswich Town blue home shirt</title>
+  <desc id="desc">A royal blue football shirt with white sleeves, white collar and an ITFC badge.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9F5FF"/>
+      <stop offset="1" stop-color="#CFE5FA"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3278D4"/>
+      <stop offset="1" stop-color="#174A9C"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="128" fill="url(#sky)"/>
+  <circle cx="42" cy="54" r="5" fill="#FFFFFF" opacity=".8"/>
+  <circle cx="215" cy="65" r="8" fill="#FFFFFF" opacity=".7"/>
+  <path d="M79 58l30-19q19 16 38 0l30 19 38 43-31 29-15-14v111H87V116l-15 14-31-29z" fill="url(#blue)" stroke="#123A79" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M79 58L41 101l31 29 15-14V88zM177 58l38 43-31 29-15-14V88z" fill="#F8FBFF" stroke="#123A79" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M109 39q19 35 38 0l8 5q-9 29-27 29T101 44z" fill="#F8FBFF" stroke="#123A79" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M118 52l10 13 10-13" fill="none" stroke="#3278D4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M43 101l30 28M213 101l-30 28M88 217h80" fill="none" stroke="#F8FBFF" stroke-width="9"/>
+  <path d="M97 91v116M159 91v116" stroke="#5A94DF" stroke-width="3" opacity=".55"/>
+  <path d="M142 76h31v35q-15 17-31 0z" fill="#F8FBFF" stroke="#123A79" stroke-width="3"/>
+  <path d="M149 86h17M149 92h17" stroke="#3278D4" stroke-width="3" stroke-linecap="round"/>
+  <text x="157" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="#174A9C">ITFC</text>
+  <text x="125" y="153" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="800" fill="#F8FBFF">1</text>
+  <path d="M106 178q21 12 42 0" fill="none" stroke="#8AB8EE" stroke-width="4" stroke-linecap="round"/>
+</svg>

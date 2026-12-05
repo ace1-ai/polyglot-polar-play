@@ -1,5 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import bear from "@/assets/bear.png";
+import { useApp, speak } from "@/lib/app-state";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getLanguage, langName } from "@/lib/languages";
+import { getChapter, chapterTitle } from "@/lib/cefr";
+import { getChapterSentences } from "@/lib/lessons.functions";
+import { buildConversationRound, type ConversationQuestion } from "@/lib/conversation";
+import { conversationText } from "@/lib/conversation-copy";
 
 function beep(ok: boolean) {
   try {
@@ -17,34 +26,22 @@ function beep(ok: boolean) {
       o.start(ctx.currentTime + k * 0.12);
       o.stop(ctx.currentTime + k * 0.12 + 0.16);
     });
-  } catch { /* ignore */ }
+  } catch {
+    // Audio feedback is optional when the browser blocks sound.
+  }
 }
 
 const CONFETTI = ["🎉", "⭐", "❄️", "🐻‍❄️", "✨", "🏆"];
-import bear from "@/assets/bear.png";
-import { useApp, speak } from "@/lib/app-state";
-import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { getLanguage, langName } from "@/lib/languages";
-import { getChapter, chapterTitle, QUESTIONS_PER_LESSON, type Sentence } from "@/lib/cefr";
-import { getChapterSentences } from "@/lib/lessons.functions";
-
-type Q = { kind: "translate" | "meaning" | "listen"; s: Sentence; options: Sentence[] };
-function shuffle<T>(a: T[]) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; }
-function buildQs(all: Sentence[]): Q[] {
-  const kinds: Q["kind"][] = ["translate", "meaning", "listen"];
-  return shuffle(all).slice(0, QUESTIONS_PER_LESSON).map((s, i) => ({
-    kind: kinds[i % 3]!, s, options: shuffle([s, ...shuffle(all.filter((x) => x !== s)).slice(0, 3)]),
-  }));
-}
 
 export const Route = createFileRoute("/learn/$code/$unit")({
   head: () => ({
     meta: [
-      { title: "레슨 학습 — Polalingo" },
-      { name: "description", content: "하트 없이 무제한으로 여행 회화 레슨을 연습하세요." },
-      { property: "og:title", content: "레슨 학습 — Polalingo" },
-      { property: "og:description", content: "하트 없이 무제한으로 여행 회화 레슨을 연습하세요." },
+      { title: "여행 대화 미션 — 폴라링고" },
+      { name: "description", content: "북극곰 로와 10개 여행 장면에서 대답하고 듣고 말하며 실제 회화를 연습하세요." },
+      { property: "og:title", content: "여행 대화 미션 — 폴라링고" },
+      { property: "og:description", content: "단순 암기 대신 10개 장면으로 이어지는 재미있는 여행 회화 레슨." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: LessonPage,
@@ -64,11 +61,13 @@ function LessonPage() {
     enabled: !!lang && !!unitDef,
   });
   const [round, setRound] = useState(0);
-  const questions = useMemo(() => buildQs(query.data?.sentences ?? []), [query.data, round]);
-
+  const questions = useMemo(
+    () => buildConversationRound(query.data?.sentences ?? [], `${code}:${unit}:${round}`),
+    [query.data, round, code, unit],
+  );
+  const [started, setStarted] = useState(false);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
-  const [typed, setTyped] = useState("");
   const [state, setState] = useState<"idle" | "right" | "wrong">("idle");
   const [xp, setXp] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -77,15 +76,17 @@ function LessonPage() {
   const [mistakes, setMistakes] = useState(0);
   const [pop, setPop] = useState<string | null>(null);
   const [fx, setFx] = useState(0);
+  const c = (key: "mission" | "intro" | "start" | "scene" | "guide" | "yourTurn" | "reply" | "goal" | "finishTitle" | "finishBody", vars: Record<string, string | number> = {}) =>
+    conversationText(data.ui, key, vars);
 
   if (lang && unitDef && (query.isLoading || query.data?.error)) {
     return (
       <main className="mx-auto max-w-xl px-4 py-16 text-center">
         <img src={bear} alt="" width={768} height={768} className="mx-auto h-28 w-28 animate-float" />
         <p className="mt-3 font-display text-lg font-extrabold">
-          {query.data?.error ? "레슨을 불러오지 못했어요. 잠시 후 다시 시도해 주세요." : "🐻‍❄️ 레슨 준비 중… (처음엔 몇 초 걸려요)"}
+          {query.data?.error ? "레슨을 불러오지 못했어요. 잠시 후 다시 시도해 주세요." : "🐻‍❄️ 로가 여행 대화를 준비하고 있어요…"}
         </p>
-        {query.data?.error && <button onClick={() => query.refetch()} className="btn-pop mt-4 bg-primary px-5 py-3 text-primary-foreground">다시 시도</button>}
+        {query.data?.error && <button onClick={() => query.refetch()} className="btn-pop mt-4 bg-primary px-5 py-3 text-primary-foreground shadow-pop">다시 시도</button>}
       </main>
     );
   }
@@ -99,35 +100,62 @@ function LessonPage() {
     );
   }
 
+  if (!started) {
+    return (
+      <main className="mx-auto max-w-xl px-4 py-8">
+        <section className="card-pop overflow-hidden text-center">
+          <div className="relative bg-secondary px-6 pb-5 pt-8">
+            <span className="absolute left-5 top-5 text-5xl" aria-hidden="true">{unitDef.icon}</span>
+            <img src={bear} alt="여행 대화를 안내하는 북극곰 로" width={768} height={768} className="mx-auto h-36 w-36 animate-float" />
+            <span className="mt-2 inline-block rounded-full bg-card px-4 py-1 text-sm font-extrabold text-primary">{c("mission")}</span>
+          </div>
+          <div className="p-6">
+            <p className="text-sm font-extrabold text-muted-foreground">{lang.flag} {langName(lang, data.ui)} · {unitDef.level.toUpperCase()} · {unitDef.n}/10</p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold text-primary">{chapterTitle(unitDef, data.ui)}</h1>
+            <p className="mt-3 text-base font-bold">{c("intro")}</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-extrabold">
+              <span className="rounded-full bg-accent/25 px-3 py-1.5">💬 {c("yourTurn")}</span>
+              <span className="rounded-full bg-gold/25 px-3 py-1.5">🔊 {t("speak")}</span>
+              <span className="rounded-full bg-success/25 px-3 py-1.5">🔥 10 / 10</span>
+            </div>
+            <button onClick={() => setStarted(true)} className="btn-pop mt-6 w-full bg-primary px-5 py-4 text-lg text-primary-foreground shadow-pop">
+              ▶ {c("start")}
+            </button>
+            <Link to="/learn" className="mt-4 inline-block text-sm font-bold text-muted-foreground underline">{t("chapters")}</Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   const q = questions[i]!;
   const progress = Math.round((i / questions.length) * 100);
 
   const check = () => {
     if (state !== "idle") return;
-    const ok = picked === q.s.text;
+    const ok = picked === q.sentence.text;
     setState(ok ? "right" : "wrong");
     setFx((v) => v + 1);
     beep(ok);
     if (ok) {
-      const c = combo + 1;
-      const gain = 10 + Math.min(c - 1, 5) * 2;
-      setCombo(c);
-      setBest((b) => Math.max(b, c));
-      setXp((v) => v + gain);
-      setPop(`+${gain} XP${c >= 3 ? ` · 🔥x${c}` : ""}`);
+      const currentCombo = combo + 1;
+      const gain = 10 + Math.min(currentCombo - 1, 5) * 2;
+      setCombo(currentCombo);
+      setBest((value) => Math.max(value, currentCombo));
+      setXp((value) => value + gain);
+      setPop(`+${gain} XP${currentCombo >= 3 ? ` · 🔥x${currentCombo}` : ""}`);
+      speak(q.sentence.text, lang.speech);
     } else {
       setCombo(0);
-      setMistakes((m) => m + 1);
+      setMistakes((value) => value + 1);
       setPop(null);
     }
-    if (ok) speak(q.s.text, lang.speech);
   };
 
   const next = () => {
     if (state === "wrong") {
       setState("idle");
       setPicked(null);
-      setTyped("");
       return;
     }
     if (i + 1 >= questions.length) {
@@ -137,7 +165,6 @@ function LessonPage() {
     }
     setI(i + 1);
     setPicked(null);
-    setTyped("");
     setState("idle");
   };
 
@@ -160,16 +187,13 @@ function LessonPage() {
           <div className="card-pop p-2">⭐ {xp}</div>
         </div>
         <img src={bear} alt="" width={768} height={768} className="mx-auto h-40 w-40 animate-float" />
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-primary">{t("finish")}</h1>
-        <p className="mt-2 text-lg font-bold">
-          ⭐ {t("earned")} {xp} {t("xp")} · 🔥 {data.streak} {t("days")}
-        </p>
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-primary">{c("finishTitle")}</h1>
+        <p className="mt-2 font-bold">{c("finishBody")}</p>
+        <p className="mt-3 text-lg font-bold">⭐ {t("earned")} {xp} {t("xp")} · 🔥 {data.streak} {t("days")}</p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link to="/" className="btn-pop bg-primary px-5 py-3 text-primary-foreground shadow-[0_4px_0_0_oklch(0.5_0.14_240)]">
-            {t("backHome")}
-          </Link>
+          <Link to="/learn" className="btn-pop bg-primary px-5 py-3 text-primary-foreground shadow-pop">{t("backHome")}</Link>
           <button
-            onClick={() => { setRound((r) => r + 1); setI(0); setXp(0); setCombo(0); setBest(0); setMistakes(0); setFinished(false); setState("idle"); setPicked(null); setTyped(""); }}
+            onClick={() => { setRound((r) => r + 1); setStarted(false); setI(0); setXp(0); setCombo(0); setBest(0); setMistakes(0); setFinished(false); setState("idle"); setPicked(null); }}
             className="btn-pop border-2 border-border bg-card px-5 py-3"
           >
             {t("replay")}
@@ -179,65 +203,79 @@ function LessonPage() {
     );
   }
 
-  const prompt =
-    q.kind === "translate" ? t("qTranslate")
+  const prompt = q.kind === "translate" ? t("qTranslate")
     : q.kind === "meaning" ? t("qMeaning")
-    : t("qListen");
+      : q.kind === "listen" ? t("qListen")
+        : c("reply");
+  const correctAnswer = q.kind === "meaning" ? q.sentence.meaning : q.sentence.text;
 
   return (
     <main className="mx-auto max-w-xl px-4 py-6">
       <div className="flex items-center gap-3">
-        <button onClick={() => navigate({ to: "/" })} className="text-xl font-bold text-muted-foreground" aria-label="close">✕</button>
+        <button onClick={() => navigate({ to: "/learn" })} className="text-xl font-bold text-muted-foreground" aria-label="close">✕</button>
         <div className="h-4 flex-1 overflow-hidden rounded-full bg-secondary">
           <div className="h-full rounded-full bg-success transition-all" style={{ width: `${progress}%` }} />
         </div>
         {combo >= 2 && <span key={combo} className="animate-cheer rounded-full bg-gold/30 px-2 py-0.5 text-sm font-extrabold">🔥x{combo}</span>}
         <span className="text-sm font-extrabold text-accent-foreground">⭐{xp}</span>
       </div>
-      <p className="mt-2 text-center text-xs font-bold text-muted-foreground">
-        {lang.flag} {langName(lang, data.ui)} · {unitDef.level.toUpperCase()} · {chapterTitle(unitDef, data.ui)} · {t("noHearts")}
-      </p>
+      <div className="mt-2 flex items-center justify-between gap-2 text-xs font-bold text-muted-foreground">
+        <span>{lang.flag} {langName(lang, data.ui)} · {unitDef.level.toUpperCase()}</span>
+        <span>{unitDef.icon} {c("scene", { n: i + 1 })} / {questions.length}</span>
+      </div>
 
-      <h1 className="mt-6 font-display text-2xl font-extrabold">{prompt}</h1>
+      <h1 className="mt-5 font-display text-2xl font-extrabold">{prompt}</h1>
 
-      <div className="mt-4 card-pop flex items-center gap-4 p-5">
-        <div className="relative shrink-0">
+      <div className="mt-4 card-pop flex items-start gap-4 p-5">
+        <div className="relative shrink-0 text-center">
           <img key={fx} src={bear} alt="" width={768} height={768} loading="lazy" className={`h-16 w-16 ${state === "right" ? "animate-cheer" : state === "wrong" ? "animate-shake" : "animate-float"}`} />
-          {state === "right" && pop && <span className="animate-pop-in absolute -top-4 left-0 whitespace-nowrap rounded-full bg-success px-2 py-0.5 text-xs font-extrabold text-success-foreground">{pop}</span>}
+          <span className="mt-1 block text-xs font-extrabold text-muted-foreground">{q.kind === "reply" ? c("guide") : c("yourTurn")}</span>
+          {state === "right" && pop && <span className="animate-pop-in absolute -top-4 left-0 z-10 whitespace-nowrap rounded-full bg-success px-2 py-0.5 text-xs font-extrabold text-success-foreground">{pop}</span>}
         </div>
-        <div className="flex-1">
-          {q.kind === "meaning" ? (
+        <div className="min-w-0 flex-1">
+          {q.kind === "reply" && q.setup ? (
             <div dir={lang.rtl ? "rtl" : "ltr"}>
-              <p className="font-display text-xl font-extrabold">{q.s.text}</p>
-              {q.s.roman && <p className="text-sm text-muted-foreground">{q.s.roman}</p>}
+              <p className="font-display text-xl font-extrabold">{q.setup.text}</p>
+              {q.setup.roman && <p className="text-sm text-muted-foreground">{q.setup.roman}</p>}
+              <p className="mt-2 text-sm font-bold text-muted-foreground">{q.setup.meaning}</p>
+              <button onClick={() => speak(q.setup!.text, lang.speech)} className="btn-pop mt-3 bg-accent px-3 py-2 text-sm text-accent-foreground">🔊 {t("speak")}</button>
+            </div>
+          ) : q.kind === "meaning" ? (
+            <div dir={lang.rtl ? "rtl" : "ltr"}>
+              <p className="font-display text-xl font-extrabold">{q.sentence.text}</p>
+              {q.sentence.roman && <p className="text-sm text-muted-foreground">{q.sentence.roman}</p>}
             </div>
           ) : q.kind === "listen" ? (
-            <button
-              onClick={() => speak(q.s.text, lang.speech)}
-              className="btn-pop bg-accent px-4 py-3 text-accent-foreground shadow-[0_4px_0_0_oklch(0.65_0.12_190)]"
-            >
-              🔊 {t("speak")}
-            </button>
+            <button onClick={() => speak(q.sentence.text, lang.speech)} className="btn-pop bg-accent px-4 py-3 text-accent-foreground shadow-pop">🔊 {t("speak")}</button>
           ) : (
-            <p className="font-display text-xl font-extrabold">{q.s.meaning}</p>
+            <p className="font-display text-xl font-extrabold">{q.sentence.meaning}</p>
           )}
         </div>
       </div>
 
+      {q.kind === "reply" && (
+        <div className="mt-3 rounded-2xl border-2 border-dashed border-primary bg-primary/10 p-3">
+          <p className="text-xs font-extrabold text-primary">{c("yourTurn")} · {c("goal")}</p>
+          <p className="mt-1 font-bold">{q.sentence.meaning}</p>
+        </div>
+      )}
+
       <div className="mt-5 grid gap-3">
-        {q.options.map((o) => {
-          const sel = picked === o.text;
+        {q.options.map((option) => {
+          const value = q.kind === "meaning" ? option.meaning : option.text;
+          const selected = picked === option.text;
           return (
             <button
-              key={o.text}
-              onClick={() => state === "idle" && setPicked(o.text)}
+              key={option.text}
+              onClick={() => state === "idle" && setPicked(option.text)}
               dir={q.kind === "meaning" ? "auto" : lang.rtl ? "rtl" : "ltr"}
-              className={`card-pop animate-pop-in px-4 py-3 text-left font-bold transition ${sel ? "border-primary bg-secondary" : "hover:border-primary/60"}`}
+              aria-pressed={selected}
+              className={`card-pop animate-pop-in px-4 py-3 text-left font-bold transition ${selected ? "border-primary bg-secondary" : "hover:border-primary/60"}`}
             >
-              {q.kind === "meaning" ? o.meaning : (
+              {q.kind === "meaning" ? option.meaning : (
                 <>
-                  <span className="font-display text-base">{o.text}</span>
-                  {o.roman && <span className="block text-xs text-muted-foreground">{o.roman}</span>}
+                  <span className="font-display text-base">{value}</span>
+                  {option.roman && <span className="block text-xs text-muted-foreground">{option.roman}</span>}
                 </>
               )}
             </button>
@@ -245,30 +283,18 @@ function LessonPage() {
         })}
       </div>
 
-      <div
-        key={`fb${fx}`}
-        className={`mt-6 rounded-2xl p-4 ${state === "wrong" ? "animate-shake " : ""}${state === "right" ? "bg-success/25" : state === "wrong" ? "bg-destructive/15" : ""}`}
-      >
+      <div key={`fb${fx}`} className={`mt-6 rounded-2xl p-4 ${state === "wrong" ? "animate-shake " : ""}${state === "right" ? "bg-success/25" : state === "wrong" ? "bg-destructive/15" : ""}`}>
         {state !== "idle" && (
-          <p className="mb-3 font-display text-lg font-extrabold">
-            {state === "right" ? `✅ ${t("correct")}` : `🐻‍❄️ ${t("wrong")} · ${t("answerIs")}: ${q.s.text}`}
-          </p>
+          <div className="mb-3">
+            <p className="font-display text-lg font-extrabold">{state === "right" ? `✅ ${t("correct")}` : `🐻‍❄️ ${t("wrong")} · ${t("answerIs")}: ${correctAnswer}`}</p>
+            {state === "wrong" && <p className="mt-1 text-sm font-bold">{q.sentence.meaning}</p>}
+            <button onClick={() => speak(q.sentence.text, lang.speech)} className="mt-2 text-sm font-extrabold text-primary underline">🔊 {t("speak")}</button>
+          </div>
         )}
         {state === "idle" ? (
-          <button
-            onClick={check}
-            disabled={!picked}
-            className="btn-pop w-full bg-primary px-5 py-4 text-primary-foreground shadow-[0_4px_0_0_oklch(0.5_0.14_240)] disabled:opacity-40"
-          >
-            {t("check")}
-          </button>
+          <button onClick={check} disabled={!picked} className="btn-pop w-full bg-primary px-5 py-4 text-primary-foreground shadow-pop disabled:opacity-40">{t("check")}</button>
         ) : (
-          <button
-            onClick={next}
-            className="btn-pop w-full bg-success px-5 py-4 text-success-foreground shadow-[0_4px_0_0_oklch(0.6_0.14_152)]"
-          >
-            {t("next")}
-          </button>
+          <button onClick={next} className="btn-pop w-full bg-success px-5 py-4 text-success-foreground shadow-pop">{state === "wrong" ? t("wrong") : t("next")}</button>
         )}
       </div>
     </main>
