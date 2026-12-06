@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import bear from "@/assets/bear.png";
 import { useApp } from "@/lib/app-state";
 import { UI_LANGS, type UiLang } from "@/lib/i18n";
+import { socialText } from "@/lib/i18n-social";
 import { LANGUAGES, getLanguage, langName } from "@/lib/languages";
 import { heartbeat } from "@/lib/players.functions";
 import { registerVisit } from "@/lib/visitors.functions";
@@ -57,8 +58,8 @@ export function Header() {
         </Link>
 
         <nav className="order-last flex w-full flex-wrap items-center gap-1.5 pt-2 text-sm font-extrabold">
-          <Button asChild variant="outline" className="h-11 font-extrabold"><Link to="/friends"><UserPlus />친구 추가</Link></Button>
-          <Button asChild variant="outline" className="h-11 font-extrabold"><Link to="/avatars"><PlayerAvatar avatar={data.avatar} className="h-7 w-7" />아바타 · 패스</Link></Button>
+          <Button asChild variant="outline" className="h-11 font-extrabold"><Link to="/friends"><UserPlus />{socialText(data.ui, "friends")}</Link></Button>
+          <Button asChild variant="outline" className="h-11 font-extrabold"><Link to="/avatars"><PlayerAvatar avatar={data.avatar} className="h-7 w-7" />{socialText(data.ui, "avatarPass")}</Link></Button>
           <Link to="/" className="rounded-xl border-2 border-border bg-card px-3 py-2 hover:bg-secondary" activeProps={{ className: "bg-secondary text-primary" }}>
             🏠 {t("chHome")}
           </Link>

@@ -24,6 +24,10 @@
 - [ ] Correct topic-matched grammar explanations and examples, then test account flows.
 - [ ] Translation work paused by user request; excluded from this update.
 
+# December 6 Korean/English social screens
+- [x] Translate friend controls, avatar season 1 and language pass 2 into English only; all other subtitle languages keep Korean on these screens.
+- [x] Verify Korean/English switching and the friend/avatar screens in the browser.
+
 # December 5 lesson and Ipswich polish
 - [ ] Connect the 60 topic-specific grammar explanations and examples to built-in lessons.
 - [ ] Refresh only the Ipswich Town avatar uniform; keep all three team choices.
