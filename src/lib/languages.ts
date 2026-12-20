@@ -391,13 +391,10 @@ export const UNITS: Unit[] = [
 ];
 
 /** 가을 이벤트 한정판 언어 (이벤트 기간에만 획득 가능) */
-export const EVENT_DAY_LANGS = ["fo", "is", "la", "eu", "mt"] as const;
+export const EVENT_DAY_LANGS = ["fo", "is", "la", "mt"] as const;
 
 /** 폴라링고 패스 보상 언어 (레벨 달성 시 해금) */
-export const PASS_LANGS: { code: string; level: number; xp: number }[] = [
-  { code: "sr", level: 10, xp: 1000 },
-  { code: "ca", level: 20, xp: 2000 },
-];
+export const PASS_LANGS: { code: string; level: number; xp: number }[] = [];
 
 /** 🇨🇳 중국 이벤트 한정판 언어 (레슨 완료 수로 해금) */
 export const CHINA_EVENT_LANGS = ["yue", "ug", "bo", "nan"] as const;
@@ -415,6 +412,17 @@ export const SHOP_LANGS = ["afb","arz","apc","bn","dz","prs","ps","hwc","ht","gc
 export const VIEW_LANGS = ["es419", "ptbr", "ht", "ga"] as const;
 export const SHARE_LANG = "tk";
 export const REFERRAL_LANG = "be";
+
+/** 💰 유료 VIP 한정판 언어: 맛보기 1문제 후 잠금, VIP 패스($4.99)로 해제 */
+export const VIP_LANGS = ["sr", "eu", "ca"] as const;
+
+// TODO: 실제 Gumroad 상품 주소로 바꿔주세요.
+export const GUMROAD_URL = "https://ro-vip.gumroad.com/l/polalingo-vip";
+
+/** 결제 후 사용자가 입력하면 잠금이 풀리는 VIP 패스 코드 */
+export const VIP_PASS_CODES = ["POLARVIP", "RO-VIP-2026", "POLALINGO-VIP"];
+
+export const isVipLang = (code: string) => (VIP_LANGS as readonly string[]).includes(code);
 
 export const LIMITED_CODES: string[] = [
   "gl", "qu", "nv", "cy",
@@ -436,6 +444,7 @@ export const LIMITED_CODES: string[] = [
   ...CHINA_EVENT_LANGS,
   ...AUTUMN_LESSON_LANGS,
   ...SHOP_LANGS,
+  ...VIP_LANGS,
 ];
 
 

@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AVATAR_TEAMS, chooseReward, PASS2_LANGUAGES, type TeamId } from "./season-passes";
 import { ATTEND_DAYS_PER_TICKET, BOXES, isBoxOpen, languageReward, parseBoost, rollBox, ticketsEarned } from "./boxes";
 import { STRINGS, MEANINGS, RTL_UI, UI_LANGS, type UiLang } from "./i18n";
-import { isLimited, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN } from "./languages";
+import { isLimited, isVipLang, PASS_LANGS, REFERRAL_LANG, SHARE_LANG, SHOP_LANGS, SHOP_LESSONS_PER_TOKEN, VIP_LANGS, VIP_PASS_CODES } from "./languages";
 import {
   dayStr,
   isViewsActive,
@@ -41,7 +41,11 @@ export type SaveData = {
   languagePass2: "ky" | "tk" | null;
   boostMult?: number;
   boostUntil?: number; // ms timestamp
+  vipPass: boolean; // VIP 패스 구매(VIP 언어 해제)
+  vipTrialDone: string[]; // 맛보기 1문제를 푼 VIP 언어
 };
+
+const VIP_KEY = "polalingo.vip";
 
 const DEFAULTS: SaveData = {
   ui: "ko",
@@ -111,6 +115,10 @@ type Ctx = {
   claimAvatar: (team: TeamId) => boolean;
   setAvatar: (team: TeamId | "bear") => void;
   claimLanguagePass2: (code: "ky" | "tk") => boolean;
+  vipPass: boolean;
+  vipTrialDone: string[];
+  redeemVipPass: (code: string) => boolean;
+  markVipTrial: (code: string) => void;
 };
 
 // Keep one context instance across hot reloads so Provider and consumers always match.
@@ -135,6 +143,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         .map((l) => (l || "").toLowerCase().split("-")[0]!)
         .find((c) => supported.includes(c));
       loaded.ui = (pick ?? "en") as UiLang;
+      // 글로벌 기본값: 첫 접속은 영어, 한국어 사용자만 한국어로 시작
+      if (!loaded.ui) loaded.ui = "en";
+      else if (pick === "ko") loaded.ui = "ko";
+      else loaded.ui = "en";
     }
     const td = today();
     if (loaded.lastDay) {
@@ -390,6 +402,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const setCreator = useCallback((on: boolean) => persist({ ...data, creator: on }), [data, persist]);
 
+  const redeemVipPass = useCallback(
+    (input: string) => {
+      const code = input.trim().toUpperCase();
+      if (!VIP_PASS_CODES.includes(code)) return false;
+      persist({
+        ...data,
+        vipPass: true,
+        unlocked: [...new Set([...data.unlocked, ...VIP_LANGS])],
+        myLangs: [...new Set([...data.myLangs, ...VIP_LANGS])],
+      });
+      return true;
+    },
+    [data, persist],
+  );
+
+  const markVipTrial = useCallback(
+    (code: string) => {
+      if (!data.vipTrialDone.includes(code)) {
+        persist({ ...data, vipTrialDone: [...data.vipTrialDone, code] });
+      }
+    },
+    [data, persist],
+  );
+
   const shopTokens = Math.floor(data.done.length / SHOP_LESSONS_PER_TOKEN) - data.shop.length;
 
   const buyShopLang = useCallback(
@@ -420,7 +456,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleLang,
       completeUnit,
       isDone: (lang, unitId) => data.done.includes(`${lang}:${unitId}`),
-      isUnlocked: (code) => data.creator || !isLimited(code) || data.unlocked.includes(code),
+      isUnlocked: (code) => data.creator || (isLimited(code) && !isVipLang(code) && data.unlocked.includes(code)) || (isVipLang(code) && (data.vipPass || data.unlocked.includes(code))),
       setCreator,
       shopTokens,
       buyShopLang,
@@ -437,8 +473,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       claimAvatar,
       setAvatar,
       claimLanguagePass2,
+      vipPass: data.vipPass,
+      vipTrialDone: data.vipTrialDone,
+      redeemVipPass,
+      markVipTrial,
     }),
-    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave, claimAvatar, setAvatar, claimLanguagePass2],
+    [data, ready, views, claimAfrica, tickets, openBox, user, signOut, setUi, setActive, setName, toggleLang, completeUnit, setCreator, shopTokens, buyShopLang, claimShare, exportSave, importSave, claimAvatar, setAvatar, claimLanguagePass2, redeemVipPass, markVipTrial],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

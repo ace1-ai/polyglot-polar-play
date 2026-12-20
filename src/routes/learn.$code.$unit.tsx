@@ -171,6 +171,13 @@ function LessonPage() {
   if (finished) {
     const acc = Math.round((questions.length / (questions.length + mistakes)) * 100);
     const stars = mistakes === 0 ? 3 : acc >= 70 ? 2 : 1;
+    const grade = acc >= 90 ? "A+" : acc >= 75 ? "A" : acc >= 60 ? "B" : "C";
+    const [copied, setCopied] = useState(false);
+    const share = () => {
+      const url = `${window.location.origin}/learn/${code}/${unit}`;
+      void navigator.clipboard?.writeText(url).catch(() => {});
+      setCopied(true);
+    };
     return (
       <main className="relative mx-auto max-w-xl overflow-hidden px-4 py-14 text-center">
         <div className="pointer-events-none fixed inset-0 z-50">
@@ -190,6 +197,27 @@ function LessonPage() {
         <h1 className="mt-4 font-display text-3xl font-extrabold text-primary">{c("finishTitle")}</h1>
         <p className="mt-2 font-bold">{c("finishBody")}</p>
         <p className="mt-3 text-lg font-bold">⭐ {t("earned")} {xp} {t("xp")} · 🔥 {data.streak} {t("days")}</p>
+
+        {/* SNS 공유용 해독 등급 성적표 카드 */}
+        <div className="card-pop relative mx-auto mt-6 max-w-sm overflow-hidden border-2 border-gold bg-card p-6 text-center shadow-pop">
+          <p className="text-xs font-extrabold tracking-widest text-gold-foreground">🏆 {t("app")} · {t("shareCardTitle")}</p>
+          <img src={bear} alt="" width={768} height={768} className="mx-auto mt-3 h-24 w-24 animate-float" />
+          <p className="mt-2 font-display text-5xl font-extrabold text-primary">{grade}</p>
+          <p className="mt-1 text-4xl tracking-widest">{"⭐".repeat(stars)}{"☆".repeat(3 - stars)}</p>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-sm font-extrabold">
+            <div className="rounded-xl bg-secondary p-2">🎯 {acc}%</div>
+            <div className="rounded-xl bg-secondary p-2">🔥 x{best}</div>
+            <div className="rounded-xl bg-secondary p-2">⭐ {xp}</div>
+          </div>
+          <p className="mt-3 text-sm font-bold text-muted-foreground">{lang.flag} {langName(lang, data.ui)} · {chapterTitle(unitDef, data.ui)}</p>
+          <p className="mt-1 text-xs font-bold text-muted-foreground">🐻‍❄️ {data.name}</p>
+        </div>
+        <p className="mt-2 text-xs font-bold text-muted-foreground">📷 {data.ui === "ko" ? "이 카드를 캡처해서 SNS에 자랑해 보세요!" : "Capture this card and show it off on social!"}</p>
+        <button onClick={share} className="btn-pop mx-auto mt-3 block w-full max-w-sm bg-accent px-5 py-3 text-base font-extrabold text-accent-foreground shadow-pop">
+          📤 {t("shareCardBtn")}
+        </button>
+        {copied && <p className="animate-pop-in mt-2 text-sm font-extrabold text-success">{t("shareCardCopied")}</p>}
+
         <div className="mt-8 flex justify-center gap-3">
           <Link to="/learn" className="btn-pop bg-primary px-5 py-3 text-primary-foreground shadow-pop">{t("backHome")}</Link>
           <button
